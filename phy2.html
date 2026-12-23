@@ -1,0 +1,1693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 NCERT Physics: Motion in a Straight Line (Kinematics)</title>
+  <style>
+    :root {
+      --desk-dark: #211c18;
+      --desk-mid: #2e2620;
+      --paper-cream: #faf4e6;
+      --paper-warm: #f2e8d2;
+      --paper-edge: #dfd2b5;
+      --ink-navy: #1d2d44;
+      --ink-slate: #39485c;
+      --ink-muted: #5c6b7a;
+      --accent-crimson: #9b2226;
+      --accent-gold: #c9971c;
+      --gold-glow: #f2c94c;
+      --teal-accent: #247b74;
+      --blue-accent: #2b6f94;
+      --amber-accent: #c86d25;
+      --border-soft: rgba(29, 45, 68, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink-slate);
+      background:
+        radial-gradient(circle at 16% 14%, rgba(201, 151, 28, 0.13), transparent 44%),
+        radial-gradient(circle at 84% 86%, rgba(155, 34, 38, 0.12), transparent 46%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 12px),
+        linear-gradient(160deg, var(--desk-mid), var(--desk-dark));
+      padding: 20px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .font-serif-book {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    .font-mono-math {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Top Header & Quick Jump Controls */
+    .top-bar {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e6c885;
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      font-weight: 700;
+      color: #faf4e6;
+      letter-spacing: 0.01em;
+    }
+
+    .top-right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .star-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #eadec6;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(201, 151, 28, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .spread-indicator-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f4d78b;
+      background: rgba(29, 45, 68, 0.65);
+      border: 1px solid rgba(242, 201, 76, 0.4);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .quick-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .jump-btn {
+      appearance: none;
+      border: 1px solid rgba(229, 201, 138, 0.32);
+      background: rgba(255, 250, 240, 0.08);
+      color: #f5ebd6;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+    }
+
+    .jump-btn:hover,
+    .jump-btn:focus-visible {
+      background: rgba(242, 201, 76, 0.2);
+      border-color: var(--gold-glow);
+      color: #fffdf7;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .jump-btn.active {
+      background: var(--gold-glow);
+      color: #1c1712;
+      border-color: var(--gold-glow);
+      box-shadow: 0 0 14px rgba(242, 201, 76, 0.35);
+    }
+
+    /* Open Book Outer Shell & Layered Page Edges */
+    .book-wrapper {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .book-cover {
+      position: relative;
+      border-radius: 18px;
+      padding: 12px 14px 16px;
+      background: linear-gradient(135deg, #3c291d 0%, #271a12 52%, #3d2a1e 100%);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.56),
+        0 10px 25px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 232, 185, 0.22);
+    }
+
+    .book-stack {
+      position: relative;
+      border-radius: 10px;
+      padding: 0 9px;
+      background:
+        linear-gradient(to right,
+          #c9b899 0px, #f2e8d2 2px, #c9b899 4px, #f7efe0 6px, #c9b899 8px,
+          transparent 9px, transparent calc(100% - 9px),
+          #c9b899 calc(100% - 8px), #f7efe0 calc(100% - 6px), #c9b899 calc(100% - 4px), #f2e8d2 calc(100% - 2px), #c9b899 100%);
+    }
+
+    /* Two-Page Spread */
+    .spread {
+      display: none;
+      grid-template-columns: 1fr;
+      position: relative;
+      min-height: 640px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--paper-cream);
+      box-shadow: inset 0 0 42px rgba(130, 100, 55, 0.14);
+    }
+
+    @media (min-width: 900px) {
+      .spread {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .spread.active {
+      display: grid;
+      animation: spreadReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes spreadReveal {
+      from {
+        opacity: 0;
+        transform: translateY(7px) scale(0.993);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Central Book Spine Crease */
+    .spread::after {
+      content: "";
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .spread::after {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 48px;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 10;
+        background: linear-gradient(
+          to right,
+          rgba(55, 36, 16, 0) 0%,
+          rgba(55, 36, 16, 0.08) 30%,
+          rgba(35, 22, 9, 0.24) 50%,
+          rgba(55, 36, 16, 0.08) 70%,
+          rgba(55, 36, 16, 0) 100%
+        );
+      }
+    }
+
+    /* Individual Page with Warm Cream Paper Texture */
+    .book-page {
+      position: relative;
+      padding: 26px 26px 54px;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.62), transparent 52%),
+        radial-gradient(circle at 86% 88%, rgba(202, 180, 138, 0.24), transparent 52%),
+        repeating-linear-gradient(0deg, rgba(120, 95, 55, 0.018) 0 1px, transparent 1px 4px),
+        linear-gradient(to bottom, var(--paper-cream), var(--paper-warm));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-page.left-page {
+      border-bottom: 1px dashed rgba(130, 100, 55, 0.28);
+    }
+
+    @media (min-width: 900px) {
+      .book-page.left-page {
+        border-bottom: none;
+        padding-right: 38px;
+      }
+      .book-page.right-page {
+        padding-left: 38px;
+      }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .page-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-crimson);
+    }
+
+    .page-subtag {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .page-heading {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink-navy);
+    }
+
+    .lead-copy {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-slate);
+    }
+
+    /* Gold Star Exam Lines */
+    .exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .exam-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(201, 151, 28, 0.1);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 0 8px 8px 0;
+      padding: 8px 11px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--ink-navy);
+    }
+
+    .gold-star {
+      color: #d49b0e;
+      font-size: 14px;
+      line-height: 1.3;
+      flex-shrink: 0;
+      text-shadow: 0 0 8px rgba(242, 201, 76, 0.85), 0 0 2px rgba(201, 151, 28, 0.6);
+      animation: starPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% {
+        text-shadow: 0 0 7px rgba(242, 201, 76, 0.75);
+      }
+      50% {
+        text-shadow: 0 0 13px rgba(242, 201, 76, 1);
+      }
+    }
+
+    .formula-chip {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--ink-navy);
+      background: #fffdf8;
+      border: 1px solid rgba(29, 45, 68, 0.18);
+      border-radius: 6px;
+      padding: 2px 7px;
+    }
+
+    /* Interactive Diagram Cards */
+    .diagram-card {
+      background: #fffdf8;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 13px;
+      box-shadow: 0 4px 14px rgba(35, 25, 15, 0.06);
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+      margin-bottom: 12px;
+    }
+
+    .diagram-card:hover {
+      border-color: rgba(201, 151, 28, 0.65);
+      box-shadow: 0 8px 22px rgba(201, 151, 28, 0.14);
+    }
+
+    .diagram-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .diagram-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-navy);
+    }
+
+    .hover-pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-crimson);
+      background: rgba(155, 34, 38, 0.09);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* =====================================================
+       SPREAD 1 HOVER INTERACTIONS: PATH VS DISPLACEMENT & TANGENT
+       ===================================================== */
+    .path-disp-card .car-q {
+      opacity: 0.35;
+      transform: translateX(-8px);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .path-disp-card .path-trace {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 0;
+      transition: stroke 0.35s ease;
+    }
+    .path-disp-card .disp-vec {
+      transition: stroke-width 0.35s ease, transform 0.45s ease;
+      transform-origin: 48px 94px;
+    }
+    .path-disp-card:hover .car-q {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .path-disp-card:hover .path-trace {
+      stroke: #c86d25;
+      stroke-width: 3.2;
+    }
+    .path-disp-card:hover .disp-vec {
+      stroke-width: 3.4;
+    }
+
+    .tangent-card .secant-line {
+      stroke: #c86d25;
+      stroke-dasharray: 4 3;
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tangent-card .p2-dot {
+      transition: cx 0.55s cubic-bezier(0.22, 1, 0.36, 1), cy 0.55s cubic-bezier(0.22, 1, 0.36, 1), fill 0.35s ease;
+    }
+    .tangent-card .slope-tag {
+      opacity: 0.55;
+      transition: opacity 0.35s ease, fill 0.35s ease;
+    }
+    .tangent-card:hover .secant-line {
+      stroke: #247b74;
+      stroke-dasharray: none;
+      stroke-width: 2.4;
+    }
+    .tangent-card:hover .p2-dot {
+      cx: 122;
+      cy: 72;
+      fill: #247b74;
+    }
+    .tangent-card:hover .slope-tag {
+      opacity: 1;
+      fill: #247b74;
+    }
+
+    /* =====================================================
+       SPREAD 2 HOVER INTERACTIONS: MOTION GRAPHS & TABLE
+       ===================================================== */
+    .motion-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #fffdf8;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+    }
+
+    .motion-table th {
+      background: var(--ink-navy);
+      color: #faf4e6;
+      text-align: left;
+      padding: 7px 10px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .motion-table td {
+      padding: 7px 10px;
+      border-top: 1px solid rgba(29, 45, 68, 0.1);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    .motion-table tr:hover td {
+      background: rgba(201, 151, 28, 0.08);
+    }
+
+    .graph-mech-card .xt-slope-line {
+      stroke: #2b6f94;
+      transition: stroke 0.35s ease, stroke-width 0.35s ease;
+    }
+    .graph-mech-card .vt-area-fill {
+      fill: rgba(36, 123, 116, 0.16);
+      transition: fill 0.35s ease;
+    }
+    .graph-mech-card .vt-slope-line {
+      stroke: #9b2226;
+      transition: stroke-width 0.35s ease;
+    }
+    .graph-mech-card .graph-callout {
+      opacity: 0.55;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .graph-mech-card:hover .xt-slope-line {
+      stroke: #1d2d44;
+      stroke-width: 3.2;
+    }
+    .graph-mech-card:hover .vt-area-fill {
+      fill: rgba(36, 123, 116, 0.42);
+    }
+    .graph-mech-card:hover .vt-slope-line {
+      stroke-width: 3.2;
+    }
+    .graph-mech-card:hover .graph-callout {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================
+       SPREAD 3 HOVER INTERACTIONS: TRAPEZOID & FREE FALL
+       ===================================================== */
+    .trapezoid-card .rect-part {
+      fill: rgba(43, 111, 148, 0.18);
+      transition: fill 0.35s ease, stroke-width 0.35s ease;
+    }
+    .trapezoid-card .tri-part {
+      fill: rgba(200, 109, 37, 0.2);
+      transition: fill 0.35s ease, transform 0.35s ease;
+    }
+    .trapezoid-card .part-label {
+      opacity: 0.55;
+      transition: opacity 0.35s ease;
+    }
+    .trapezoid-card:hover .rect-part {
+      fill: rgba(43, 111, 148, 0.42);
+      stroke-width: 2;
+    }
+    .trapezoid-card:hover .tri-part {
+      fill: rgba(200, 109, 37, 0.45);
+    }
+    .trapezoid-card:hover .part-label {
+      opacity: 1;
+    }
+
+    .freefall-card .falling-ball {
+      transition: transform 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+    .freefall-card .gravity-arrow {
+      transition: transform 0.5s ease;
+    }
+    .freefall-card .step-ticks {
+      opacity: 0.45;
+      transition: opacity 0.35s ease;
+    }
+    .freefall-card:hover .falling-ball {
+      transform: translateY(44px);
+    }
+    .freefall-card:hover .gravity-arrow {
+      transform: translateY(6px);
+    }
+    .freefall-card:hover .step-ticks {
+      opacity: 1;
+    }
+
+    /* =====================================================
+       SPREAD 4 HOVER INTERACTIONS: RELATIVE MOTION & SIMULATOR
+       ===================================================== */
+    .rel-motion-card .car-a-group {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rel-motion-card .car-b-group {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rel-motion-card .rel-gap-bracket {
+      opacity: 0.55;
+      transition: opacity 0.35s ease;
+    }
+    .rel-motion-card:hover .car-a-group {
+      transform: translateX(46px);
+    }
+    .rel-motion-card:hover .car-b-group {
+      transform: translateX(22px);
+    }
+    .rel-motion-card:hover .rel-gap-bracket {
+      opacity: 1;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sim-btn {
+      appearance: none;
+      border: 1px solid rgba(29, 45, 68, 0.2);
+      background: #f5efe2;
+      color: var(--ink-navy);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sim-btn:hover,
+    .sim-btn:focus-visible {
+      border-color: var(--accent-gold);
+      background: #fff8e6;
+      outline: none;
+    }
+
+    .sim-btn.active {
+      background: var(--ink-navy);
+      color: #faf4e6;
+      border-color: var(--ink-navy);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .slider-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .slider-box {
+      background: #f8f3e6;
+      border: 1px solid rgba(29, 45, 68, 0.12);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+    }
+
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--ink-navy);
+      margin-bottom: 4px;
+    }
+
+    .slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-crimson);
+      cursor: pointer;
+    }
+
+    .calc-readout {
+      background: #f7f1e3;
+      border: 1px solid rgba(29, 45, 68, 0.14);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-navy);
+    }
+
+    /* =====================================================
+       PAGE FOOTER & CURLING CORNER CLIPS
+       ===================================================== */
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      margin-top: 12px;
+      border-top: 1px solid rgba(29, 45, 68, 0.11);
+      font-size: 12px;
+      color: #7c664e;
+    }
+
+    .corner-curl {
+      position: absolute;
+      bottom: 0;
+      width: 68px;
+      height: 68px;
+      z-index: 30;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      overflow: hidden;
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .corner-curl.right-curl {
+      right: 0;
+      border-bottom-right-radius: 8px;
+    }
+
+    .corner-curl.left-curl {
+      left: 0;
+      border-bottom-left-radius: 8px;
+    }
+
+    .corner-curl:hover:not(:disabled),
+    .corner-curl:focus-visible:not(:disabled) {
+      width: 98px;
+      height: 98px;
+    }
+
+    .corner-curl:disabled {
+      opacity: 0.22;
+      cursor: default;
+    }
+
+    .right-curl .curl-flap {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(315deg, #cbbca0 0%, #f5ebd6 44%, #dfd2b5 50%, #fffaf0 56%, #cbbca0 100%);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      box-shadow: -6px -6px 14px rgba(35, 25, 15, 0.24);
+      transform-origin: bottom right;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+    }
+
+    .right-curl:hover:not(:disabled) .curl-flap {
+      transform: scale(1.06) translate(-2px, -2px);
+      box-shadow: -10px -10px 22px rgba(35, 25, 15, 0.34);
+    }
+
+    .right-curl .curl-under {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(315deg, #2a1f16 0%, #4e3b2a 60%, #7c664e 100%);
+      clip-path: polygon(100% 42%, 100% 100%, 42% 100%);
+      opacity: 0.85;
+    }
+
+    .left-curl .curl-flap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #cbbca0 0%, #f5ebd6 44%, #dfd2b5 50%, #fffaf0 56%, #cbbca0 100%);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+      box-shadow: 6px -6px 14px rgba(35, 25, 15, 0.24);
+      transform-origin: bottom left;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+    }
+
+    .left-curl:hover:not(:disabled) .curl-flap {
+      transform: scale(1.06) translate(2px, -2px);
+      box-shadow: 10px -10px 22px rgba(35, 25, 15, 0.34);
+    }
+
+    .left-curl .curl-under {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #2a1f16 0%, #4e3b2a 60%, #7c664e 100%);
+      clip-path: polygon(0 42%, 0 100%, 58% 100%);
+      opacity: 0.85;
+    }
+
+    .curl-label {
+      position: absolute;
+      bottom: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #6c4d1f;
+      z-index: 32;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .right-curl .curl-label {
+      right: 8px;
+    }
+
+    .left-curl .curl-label {
+      left: 8px;
+    }
+
+    .corner-curl:hover:not(:disabled) .curl-label,
+    .corner-curl:focus-visible:not(:disabled) .curl-label {
+      opacity: 1;
+    }
+
+    /* Bottom Pagination Bar */
+    .bottom-nav {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 0 4px;
+      color: #faf4e6;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: rgba(255, 250, 240, 0.1);
+      color: #faf4e6;
+      border: 1px solid rgba(201, 151, 28, 0.42);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.22s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled),
+    .nav-btn:focus-visible:not(:disabled) {
+      background: rgba(255, 250, 240, 0.2);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Chapter Header with Spread Indicator & Quick Jump Buttons -->
+  <header class="top-bar">
+    <div>
+      <p class="eyebrow">NCERT Class 11 Physics · Kinematics Study Book</p>
+      <h1 class="chapter-title">Motion in a Straight Line</h1>
+    </div>
+
+    <div class="top-right-controls">
+      <div class="star-legend">
+        <span class="gold-star" aria-hidden="true">★</span>
+        <span>= High-yield exam line</span>
+      </div>
+      <div id="topSpreadIndicator" class="spread-indicator-badge">Spread 1 / 4 · Pages 1–2</div>
+      <nav class="quick-jump-nav" aria-label="Quick jump to spread">
+        <button type="button" class="jump-btn active" data-jump="1" onclick="goToSpread(1)">S1 · Position &amp; v</button>
+        <button type="button" class="jump-btn" data-jump="2" onclick="goToSpread(2)">S2 · a &amp; Graphs</button>
+        <button type="button" class="jump-btn" data-jump="3" onclick="goToSpread(3)">S3 · Equations &amp; Fall</button>
+        <button type="button" class="jump-btn" data-jump="4" onclick="goToSpread(4)">S4 · Relative &amp; Lab</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Open Book Main Container -->
+  <main class="book-wrapper">
+    <div class="book-cover">
+      <div class="book-stack">
+
+        <!-- =====================================================
+             SPREAD 1 (PAGES 1-2): POSITION, PATH, DISPLACEMENT & VELOCITY
+             ===================================================== -->
+        <section class="spread active" data-spread="1" aria-label="Spread 1: Pages 1 to 2">
+          <!-- PAGE 1 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Kinematics · 1D Motion</span>
+                <span class="page-subtag">Position, Path &amp; Displacement</span>
+              </div>
+
+              <h2 class="page-heading">Position, Path Length &amp; Displacement</h2>
+              <p class="lead-copy">
+                In 1D kinematics, a particle’s location along a straight line is given by its coordinate <strong>x(t)</strong> relative to an origin <strong>O</strong>. Motion can occur in either the positive (<strong>+x</strong>) or negative (<strong>−x</strong>) direction.
+              </p>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Path length (distance)</strong> is a scalar equal to total actual path travelled (<span class="formula-chip">≥ |Δx|</span>); it never decreases with time.
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Displacement</strong> is <span class="formula-chip">Δx = x₂ − x₁</span>. It can be positive, negative, or zero, and equals zero when the object returns to its starting point.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover Diagram 1: Car O -> P -> Q -->
+              <div class="diagram-card path-disp-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Path Length (O → P → Q) vs. Displacement (O → Q)</span>
+                  <span class="hover-pill">Hover to trace O → P → Q</span>
+                </div>
+                <svg viewBox="0 0 380 128" class="w-full h-auto" role="img" aria-label="1D number line showing car moving from O to P to Q, path length versus displacement vector">
+                  <!-- Number line axis -->
+                  <line x1="26" y1="68" x2="354" y2="68" stroke="#1d2d44" stroke-width="2" />
+                  <polygon points="354,68 346,64 346,72" fill="#1d2d44" />
+                  <text x="358" y="72" font-size="11" font-weight="700" fill="#1d2d44">x</text>
+
+                  <!-- Ticks: O at x=56, Q at x=210, P at x=318 -->
+                  <line x1="56" y1="62" x2="56" y2="74" stroke="#1d2d44" stroke-width="2" />
+                  <text x="56" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1d2d44">O (0)</text>
+
+                  <line x1="210" y1="62" x2="210" y2="74" stroke="#247b74" stroke-width="2" />
+                  <text x="210" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#247b74">Q (x₂)</text>
+
+                  <line x1="318" y1="62" x2="318" y2="74" stroke="#9b2226" stroke-width="2" />
+                  <text x="318" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#9b2226">P (x₁)</text>
+
+                  <!-- Path trace: O -> P (upper arc/line) then return P -> Q -->
+                  <path class="path-trace" d="M 56 54 L 318 54 Q 326 44 314 40 L 210 40" fill="none" stroke="#e07a2d" stroke-width="2.4" stroke-linecap="round" />
+                  <text x="188" y="22" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c86d25">Path Length = OP + PQ (Scalar)</text>
+
+                  <!-- Displacement vector O -> Q -->
+                  <line class="disp-vec" x1="56" y1="106" x2="204" y2="106" stroke="#247b74" stroke-width="2.6" />
+                  <polygon points="210,106 200,101 200,111" fill="#247b74" />
+                  <text x="133" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#247b74">Net Displacement Δx = x₂ − x₁</text>
+
+                  <!-- Car marker at Q revealed on hover -->
+                  <g class="car-q">
+                    <rect x="196" y="27" width="28" height="10" rx="3" fill="#247b74" />
+                    <circle cx="202" cy="38" r="3" fill="#1d2d44" />
+                    <circle cx="218" cy="38" r="3" fill="#1d2d44" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="ml-14">Page 1</span>
+              <span class="page-subtag">Spread 1 · Kinematics</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread" disabled>
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 2 (RIGHT) -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Rates of Change</span>
+                <span class="page-subtag">Average vs. Instantaneous Velocity</span>
+              </div>
+
+              <h2 class="page-heading">Average &amp; Instantaneous Velocity</h2>
+              <p class="lead-copy">
+                <strong>Average velocity</strong> measures net displacement over a finite time interval <strong>Δt</strong>, whereas <strong>instantaneous velocity</strong> captures the velocity at a specific instant as <strong>Δt → 0</strong>.
+              </p>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Average velocity:</strong> <span class="formula-chip">v̄ = Δx / Δt</span>; <strong>Average speed:</strong> <span class="formula-chip">Total Path / Δt</span>. For straight-line motion without reversal, <span class="formula-chip">|v̄| = Average Speed</span>.
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Instantaneous velocity:</strong> <span class="formula-chip">v = lim(Δt→0) Δx/Δt = dx/dt</span>; its magnitude is <strong>instantaneous speed</strong>.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover Diagram 2: Secant P1P2 -> Tangent dx/dt -->
+              <div class="diagram-card tangent-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Secant Δx/Δt Approaching Tangent Slope dx/dt</span>
+                  <span class="hover-pill">Hover to shrink Δt → 0</span>
+                </div>
+                <svg viewBox="0 0 380 132" class="w-full h-auto" role="img" aria-label="Position-time curve showing secant line between P1 and P2 turning into tangent line at P1 as delta t approaches zero">
+                  <!-- Axes -->
+                  <line x1="46" y1="108" x2="352" y2="108" stroke="#1d2d44" stroke-width="1.8" />
+                  <line x1="46" y1="108" x2="46" y2="18" stroke="#1d2d44" stroke-width="1.8" />
+                  <text x="356" y="112" font-size="11" font-weight="700" fill="#1d2d44">t</text>
+                  <text x="26" y="24" font-size="11" font-weight="700" fill="#1d2d44">x</text>
+
+                  <!-- x-t curve -->
+                  <path d="M 62 98 Q 145 84 235 46 T 330 22" fill="none" stroke="#2b6f94" stroke-width="2.5" />
+
+                  <!-- Secant line (transitions to tangent on hover) -->
+                  <line class="secant-line" x1="88" y1="104" x2="292" y2="18" stroke-width="2" />
+
+                  <!-- Point P1 (fixed) -->
+                  <circle cx="122" cy="72" r="4.5" fill="#1d2d44" />
+                  <text x="114" y="64" font-size="10.5" font-weight="700" fill="#1d2d44">P₁(t)</text>
+
+                  <!-- Point P2 (moves toward P1 on hover) -->
+                  <circle class="p2-dot" cx="235" cy="46" r="4.5" fill="#c86d25" />
+                  <text x="243" y="44" font-size="10.5" font-weight="700" fill="#c86d25">P₂(t+Δt)</text>
+
+                  <!-- Slope label -->
+                  <text class="slope-tag" x="218" y="96" font-size="10.5" font-weight="700" fill="#9b2226">Slope = v(t) = dx/dt</text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">1.4 Average &amp; Instantaneous Velocity</span>
+              <span class="mr-14">Page 2</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- =====================================================
+             SPREAD 2 (PAGES 3-4): ACCELERATION, UNIFORM/NON-UNIFORM & GRAPHS
+             ===================================================== -->
+        <section class="spread" data-spread="2" aria-label="Spread 2: Pages 3 to 4">
+          <!-- PAGE 3 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Rate of Change of Velocity</span>
+                <span class="page-subtag">Acceleration &amp; Motion Types</span>
+              </div>
+
+              <h2 class="page-heading">Acceleration &amp; Motion Regimes</h2>
+              <p class="lead-copy">
+                <strong>Acceleration</strong> is the rate of change of velocity with time. Even if speed is constant, a change in direction changes velocity; in 1D, sign reversal or speed change creates acceleration.
+              </p>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Average acceleration:</strong> <span class="formula-chip">ā = Δv / Δt</span>; <strong>Instantaneous acceleration:</strong> <span class="formula-chip">a = dv/dt = d²x/dt²</span> (SI unit: <span class="formula-chip">m s⁻²</span>).
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Speeding up vs. slowing down:</strong> If <strong>a</strong> and <strong>v</strong> have the <em>same sign</em>, speed increases; if <em>opposite signs</em>, speed decreases (deceleration/retardation).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Comparison Table: Uniform vs Uniformly Accelerated -->
+              <table class="motion-table" aria-label="Comparison of uniform motion and uniformly accelerated motion">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Uniform Motion</th>
+                    <th>Uniformly Accelerated</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Acceleration (a)</strong></td>
+                    <td><span class="formula-chip">a = 0</span></td>
+                    <td><span class="formula-chip">a = constant ≠ 0</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Velocity v(t)</strong></td>
+                    <td>Constant (<span class="formula-chip">v = v₀</span>)</td>
+                    <td>Linear in <span class="formula-chip">t</span> (<span class="formula-chip">v₀ + at</span>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Position x(t)</strong></td>
+                    <td>Linear in <span class="formula-chip">t</span> (<span class="formula-chip">x₀ + vt</span>)</td>
+                    <td>Quadratic in <span class="formula-chip">t</span> (parabola)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <footer class="page-footer">
+              <span class="ml-14">Page 3</span>
+              <span class="page-subtag">Spread 2 · Acceleration</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 4 (RIGHT) -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Graphical Representation</span>
+                <span class="page-subtag">x–t, v–t &amp; a–t Graphs</span>
+              </div>
+
+              <h2 class="page-heading">Motion Graphs: Slopes &amp; Areas</h2>
+              <p class="lead-copy">
+                Graphs turn kinematic definitions into visual geometry: differentiating moves from <strong>x → v → a</strong> (slopes), while integrating moves from <strong>a → v → x</strong> (areas).
+              </p>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Slope of x–t graph = velocity</strong> (<span class="formula-chip">dx/dt</span>); <strong>Slope of v–t graph = acceleration</strong> (<span class="formula-chip">dv/dt</span>).
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Area under v–t graph = displacement</strong> (<span class="formula-chip">∫v dt</span>, signed area); <strong>Area under a–t graph = change in velocity</strong> (<span class="formula-chip">Δv</span>).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover Diagram: x-t Slope, v-t Slope & Area -->
+              <div class="diagram-card graph-mech-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Graph Mechanics: Slopes &amp; Shaded v–t Area</span>
+                  <span class="hover-pill">Hover to highlight slope &amp; area</span>
+                </div>
+                <svg viewBox="0 0 380 128" class="w-full h-auto" role="img" aria-label="Side-by-side x-t graph showing velocity slope and v-t graph showing acceleration slope and displacement area">
+                  <!-- Left mini-graph: x-t -->
+                  <line x1="24" y1="102" x2="174" y2="102" stroke="#1d2d44" stroke-width="1.5" />
+                  <line x1="24" y1="102" x2="24" y2="22" stroke="#1d2d44" stroke-width="1.5" />
+                  <text x="178" y="106" font-size="10" font-weight="700" fill="#1d2d44">t</text>
+                  <text x="12" y="26" font-size="10" font-weight="700" fill="#1d2d44">x</text>
+                  <line class="xt-slope-line" x1="34" y1="92" x2="156" y2="34" stroke-width="2.4" />
+                  <text class="graph-callout" x="104" y="50" font-size="9.5" font-weight="700" fill="#2b6f94">Slope = v</text>
+                  <text x="99" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#1d2d44">x–t Graph</text>
+
+                  <!-- Right mini-graph: v-t -->
+                  <line x1="208" y1="102" x2="358" y2="102" stroke="#1d2d44" stroke-width="1.5" />
+                  <line x1="208" y1="102" x2="208" y2="22" stroke="#1d2d44" stroke-width="1.5" />
+                  <text x="362" y="106" font-size="10" font-weight="700" fill="#1d2d44">t</text>
+                  <text x="196" y="26" font-size="10" font-weight="700" fill="#1d2d44">v</text>
+
+                  <!-- Shaded area under v-t -->
+                  <polygon class="vt-area-fill" points="208,102 208,68 336,34 336,102" />
+                  <line class="vt-slope-line" x1="208" y1="68" x2="336" y2="34" stroke-width="2.4" />
+
+                  <text class="graph-callout" x="285" y="34" font-size="9.5" font-weight="700" fill="#9b2226">Slope = a</text>
+                  <text class="graph-callout" x="274" y="84" text-anchor="middle" font-size="9.5" font-weight="700" fill="#247b74">Area = Δx</text>
+                  <text x="283" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#1d2d44">v–t Graph</text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">1.5 Kinematic Graphs</span>
+              <span class="mr-14">Page 4</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- =====================================================
+             SPREAD 3 (PAGES 5-6): KINEMATIC EQUATIONS & FREE FALL
+             ===================================================== -->
+        <section class="spread" data-spread="3" aria-label="Spread 3: Pages 5 to 6">
+          <!-- PAGE 5 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Constant Acceleration</span>
+                <span class="page-subtag">Kinematic Equations &amp; Stopping</span>
+              </div>
+
+              <h2 class="page-heading">Kinematic Equations &amp; Stopping</h2>
+              <p class="lead-copy">
+                When acceleration <strong>a</strong> is constant along a straight line (with initial position <strong>x₀</strong> and velocity <strong>v₀</strong> at <strong>t = 0</strong>), three standard equations relate <strong>x, v, a, and t</strong>:
+              </p>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <span class="formula-chip">v = v₀ + at</span> ·
+                    <span class="formula-chip">x − x₀ = v₀t + ½at²</span> ·
+                    <span class="formula-chip">v² = v₀² + 2a(x − x₀)</span>
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Stopping distance:</strong> With braking deceleration <strong>−a</strong> to <strong>v = 0</strong>, <span class="formula-chip">d<sub>s</sub> = v₀² / (2a)</span> (proportional to <strong>v₀²</strong>).
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Galileo’s odd-number law:</strong> From rest with constant <strong>a</strong>, distances in equal successive time intervals follow <span class="formula-chip">1 : 3 : 5 : 7 …</span>.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover Diagram: Trapezoid Derivation Parts -->
+              <div class="diagram-card trapezoid-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">v–t Trapezoid Parts: Rectangle + Triangle</span>
+                  <span class="hover-pill">Hover to inspect Δx parts</span>
+                </div>
+                <svg viewBox="0 0 380 124" class="w-full h-auto" role="img" aria-label="Velocity-time graph divided into a lower rectangle of area v0*t and an upper triangle of area 0.5*(v-v0)*t">
+                  <line x1="44" y1="100" x2="346" y2="100" stroke="#1d2d44" stroke-width="1.6" />
+                  <line x1="44" y1="100" x2="44" y2="18" stroke="#1d2d44" stroke-width="1.6" />
+                  <text x="350" y="104" font-size="10.5" font-weight="700" fill="#1d2d44">t</text>
+                  <text x="24" y="24" font-size="10.5" font-weight="700" fill="#1d2d44">v</text>
+
+                  <!-- Rectangle: v0 * t -->
+                  <rect class="rect-part" x="44" y="62" width="236" height="38" stroke="#2b6f94" stroke-width="1.5" />
+                  <!-- Triangle: 1/2 (v - v0) t -->
+                  <polygon class="tri-part" points="44,62 280,26 280,62" stroke="#c86d25" stroke-width="1.5" />
+
+                  <text x="38" y="65" text-anchor="end" font-size="10" font-weight="700" fill="#1d2d44">v₀</text>
+                  <text x="286" y="29" font-size="10" font-weight="700" fill="#1d2d44">v</text>
+                  <text x="280" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="#1d2d44">t</text>
+
+                  <text class="part-label" x="162" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d2d44">Rectangle = v₀t</text>
+                  <text class="part-label" x="200" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="#9b2226">Triangle = ½(v − v₀)t = ½at²</text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="ml-14">Page 5</span>
+              <span class="page-subtag">Spread 3 · Equations of Motion</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 6 (RIGHT) -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Vertical Motion Under Gravity</span>
+                <span class="page-subtag">Free Fall (Neglecting Air Resistance)</span>
+              </div>
+
+              <h2 class="page-heading">Free Fall Under Gravity</h2>
+              <p class="lead-copy">
+                A body released or projected vertically near Earth’s surface (neglecting air resistance) experiences nearly constant downward acceleration <strong>g ≈ 9.8 m s⁻²</strong>.
+              </p>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    With downward axis taken as <strong>+y</strong> and release from rest (<span class="formula-chip">v₀ = 0, y₀ = 0</span>): <span class="formula-chip">v = gt</span>, <span class="formula-chip">y = ½gt²</span>, and <span class="formula-chip">v² = 2gy</span>.
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Symmetry of vertical throw:</strong> Time of ascent equals time of descent (<span class="formula-chip">t<sub>up</sub> = v₀/g</span>), and speed returning to launch height equals <strong>v₀</strong>.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover Diagram: Free Fall -->
+              <div class="diagram-card freefall-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Free Fall: Constant g &amp; Increasing Fall Distance</span>
+                  <span class="hover-pill">Hover to drop from rest</span>
+                </div>
+                <svg viewBox="0 0 380 144" class="w-full h-auto" role="img" aria-label="Object in free fall accelerating downward under gravity g with equal time step markers">
+                  <!-- Reference tower line -->
+                  <line x1="92" y1="20" x2="92" y2="128" stroke="#1d2d44" stroke-dasharray="3 3" stroke-width="1.4" />
+
+                  <!-- Time step markers -->
+                  <g class="step-ticks" font-size="10" font-weight="700" fill="#39485c">
+                    <line x1="86" y1="26" x2="98" y2="26" stroke="#1d2d44" stroke-width="1.5" />
+                    <text x="78" y="30" text-anchor="end">t=0</text>
+
+                    <line x1="86" y1="42" x2="98" y2="42" stroke="#1d2d44" stroke-width="1.5" />
+                    <text x="78" y="46" text-anchor="end">1s</text>
+
+                    <line x1="86" y1="74" x2="98" y2="74" stroke="#1d2d44" stroke-width="1.5" />
+                    <text x="78" y="78" text-anchor="end">2s</text>
+
+                    <line x1="86" y1="122" x2="98" y2="122" stroke="#1d2d44" stroke-width="1.5" />
+                    <text x="78" y="126" text-anchor="end">3s</text>
+                  </g>
+
+                  <!-- Falling body -->
+                  <g class="falling-ball">
+                    <circle cx="92" cy="26" r="8" fill="#9b2226" stroke="#1d2d44" stroke-width="1.5" />
+                  </g>
+
+                  <!-- Gravity vector g on right -->
+                  <g class="gravity-arrow">
+                    <line x1="210" y1="34" x2="210" y2="82" stroke="#247b74" stroke-width="2.6" />
+                    <polygon points="210,90 204,78 216,78" fill="#247b74" />
+                  </g>
+                  <text x="224" y="56" font-size="11.5" font-weight="700" fill="#247b74">a = g ≈ 9.8 m/s²</text>
+                  <text x="224" y="72" font-size="10" fill="#39485c">v increases linearly (v = gt)</text>
+                  <text x="224" y="108" font-size="10" font-weight="700" fill="#9b2226">y = ½gt² (1 : 3 : 5 steps)</text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">1.6 Free Fall</span>
+              <span class="mr-14">Page 6</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- =====================================================
+             SPREAD 4 (PAGES 7-8): RELATIVE VELOCITY & NUMERICAL WALKTHROUGH
+             ===================================================== -->
+        <section class="spread" data-spread="4" aria-label="Spread 4: Pages 7 to 8">
+          <!-- PAGE 7 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Reference Frames</span>
+                <span class="page-subtag">Relative Velocity in 1D</span>
+              </div>
+
+              <h2 class="page-heading">Relative Velocity in 1D</h2>
+              <p class="lead-copy">
+                The velocity of object <strong>A</strong> relative to object <strong>B</strong> along a straight line is the rate at which A’s position changes as observed from B.
+              </p>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Core relation:</strong> <span class="formula-chip">v<sub>AB</sub> = v<sub>A</sub> − v<sub>B</sub></span> and <span class="formula-chip">v<sub>BA</sub> = −v<sub>AB</sub></span> (using signed 1D velocities).
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Same vs. opposite direction:</strong> Moving in the <em>same direction</em> subtracts speeds (<span class="formula-chip">|v<sub>A</sub> − v<sub>B</sub>|</span>); moving in <em>opposite directions</em> adds speeds (<span class="formula-chip">|v<sub>A</sub>| + |v<sub>B</sub>|</span>).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover Diagram: Relative Motion & Overtake -->
+              <div class="diagram-card rel-motion-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Relative Motion &amp; Overtake Along +x</span>
+                  <span class="hover-pill">Hover to advance vehicles</span>
+                </div>
+                <svg viewBox="0 0 380 128" class="w-full h-auto" role="img" aria-label="Two vehicles A and B moving along a straight road with relative velocity v_AB = v_A - v_B">
+                  <!-- Road -->
+                  <line x1="20" y1="84" x2="360" y2="84" stroke="#1d2d44" stroke-width="2" />
+                  <line x1="20" y1="90" x2="360" y2="90" stroke="#7c664e" stroke-dasharray="6 5" stroke-width="1.4" />
+
+                  <!-- Vehicle A (faster) -->
+                  <g class="car-a-group">
+                    <rect x="44" y="64" width="38" height="14" rx="4" fill="#9b2226" />
+                    <circle cx="52" cy="80" r="3.5" fill="#1d2d44" />
+                    <circle cx="74" cy="80" r="3.5" fill="#1d2d44" />
+                    <text x="63" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9b2226">A (vₐ)</text>
+                  </g>
+
+                  <!-- Vehicle B (slower ahead) -->
+                  <g class="car-b-group">
+                    <rect x="168" y="64" width="38" height="14" rx="4" fill="#2b6f94" />
+                    <circle cx="176" cy="80" r="3.5" fill="#1d2d44" />
+                    <circle cx="198" cy="80" r="3.5" fill="#1d2d44" />
+                    <text x="187" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2b6f94">B (vᵦ)</text>
+                  </g>
+
+                  <!-- Closing gap & relative velocity note -->
+                  <g class="rel-gap-bracket">
+                    <line x1="86" y1="34" x2="164" y2="34" stroke="#247b74" stroke-width="1.8" />
+                    <polygon points="164,34 157,30 157,38" fill="#247b74" />
+                    <text x="125" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#247b74">Closing rate: vₐ − vᵦ</text>
+                  </g>
+
+                  <text x="190" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d2d44">
+                    Overtake time (when vₐ &gt; vᵦ): t = Δx₀ / (vₐ − vᵦ)
+                  </text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="ml-14">Page 7</span>
+              <span class="page-subtag">Spread 4 · Relative Velocity</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 8 (RIGHT) -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Visualized Walkthrough</span>
+                <span class="page-subtag">Overtake, Meeting &amp; Kinematics</span>
+              </div>
+
+              <h2 class="page-heading">Visualized Numerical Lab</h2>
+
+              <!-- Scenario & Step Controls -->
+              <div class="sim-controls" role="group" aria-label="Select motion scenario">
+                <button type="button" class="sim-btn active" id="btnOvertake" onclick="setScenario('overtake')">1. Same-Dir Overtake</button>
+                <button type="button" class="sim-btn" id="btnMeet" onclick="setScenario('meet')">2. Opposite-Dir Meet</button>
+                <button type="button" class="sim-btn" id="btnKin" onclick="setScenario('kinematic')">3. Braking / v²−v₀²</button>
+              </div>
+
+              <div class="sim-controls" role="group" aria-label="Step through calculation">
+                <button type="button" class="sim-btn active" id="stepBtn1" onclick="setStep(1)">Step 1: Given</button>
+                <button type="button" class="sim-btn" id="stepBtn2" onclick="setStep(2)">Step 2: Formula</button>
+                <button type="button" class="sim-btn" id="stepBtn3" onclick="setStep(3)">Step 3: Result</button>
+              </div>
+
+              <!-- Interactive Sliders -->
+              <div class="slider-row">
+                <div class="slider-box">
+                  <label for="sliderA">
+                    <span>Speed |vₐ|</span>
+                    <span id="valA" class="font-mono-math">25 m/s</span>
+                  </label>
+                  <input id="sliderA" type="range" min="5" max="40" value="25" oninput="updateSim()" />
+                </div>
+                <div class="slider-box">
+                  <label for="sliderB">
+                    <span id="labelB">Speed |vᵦ|</span>
+                    <span id="valB" class="font-mono-math">15 m/s</span>
+                  </label>
+                  <input id="sliderB" type="range" min="5" max="35" value="15" oninput="updateSim()" />
+                </div>
+              </div>
+
+              <!-- Live Visual Strip SVG -->
+              <div class="diagram-card mt-2 mb-2">
+                <svg id="simSvg" viewBox="0 0 380 86" class="w-full h-auto" role="img" aria-label="Live visual track showing initial separation and closing or braking motion">
+                  <line x1="24" y1="54" x2="356" y2="54" stroke="#1d2d44" stroke-width="2" />
+                  <line x1="48" y1="48" x2="48" y2="60" stroke="#9b2226" stroke-width="2" />
+                  <text x="48" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9b2226">Start (0 m)</text>
+
+                  <line x1="288" y1="48" x2="288" y2="60" stroke="#2b6f94" stroke-width="2" />
+                  <text id="simRightLabel" x="288" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b6f94">Δx₀ = 120 m</text>
+
+                  <circle id="simDotA" cx="48" cy="42" r="7" fill="#9b2226" />
+                  <text x="48" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9b2226">A</text>
+
+                  <circle id="simDotB" cx="288" cy="42" r="7" fill="#2b6f94" />
+                  <text id="simLabelB" x="288" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b6f94">B</text>
+                </svg>
+              </div>
+
+              <!-- Step-by-Step Readout -->
+              <div id="calcReadout" class="calc-readout"></div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">1.7 Relative Velocity &amp; Numericals</span>
+              <span class="mr-14">Page 8</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread" disabled>
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">End</span>
+            </button>
+          </article>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Bottom Pagination Controls -->
+    <nav class="bottom-nav" aria-label="Book page turning controls">
+      <button type="button" id="prevSpreadBtn" class="nav-btn" onclick="prevSpread()" disabled>← Previous Spread</button>
+      <span id="bottomSpreadIndicator" class="font-serif-book" style="font-size: 16px; color: #e6c885;">Spread 1 of 4 · Pages 1–2</span>
+      <button type="button" id="nextSpreadBtn" class="nav-btn" onclick="nextSpread()">Next Spread →</button>
+    </nav>
+  </main>
+
+  <script>
+    const totalSpreads = 4;
+    const pageRanges = {
+      1: "Pages 1–2",
+      2: "Pages 3–4",
+      3: "Pages 5–6",
+      4: "Pages 7–8"
+    };
+
+    let currentSpread = 1;
+    let currentScenario = "overtake";
+    let currentStep = 1;
+
+    function updateSpreadUI() {
+      document.querySelectorAll(".spread").forEach((sec) => {
+        sec.classList.toggle("active", Number(sec.dataset.spread) === currentSpread);
+      });
+
+      document.querySelectorAll(".jump-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.jump) === currentSpread);
+      });
+
+      const rangeLabel = pageRanges[currentSpread] || "";
+      document.getElementById("topSpreadIndicator").textContent = `Spread ${currentSpread} / 4 · ${rangeLabel}`;
+      document.getElementById("bottomSpreadIndicator").textContent = `Spread ${currentSpread} of 4 · ${rangeLabel}`;
+
+      document.getElementById("prevSpreadBtn").disabled = currentSpread === 1;
+      document.getElementById("nextSpreadBtn").disabled = currentSpread === totalSpreads;
+    }
+
+    function goToSpread(spreadNum) {
+      if (spreadNum >= 1 && spreadNum <= totalSpreads) {
+        currentSpread = spreadNum;
+        updateSpreadUI();
+      }
+    }
+
+    function nextSpread() {
+      if (currentSpread < totalSpreads) {
+        currentSpread += 1;
+        updateSpreadUI();
+      }
+    }
+
+    function prevSpread() {
+      if (currentSpread > 1) {
+        currentSpread -= 1;
+        updateSpreadUI();
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      const tag = event.target && event.target.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (event.key === "ArrowRight") nextSpread();
+      if (event.key === "ArrowLeft") prevSpread();
+    });
+
+    // Spread 4 Interactive Numerical Walkthrough
+    function setScenario(mode) {
+      currentScenario = mode;
+      document.getElementById("btnOvertake").classList.toggle("active", mode === "overtake");
+      document.getElementById("btnMeet").classList.toggle("active", mode === "meet");
+      document.getElementById("btnKin").classList.toggle("active", mode === "kinematic");
+
+      const labelB = document.getElementById("labelB");
+      const simLabelB = document.getElementById("simLabelB");
+      const simRightLabel = document.getElementById("simRightLabel");
+      const sliderA = document.getElementById("sliderA");
+      const sliderB = document.getElementById("sliderB");
+
+      if (mode === "overtake") {
+        labelB.textContent = "Speed |vᵦ|";
+        simLabelB.textContent = "B (ahead)";
+        simRightLabel.textContent = "Gap = 120 m";
+        sliderA.value = 25;
+        sliderB.value = 15;
+      } else if (mode === "meet") {
+        labelB.textContent = "Opposing |vᵦ|";
+        simLabelB.textContent = "B (←)";
+        simRightLabel.textContent = "Dist = 120 m";
+        sliderA.value = 20;
+        sliderB.value = 10;
+      } else {
+        labelB.textContent = "Decel a (m/s²)";
+        simLabelB.textContent = "Stop";
+        simRightLabel.textContent = "Brake zone";
+        sliderA.value = 20;
+        sliderB.value = 5;
+      }
+      updateSim();
+    }
+
+    function setStep(step) {
+      currentStep = step;
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`stepBtn${n}`).classList.toggle("active", n === step);
+      });
+      updateSim();
+    }
+
+    function updateSim() {
+      const aVal = Number(document.getElementById("sliderA").value);
+      const bVal = Number(document.getElementById("sliderB").value);
+
+      document.getElementById("valA").textContent = currentScenario === "kinematic" ? `${aVal} m/s` : `${aVal} m/s`;
+      document.getElementById("valB").textContent = currentScenario === "kinematic" ? `${bVal} m/s²` : `${bVal} m/s`;
+
+      const gap = 120;
+      const readout = document.getElementById("calcReadout");
+      const dotA = document.getElementById("simDotA");
+      const dotB = document.getElementById("simDotB");
+
+      if (currentScenario === "overtake") {
+        const relV = aVal - bVal;
+        if (relV > 0) {
+          const tMeet = gap / relV;
+          const xMeet = aVal * tMeet;
+          const ratio = Math.min(1, tMeet / 24);
+          dotA.setAttribute("cx", (48 + ratio * 240).toFixed(1));
+          dotB.setAttribute("cx", (288 - ratio * 40).toFixed(1));
+
+          if (currentStep === 1) {
+            readout.innerHTML = `<strong>Step 1 · Given:</strong> A starts at 0 m with vₐ = +${aVal} m/s; B starts at +${gap} m with vᵦ = +${bVal} m/s (same +x direction).`;
+          } else if (currentStep === 2) {
+            readout.innerHTML = `<strong>Step 2 · Formula:</strong> Relative velocity <span class="formula-chip">v<sub>AB</sub> = vₐ − vᵦ = ${aVal} − ${bVal} = ${relV} m/s</span>; overtake time <span class="formula-chip">t = Δx₀ / v<sub>AB</sub></span>.`;
+          } else {
+            readout.innerHTML = `<strong>Step 3 · Result:</strong> A overtakes B in <span class="formula-chip">${tMeet.toFixed(2)} s</span> at position <span class="formula-chip">x = ${xMeet.toFixed(1)} m</span>.`;
+          }
+        } else {
+          dotA.setAttribute("cx", "120");
+          dotB.setAttribute("cx", "288");
+          readout.innerHTML = `<strong>No Overtake (vₐ ≤ vᵦ):</strong> Since vₐ − vᵦ = ${relV} m/s ≤ 0, A cannot catch up to B. Increase |vₐ| above |vᵦ| to overtake!`;
+        }
+      } else if (currentScenario === "meet") {
+        const closingSpeed = aVal + bVal;
+        const tMeet = gap / closingSpeed;
+        const xMeet = aVal * tMeet;
+        const meetSvgX = 48 + (xMeet / gap) * 240;
+        dotA.setAttribute("cx", meetSvgX.toFixed(1));
+        dotB.setAttribute("cx", meetSvgX.toFixed(1));
+
+        if (currentStep === 1) {
+          readout.innerHTML = `<strong>Step 1 · Given:</strong> A at x = 0 m moves right (+${aVal} m/s) and B at x = ${gap} m moves left (−${bVal} m/s).`;
+        } else if (currentStep === 2) {
+          readout.innerHTML = `<strong>Step 2 · Formula:</strong> Relative approach speed is <span class="formula-chip">|vₐ − vᵦ| = ${aVal} + ${bVal} = ${closingSpeed} m/s</span>; <span class="formula-chip">t = d / (${aVal} + ${bVal})</span>.`;
+        } else {
+          readout.innerHTML = `<strong>Step 3 · Result:</strong> They meet after <span class="formula-chip">${tMeet.toFixed(2)} s</span> at <span class="formula-chip">x = ${xMeet.toFixed(1)} m</span> from A’s start.`;
+        }
+      } else {
+        const stopDist = (aVal * aVal) / (2 * bVal);
+        const stopTime = aVal / bVal;
+        const visualX = Math.min(332, 48 + stopDist * 0.45);
+        dotA.setAttribute("cx", visualX.toFixed(1));
+        dotB.setAttribute("cx", visualX.toFixed(1));
+
+        if (currentStep === 1) {
+          readout.innerHTML = `<strong>Step 1 · Given:</strong> Initial speed <span class="formula-chip">v₀ = ${aVal} m/s</span>, constant braking deceleration <span class="formula-chip">a = −${bVal} m/s²</span>, final speed <span class="formula-chip">v = 0</span>.`;
+        } else if (currentStep === 2) {
+          readout.innerHTML = `<strong>Step 2 · Formula:</strong> Using <span class="formula-chip">v² = v₀² + 2aΔx</span> → <span class="formula-chip">0 = v₀² − 2a·d<sub>s</sub></span>, so <span class="formula-chip">d<sub>s</sub> = v₀² / (2a)</span>.`;
+        } else {
+          readout.innerHTML = `<strong>Step 3 · Result:</strong> Stopping distance <span class="formula-chip">d<sub>s</sub> = ${stopDist.toFixed(1)} m</span> in braking time <span class="formula-chip">t = ${stopTime.toFixed(2)} s</span>.`;
+        }
+      }
+    }
+
+    updateSpreadUI();
+    updateSim();
+  </script>
+</body>
+</html>
