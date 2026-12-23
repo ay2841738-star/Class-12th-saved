@@ -1,0 +1,1271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1: Units and Measurement — Dimensional Formula & Analysis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --desk-dark: #231f1b;
+      --desk-mid: #2f2923;
+      --paper-cream: #faf4e6;
+      --paper-warm: #f3ead4;
+      --paper-edge: #dfd2b5;
+      --ink-navy: #1d2d44;
+      --ink-slate: #3a4a5e;
+      --accent-crimson: #9b2226;
+      --accent-gold: #c9971c;
+      --gold-glow: #f2c94c;
+      --teal-ok: #2a9d8f;
+      --blue-dim: #2b7a9b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink-slate);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(201, 151, 28, 0.13), transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(43, 122, 155, 0.12), transparent 45%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 12px),
+        linear-gradient(160deg, var(--desk-mid), var(--desk-dark));
+      overflow-x: hidden;
+    }
+
+    .font-serif-book { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono-math { font-family: 'JetBrains Mono', monospace; }
+
+    /* Open Book Container */
+    .book-wrapper {
+      perspective: 2200px;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .book-cover {
+      position: relative;
+      border-radius: 18px;
+      padding: 12px 14px 16px;
+      background: linear-gradient(135deg, #3c2a1e 0%, #2a1c14 50%, #3d2b1f 100%);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        0 10px 25px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 232, 185, 0.22);
+    }
+
+    /* Layered page thickness on outer edges */
+    .book-stack {
+      position: relative;
+      border-radius: 10px;
+      background:
+        linear-gradient(to right,
+          #cbbca0 0px, #efe5ce 2px, #cbbca0 4px, #f5ecda 6px, #cbbca0 8px,
+          transparent 9px, transparent calc(100% - 9px),
+          #cbbca0 calc(100% - 8px), #f5ecda calc(100% - 6px), #cbbca0 calc(100% - 4px), #efe5ce calc(100% - 2px), #cbbca0 100%);
+      padding: 0 8px;
+    }
+
+    /* Spread Grid */
+    .spread {
+      display: none;
+      grid-template-columns: 1fr;
+      position: relative;
+      min-height: 630px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--paper-cream);
+      box-shadow: inset 0 0 40px rgba(130, 100, 55, 0.14);
+    }
+
+    @media (min-width: 900px) {
+      .spread {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .spread.active {
+      display: grid;
+      animation: spreadFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes spreadFadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Central Spine Crease */
+    .spread::after { content: ""; display: none; }
+
+    @media (min-width: 900px) {
+      .spread::after {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 46px;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 10;
+        background: linear-gradient(
+          to right,
+          rgba(60, 40, 20, 0) 0%,
+          rgba(60, 40, 20, 0.08) 32%,
+          rgba(40, 25, 10, 0.22) 50%,
+          rgba(60, 40, 20, 0.08) 68%,
+          rgba(60, 40, 20, 0) 100%
+        );
+      }
+    }
+
+    /* Individual Page Paper Grain */
+    .book-page {
+      position: relative;
+      padding: 26px 28px 46px;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.55), transparent 50%),
+        radial-gradient(circle at 85% 90%, rgba(205, 185, 145, 0.22), transparent 50%),
+        repeating-linear-gradient(0deg, rgba(120, 95, 55, 0.018) 0 1px, transparent 1px 4px),
+        linear-gradient(to bottom, var(--paper-cream), var(--paper-warm));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-page.left-page {
+      border-bottom: 1px dashed rgba(130, 100, 55, 0.28);
+    }
+
+    @media (min-width: 900px) {
+      .book-page.left-page {
+        border-bottom: none;
+        padding-right: 36px;
+      }
+      .book-page.right-page {
+        padding-left: 36px;
+      }
+    }
+
+    /* ============================================
+       CURLING CORNER CLIPS (Left & Right)
+       ============================================ */
+    .corner-curl {
+      position: absolute;
+      bottom: 0;
+      width: 66px;
+      height: 66px;
+      z-index: 30;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      overflow: hidden;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .corner-curl.right-curl { right: 0; border-bottom-right-radius: 8px; }
+    .corner-curl.left-curl { left: 0; border-bottom-left-radius: 8px; }
+
+    .corner-curl:hover:not(:disabled),
+    .corner-curl:focus-visible:not(:disabled) {
+      width: 98px;
+      height: 98px;
+    }
+
+    .corner-curl:disabled { opacity: 0.22; cursor: default; }
+
+    .right-curl .curl-flap {
+      position: absolute; bottom: 0; right: 0; width: 100%; height: 100%;
+      background: linear-gradient(315deg, #cbbca0 0%, #f5ebd6 44%, #dfd2b5 50%, #fffaf0 56%, #cbbca0 100%);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      box-shadow: -6px -6px 14px rgba(35, 25, 15, 0.24);
+      transform-origin: bottom right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .right-curl:hover:not(:disabled) .curl-flap {
+      transform: scale(1.06) translate(-2px, -2px);
+      box-shadow: -10px -10px 22px rgba(35, 25, 15, 0.34);
+    }
+
+    .right-curl .curl-under {
+      position: absolute; bottom: 0; right: 0; width: 100%; height: 100%;
+      background: linear-gradient(315deg, #2a1f16 0%, #4e3b2a 60%, #7c664e 100%);
+      clip-path: polygon(100% 42%, 100% 100%, 42% 100%);
+      opacity: 0.85;
+    }
+
+    .left-curl .curl-flap {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(45deg, #cbbca0 0%, #f5ebd6 44%, #dfd2b5 50%, #fffaf0 56%, #cbbca0 100%);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+      box-shadow: 6px -6px 14px rgba(35, 25, 15, 0.24);
+      transform-origin: bottom left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .left-curl:hover:not(:disabled) .curl-flap {
+      transform: scale(1.06) translate(2px, -2px);
+      box-shadow: 10px -10px 22px rgba(35, 25, 15, 0.34);
+    }
+
+    .left-curl .curl-under {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(45deg, #2a1f16 0%, #4e3b2a 60%, #7c664e 100%);
+      clip-path: polygon(0 42%, 0 100%, 58% 100%);
+      opacity: 0.85;
+    }
+
+    .curl-label {
+      position: absolute; bottom: 6px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; color: #6c4d1f;
+      z-index: 32; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
+    }
+    .right-curl .curl-label { right: 8px; }
+    .left-curl .curl-label { left: 8px; }
+    .corner-curl:hover:not(:disabled) .curl-label { opacity: 1; }
+
+    /* ============================================
+       EXAM STAR & HIGHLIGHT BOXES
+       ============================================ */
+    .exam-star {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+      text-shadow: 0 0 8px rgba(242, 201, 76, 0.75);
+      font-size: 0.95rem;
+      line-height: 1;
+      margin-right: 6px;
+      flex-shrink: 0;
+      transform: translateY(-1px);
+    }
+
+    .exam-box {
+      background: rgba(201, 151, 28, 0.09);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 0 8px 8px 0;
+      padding: 9px 12px;
+    }
+
+    .formula-pill {
+      font-family: 'JetBrains Mono', monospace;
+      background: #fffdf7;
+      border: 1px solid rgba(29, 45, 68, 0.16);
+      color: var(--ink-navy);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .diagram-card {
+      background: #fffdf8;
+      border: 1px solid rgba(29, 45, 68, 0.14);
+      border-radius: 12px;
+      padding: 13px;
+      box-shadow: 0 4px 14px rgba(35, 25, 15, 0.06);
+      position: relative;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .diagram-card:hover {
+      border-color: rgba(201, 151, 28, 0.65);
+      box-shadow: 0 8px 22px rgba(201, 151, 28, 0.14);
+    }
+
+    .hover-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-crimson);
+      background: rgba(155, 34, 38, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ============================================
+       SPREAD 1: 7 BASE DIMENSION TILES
+       ============================================ */
+    .dim-tile {
+      position: relative;
+      background: #fffdf7;
+      border: 1px solid rgba(29, 45, 68, 0.16);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .dim-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+      background: #fffaf0;
+      box-shadow: 0 8px 18px rgba(201, 151, 28, 0.22);
+    }
+
+    .dim-tile .tile-role {
+      font-size: 9px;
+      color: #6c584c;
+      opacity: 0.72;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .dim-tile:hover .tile-role {
+      opacity: 1;
+      color: var(--accent-crimson);
+    }
+
+    /* SPREAD 1: FIG 1.1 PLANE & SOLID ANGLE HOVER */
+    .fig11 .arc-sweep {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 0;
+      transition: stroke 0.35s ease;
+    }
+    .fig11 .solid-patch {
+      opacity: 0.35;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      transform-origin: center;
+    }
+    .fig11 .ratio-proof {
+      opacity: 0.3;
+      transition: opacity 0.4s ease;
+    }
+    .fig11:hover .arc-sweep {
+      stroke: #9b2226;
+      animation: drawArc 0.9s ease forwards;
+    }
+    @keyframes drawArc {
+      from { stroke-dashoffset: 90; }
+      to { stroke-dashoffset: 0; }
+    }
+    .fig11:hover .solid-patch {
+      opacity: 0.92;
+      fill: #2b7a9b;
+    }
+    .fig11:hover .ratio-proof {
+      opacity: 1;
+    }
+
+    /* ============================================
+       SPREAD 2: FORMULA BUILDER TABS
+       ============================================ */
+    .tab-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid rgba(29, 45, 68, 0.2);
+      background: #fffdf7;
+      color: var(--ink-navy);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .tab-pill:hover {
+      border-color: var(--accent-gold);
+    }
+    .tab-pill.active {
+      background: var(--ink-navy);
+      color: #faf4e6;
+      border-color: var(--ink-navy);
+      box-shadow: 0 4px 10px rgba(29, 45, 68, 0.25);
+    }
+
+    .exp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #fffdf7;
+      border: 1.5px solid var(--blue-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--ink-navy);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .builder-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ============================================
+       SPREAD 3: TERM CANCEL CHECKER
+       ============================================ */
+    .term-box {
+      background: #fffdf7;
+      border: 1px solid rgba(29, 45, 68, 0.16);
+      border-radius: 8px;
+      padding: 7px 9px;
+      text-align: center;
+      transition: all 0.35s ease;
+    }
+    .checker-active .term-box {
+      border-color: var(--teal-ok);
+      background: rgba(42, 157, 143, 0.08);
+      transform: translateY(-2px);
+    }
+    .cancel-strike {
+      position: relative;
+      display: inline-block;
+      transition: color 0.35s ease;
+    }
+    .checker-active .cancel-strike {
+      color: #9b2226;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+
+    /* ============================================
+       SPREAD 4: SWINGING SIMPLE PENDULUM
+       ============================================ */
+    .pendulum-arm {
+      transform-origin: 120px 18px;
+      transform: rotate(0deg);
+      transition: transform 0.4s ease;
+    }
+    .pendulum-card:hover .pendulum-arm,
+    .pendulum-card.swinging .pendulum-arm {
+      animation: swingBob 2.2s ease-in-out infinite;
+    }
+    @keyframes swingBob {
+      0%, 100% { transform: rotate(-20deg); }
+      50% { transform: rotate(20deg); }
+    }
+    .pendulum-part {
+      opacity: 0.4;
+      transition: opacity 0.35s ease;
+    }
+    .pendulum-card:hover .pendulum-part,
+    .pendulum-card.swinging .pendulum-part {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="py-5 px-3 sm:px-6 flex flex-col items-center justify-center">
+
+  <!-- Top Utility Header -->
+  <header class="w-full max-w-[1180px] flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-[#e5c98a] font-semibold">NCERT Class 11 Physics · Interactive Study Book</p>
+      <h1 class="font-serif-book text-2xl sm:text-3xl font-bold text-[#faf4e6] tracking-wide">
+        Chapter 1: Units and Measurement — Dimensional Formula &amp; Analysis
+      </h1>
+    </div>
+    <div class="flex items-center gap-2 text-xs text-[#e8dcc4] bg-black/30 border border-[#c9971c]/35 px-3 py-1.5 rounded-full">
+      <span class="text-[#f2c94c] text-sm">★</span>
+      <span>= High-yield exam line</span>
+    </div>
+  </header>
+
+  <!-- OPEN BOOK WRAPPER -->
+  <main class="book-wrapper">
+    <div class="book-cover">
+      <div class="book-stack">
+
+        <!-- =====================================================
+             SPREAD 1: FUNDAMENTALS & THE 7 BASE DIMENSIONS
+             ===================================================== -->
+        <section class="spread active" data-spread="1" aria-label="Spread 1 of 4">
+          <!-- LEFT PAGE -->
+          <div class="book-page left-page">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#1d2d44]/15 pb-2 mb-4">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9b2226]">Chapter 1 • Units and Measurement</span>
+                <span class="font-serif-book italic text-sm text-[#6c584c]">1.4 Dimensions</span>
+              </div>
+
+              <h2 class="font-serif-book text-3xl sm:text-4xl font-bold text-[#1d2d44] leading-tight mb-3">
+                1.4 Dimensions of Physical Quantities
+              </h2>
+
+              <!-- Summarized Exam Notes -->
+              <div class="space-y-2.5 mb-4 text-[13px] leading-relaxed text-[#1d2d44]">
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>Definition:</strong> Dimensions of a physical quantity are the <strong>powers (exponents)</strong> to which the base quantities are raised to represent that quantity.
+                  </div>
+                </div>
+
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>Square brackets [ ]</strong> denote “the dimensions of” a quantity. <strong>Magnitudes/numbers are ignored</strong> — only the physical nature matters.
+                    <div class="text-[12px] text-[#3a4a5e] mt-1">
+                      e.g., initial velocity, final velocity, average velocity, and speed all have <span class="formula-pill">[L T⁻¹]</span>.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover Grid of the 7 Base Dimensions -->
+              <div class="mb-2 flex items-center justify-between">
+                <span class="text-[11px] uppercase tracking-[0.12em] font-bold text-[#6c584c]">The 7 Base Dimensions</span>
+                <span class="hover-badge">Hover each tile</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div class="dim-tile" tabindex="0">
+                  <div class="font-mono-math text-lg font-bold text-[#9b2226]">[L]</div>
+                  <div class="text-[11px] font-semibold text-[#1d2d44]">Length</div>
+                  <div class="tile-role">metre (m)</div>
+                </div>
+                <div class="dim-tile" tabindex="0">
+                  <div class="font-mono-math text-lg font-bold text-[#9b2226]">[M]</div>
+                  <div class="text-[11px] font-semibold text-[#1d2d44]">Mass</div>
+                  <div class="tile-role">kilogram (kg)</div>
+                </div>
+                <div class="dim-tile" tabindex="0">
+                  <div class="font-mono-math text-lg font-bold text-[#9b2226]">[T]</div>
+                  <div class="text-[11px] font-semibold text-[#1d2d44]">Time</div>
+                  <div class="tile-role">second (s)</div>
+                </div>
+                <div class="dim-tile" tabindex="0">
+                  <div class="font-mono-math text-lg font-bold text-[#2b7a9b]">[A]</div>
+                  <div class="text-[11px] font-semibold text-[#1d2d44]">Current</div>
+                  <div class="tile-role">ampere (A)</div>
+                </div>
+                <div class="dim-tile" tabindex="0">
+                  <div class="font-mono-math text-lg font-bold text-[#2b7a9b]">[K]</div>
+                  <div class="text-[11px] font-semibold text-[#1d2d44]">Temperature</div>
+                  <div class="tile-role">kelvin (K)</div>
+                </div>
+                <div class="dim-tile" tabindex="0">
+                  <div class="font-mono-math text-lg font-bold text-[#2b7a9b]">[cd]</div>
+                  <div class="text-[11px] font-semibold text-[#1d2d44]">Lum. Intensity</div>
+                  <div class="tile-role">candela (cd)</div>
+                </div>
+                <div class="dim-tile sm:col-span-2" tabindex="0">
+                  <div class="font-mono-math text-lg font-bold text-[#2b7a9b]">[mol]</div>
+                  <div class="text-[11px] font-semibold text-[#1d2d44]">Amount of Substance</div>
+                  <div class="tile-role">mole (mol) · 6.022×10²³ entities</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#1d2d44]/10 text-xs text-[#7c664e]">
+              <span class="ml-14 sm:ml-16">Page 1</span>
+              <span class="font-serif-book italic">Chapter 1 · 1.4</span>
+            </div>
+
+            <button class="corner-curl left-curl" type="button" onclick="prevSpread()" aria-label="Previous Spread" disabled>
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </div>
+
+          <!-- RIGHT PAGE -->
+          <div class="book-page right-page">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#1d2d44]/15 pb-2 mb-4">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1d2d44]">Section 1.2 Context</span>
+                <span class="text-xs font-mono-math text-[#9b2226]">Fig. 1.1</span>
+              </div>
+
+              <h3 class="font-serif-book text-2xl sm:text-3xl font-bold text-[#1d2d44] mb-2">
+                Plane Angle &amp; Solid Angle
+              </h3>
+              <p class="text-[13px] text-[#3a4a5e] mb-3">
+                Besides the 7 SI base units, two supplementary units measure geometry in 2D and 3D:
+              </p>
+
+              <!-- Interactive Diagram Fig 1.1 -->
+              <div class="diagram-card fig11 mb-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-[#1d2d44]">Fig. 1.1 — (a) Plane Angle &amp; (b) Solid Angle</span>
+                  <span class="hover-badge">Hover to sweep &amp; prove</span>
+                </div>
+
+                <svg viewBox="0 0 400 185" class="w-full h-auto" aria-label="Interactive diagram of plane angle d theta and solid angle d omega">
+                  <!-- (a) Plane Angle -->
+                  <text x="102" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1d2d44">(a) Plane Angle (dθ)</text>
+                  <line x1="28" y1="126" x2="150" y2="126" stroke="#1d2d44" stroke-width="1.6" />
+                  <line x1="28" y1="126" x2="132" y2="54" stroke="#1d2d44" stroke-width="1.6" />
+                  <path class="arc-sweep" d="M 150 126 A 122 122 0 0 0 132 54" fill="none" stroke="#2b7a9b" stroke-width="3" stroke-linecap="round" />
+                  <!-- small angle arc -->
+                  <path d="M 60 126 A 32 32 0 0 0 54 108" fill="none" stroke="#9b2226" stroke-width="1.6" />
+                  <text x="18" y="130" font-size="11" font-weight="700" fill="#1d2d44">O</text>
+                  <text x="72" y="84" font-size="11" font-style="italic" font-weight="600" fill="#1d2d44">r</text>
+                  <text x="64" y="118" font-size="10.5" font-weight="700" fill="#9b2226">dθ</text>
+                  <text x="155" y="92" font-size="11" font-weight="700" fill="#9b2226">ds</text>
+                  <text x="98" y="150" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#1d2d44">dθ = ds / r (rad)</text>
+                  <text class="ratio-proof" x="98" y="168" text-anchor="middle" font-size="10" font-family="JetBrains Mono" font-weight="700" fill="#2a9d8f">[L] / [L] = 1 (Dimensionless)</text>
+
+                  <!-- Divider -->
+                  <line x1="200" y1="24" x2="200" y2="170" stroke="#1d2d44" stroke-dasharray="3 3" opacity="0.2" />
+
+                  <!-- (b) Solid Angle -->
+                  <text x="300" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1d2d44">(b) Solid Angle (dΩ)</text>
+                  <!-- Cone edges -->
+                  <line x1="224" y1="110" x2="344" y2="54" stroke="#1d2d44" stroke-width="1.5" />
+                  <line x1="224" y1="110" x2="352" y2="136" stroke="#1d2d44" stroke-width="1.5" />
+                  <!-- Intercepted surface patch dA -->
+                  <ellipse class="solid-patch" cx="348" cy="95" rx="16" ry="42" fill="#a8dadc" stroke="#1d2d44" stroke-width="1.5" />
+                  <!-- small solid angle patch -->
+                  <ellipse cx="268" cy="100" rx="6" ry="13" fill="none" stroke="#9b2226" stroke-width="1.4" />
+                  <text x="213" y="114" font-size="11" font-weight="700" fill="#1d2d44">O</text>
+                  <text x="278" y="75" font-size="11" font-style="italic" font-weight="600" fill="#1d2d44">r</text>
+                  <text x="268" y="125" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9b2226">dΩ</text>
+                  <text x="372" y="99" font-size="11" font-weight="700" fill="#1d2d44">dA</text>
+                  <text x="300" y="150" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#1d2d44">dΩ = dA / r² (sr)</text>
+                  <text class="ratio-proof" x="300" y="168" text-anchor="middle" font-size="10" font-family="JetBrains Mono" font-weight="700" fill="#2a9d8f">[L²] / [L²] = 1 (Dimensionless)</text>
+                </svg>
+              </div>
+
+              <!-- Supplementary Units Summary Card -->
+              <div class="exam-box">
+                <div class="flex items-start text-[13px] text-[#1d2d44] leading-relaxed">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>Two Supplementary Units:</strong> <em>radian</em> (<span class="font-mono-math">rad</span>) for plane angle and <em>steradian</em> (<span class="font-mono-math">sr</span>) for solid angle. <strong>Both are dimensionless quantities</strong> because each is a ratio of identical dimensions!
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#1d2d44]/10 text-xs text-[#7c664e]">
+              <span class="font-serif-book italic">Sections 1.2 &amp; 1.4</span>
+              <span class="mr-14 sm:mr-16">Page 2</span>
+            </div>
+
+            <button class="corner-curl right-curl" type="button" onclick="nextSpread()" aria-label="Next Spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SPREAD 2: DIMENSIONAL FORMULAE & EQUATIONS
+             ===================================================== -->
+        <section class="spread" data-spread="2" aria-label="Spread 2 of 4">
+          <!-- LEFT PAGE -->
+          <div class="book-page left-page">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#1d2d44]/15 pb-2 mb-4">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9b2226]">Section 1.5</span>
+                <span class="font-serif-book italic text-sm text-[#6c584c]">Formulae &amp; Equations</span>
+              </div>
+
+              <h3 class="font-serif-book text-3xl font-bold text-[#1d2d44] mb-3">
+                Dimensional Formulae &amp; Equations
+              </h3>
+
+              <div class="space-y-2.5 text-[13px] text-[#1d2d44] leading-relaxed mb-4">
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>Dimensional Formula:</strong> An expression showing how and which base quantities represent the dimensions of a physical quantity.<br />
+                    <span class="text-[12px] text-[#3a4a5e]">e.g., Volume <span class="font-mono-math">[M⁰L³T⁰]</span>, Velocity <span class="font-mono-math">[M⁰LT⁻¹]</span>, Acceleration <span class="font-mono-math">[M⁰LT⁻²]</span>, Density <span class="font-mono-math">[ML⁻³T⁰]</span>.</span>
+                  </div>
+                </div>
+
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>Dimensional Equation:</strong> Obtained by equating a physical quantity with its dimensional formula.<br />
+                    <span class="text-[12px] text-[#3a4a5e]">e.g., <span class="font-mono-math">[F] = [M L T⁻²]</span>, <span class="font-mono-math">[V] = [M⁰L³T⁰]</span>.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Formula Builder -->
+              <div class="diagram-card">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-[#1d2d44]">Interactive Formula Builder</span>
+                  <span class="hover-badge">Click a quantity</span>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  <button type="button" class="tab-pill active" onclick="selectBuilder('force', this)">Force</button>
+                  <button type="button" class="tab-pill" onclick="selectBuilder('volume', this)">Volume</button>
+                  <button type="button" class="tab-pill" onclick="selectBuilder('speed', this)">Speed</button>
+                  <button type="button" class="tab-pill" onclick="selectBuilder('density', this)">Density</button>
+                </div>
+
+                <div id="builderOutput" class="bg-[#f7f1e3] border border-[#1d2d44]/12 rounded-xl p-3.5 text-center space-y-2 builder-pop">
+                  <div class="text-xs text-[#5c6b7a] font-semibold uppercase tracking-wider">Force = Mass × Acceleration</div>
+                  <div class="flex flex-wrap items-center justify-center gap-1.5 text-sm font-mono-math text-[#1d2d44]">
+                    <span class="exp-badge">[M¹]</span>
+                    <span class="font-bold text-[#9b2226]">×</span>
+                    <span class="exp-badge">[L¹]</span>
+                    <span class="font-bold text-[#9b2226]">÷</span>
+                    <span class="exp-badge">[T²]</span>
+                  </div>
+                  <div class="pt-1 border-t border-dashed border-[#1d2d44]/20">
+                    <span class="text-xs text-[#5c6b7a] mr-1">Result:</span>
+                    <span class="formula-pill text-base text-[#9b2226]">[F] = [M L T⁻²]</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#1d2d44]/10 text-xs text-[#7c664e]">
+              <span class="ml-14 sm:ml-16">Page 3</span>
+              <span class="font-serif-book italic">Chapter 1 · 1.5</span>
+            </div>
+
+            <button class="corner-curl left-curl" type="button" onclick="prevSpread()" aria-label="Previous Spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </div>
+
+          <!-- RIGHT PAGE -->
+          <div class="book-page right-page">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#1d2d44]/15 pb-2 mb-4">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#1d2d44]">Quick Reference</span>
+                <span class="font-serif-book italic text-sm text-[#6c584c]">Mechanics</span>
+              </div>
+
+              <h3 class="font-serif-book text-2xl sm:text-3xl font-bold text-[#1d2d44] mb-3">
+                Essential Dimensional Formulae
+              </h3>
+
+              <!-- Compact Table -->
+              <div class="overflow-hidden rounded-xl border border-[#1d2d44]/18 bg-[#fffdf7] shadow-sm mb-4">
+                <table class="w-full text-left border-collapse text-[12.5px]">
+                  <thead class="bg-[#1d2d44] text-[#faf4e6] text-[11px] uppercase tracking-wider">
+                    <tr>
+                      <th class="py-2 px-3">Quantity</th>
+                      <th class="py-2 px-3">Relation</th>
+                      <th class="py-2 px-3">Formula</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#1d2d44]/12">
+                    <tr class="hover:bg-[#faf4e6] transition-colors">
+                      <td class="py-2 px-3 font-semibold text-[#1d2d44]">Volume</td>
+                      <td class="py-2 px-3 text-[#5c6b7a]">l × b × h</td>
+                      <td class="py-2 px-3 font-mono-math font-bold text-[#9b2226]">[M⁰ L³ T⁰]</td>
+                    </tr>
+                    <tr class="hover:bg-[#faf4e6] transition-colors">
+                      <td class="py-2 px-3 font-semibold text-[#1d2d44]">Speed / Velocity</td>
+                      <td class="py-2 px-3 text-[#5c6b7a]">distance / time</td>
+                      <td class="py-2 px-3 font-mono-math font-bold text-[#9b2226]">[M⁰ L T⁻¹]</td>
+                    </tr>
+                    <tr class="hover:bg-[#faf4e6] transition-colors">
+                      <td class="py-2 px-3 font-semibold text-[#1d2d44]">Acceleration</td>
+                      <td class="py-2 px-3 text-[#5c6b7a]">velocity / time</td>
+                      <td class="py-2 px-3 font-mono-math font-bold text-[#9b2226]">[M⁰ L T⁻²]</td>
+                    </tr>
+                    <tr class="hover:bg-[#faf4e6] transition-colors">
+                      <td class="py-2 px-3 font-semibold text-[#1d2d44]">Force</td>
+                      <td class="py-2 px-3 text-[#5c6b7a]">mass × acc.</td>
+                      <td class="py-2 px-3 font-mono-math font-bold text-[#9b2226]">[M L T⁻²]</td>
+                    </tr>
+                    <tr class="hover:bg-[#faf4e6] transition-colors">
+                      <td class="py-2 px-3 font-semibold text-[#1d2d44]">Mass Density</td>
+                      <td class="py-2 px-3 text-[#5c6b7a]">mass / volume</td>
+                      <td class="py-2 px-3 font-mono-math font-bold text-[#9b2226]">[M L⁻³ T⁰]</td>
+                    </tr>
+                    <tr class="hover:bg-[#faf4e6] transition-colors">
+                      <td class="py-2 px-3 font-semibold text-[#1d2d44]">Work / Energy</td>
+                      <td class="py-2 px-3 text-[#5c6b7a]">force × disp.</td>
+                      <td class="py-2 px-3 font-mono-math font-bold text-[#9b2226]">[M L² T⁻²]</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="exam-box">
+                <div class="flex items-start text-[12.8px] text-[#1d2d44] leading-relaxed">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>Important Equivalence:</strong> Different physical quantities can share the exact same dimensional formula! For example, <strong>Work, Kinetic Energy, and Potential Energy</strong> all share <span class="formula-pill">[M L² T⁻²]</span>.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#1d2d44]/10 text-xs text-[#7c664e]">
+              <span class="font-serif-book italic">Section 1.5</span>
+              <span class="mr-14 sm:mr-16">Page 4</span>
+            </div>
+
+            <button class="corner-curl right-curl" type="button" onclick="nextSpread()" aria-label="Next Spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SPREAD 3: CHECKING DIMENSIONAL CONSISTENCY
+             ===================================================== -->
+        <section class="spread" data-spread="3" aria-label="Spread 3 of 4">
+          <!-- LEFT PAGE -->
+          <div class="book-page left-page">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#1d2d44]/15 pb-2 mb-4">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9b2226]">Section 1.6 &amp; 1.6.1</span>
+                <span class="font-serif-book italic text-sm text-[#6c584c]">Homogeneity</span>
+              </div>
+
+              <h3 class="font-serif-book text-3xl font-bold text-[#1d2d44] mb-3">
+                Checking Consistency of Equations
+              </h3>
+
+              <div class="space-y-3 text-[13.2px] text-[#1d2d44] leading-relaxed">
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>Principle of Homogeneity:</strong> Only physical quantities with the <strong>same dimensions</strong> can be added, subtracted, or equated.<br />
+                    <span class="text-[12px] text-[#3a4a5e]">You cannot add velocity to force, or subtract current from temperature!</span>
+                  </div>
+                </div>
+
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>Golden Rule:</strong> A dimensionally <em>wrong</em> equation <strong>MUST be wrong</strong>. However, a dimensionally <em>correct</em> equation need <strong>NOT be exact</strong> (it cannot verify dimensionless constants like <span class="font-mono-math">½</span> or <span class="font-mono-math">2π</span>).
+                  </div>
+                </div>
+
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>Dimensionless Arguments:</strong> Arguments of trigonometric, logarithmic, and exponential functions, as well as pure numbers and ratios (like <strong>refractive index</strong> or <strong>angle</strong>), are always dimensionless.
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 p-3 rounded-lg bg-[#1d2d44]/5 border border-[#1d2d44]/12 text-[12px] text-[#3a4a5e]">
+                <strong>Exam Tip:</strong> Dimensional consistency is a <em>necessary</em> condition, not a <em>sufficient</em> one. Always check the right-hand page examples!
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#1d2d44]/10 text-xs text-[#7c664e]">
+              <span class="ml-14 sm:ml-16">Page 5</span>
+              <span class="font-serif-book italic">Chapter 1 · 1.6.1</span>
+            </div>
+
+            <button class="corner-curl left-curl" type="button" onclick="prevSpread()" aria-label="Previous Spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </div>
+
+          <!-- RIGHT PAGE -->
+          <div class="book-page right-page">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#1d2d44]/15 pb-2 mb-4">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#2a9d8f]">Interactive Checker</span>
+                <span class="font-serif-book italic text-sm text-[#6c584c]">Examples 1.3 &amp; 1.4</span>
+              </div>
+
+              <!-- Interactive Term Cancellation Checker -->
+              <div class="diagram-card mb-3" id="checkerCard">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-[#1d2d44]">x = x₀ + v₀t + (½)at²</span>
+                  <button type="button" onclick="toggleChecker()" class="tab-pill active text-[11px] py-1 px-2.5" id="checkerBtn">
+                    Test Terms
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono-math">
+                  <div class="term-box">
+                    <div class="text-[#5c6b7a] text-[10px]">LHS: x</div>
+                    <div class="font-bold text-[#1d2d44] mt-1">[L]</div>
+                  </div>
+                  <div class="term-box">
+                    <div class="text-[#5c6b7a] text-[10px]">x₀</div>
+                    <div class="font-bold text-[#1d2d44] mt-1">[L]</div>
+                  </div>
+                  <div class="term-box">
+                    <div class="text-[#5c6b7a] text-[10px]">v₀t</div>
+                    <div class="font-bold text-[#1d2d44] mt-1">
+                      [L<span class="cancel-strike">T⁻¹</span>][<span class="cancel-strike">T</span>] = [L]
+                    </div>
+                  </div>
+                  <div class="term-box">
+                    <div class="text-[#5c6b7a] text-[10px]">(½)at²</div>
+                    <div class="font-bold text-[#1d2d44] mt-1">
+                      [L<span class="cancel-strike">T⁻²</span>][<span class="cancel-strike">T²</span>] = [L]
+                    </div>
+                  </div>
+                </div>
+                <p id="checkerStatus" class="text-[11px] text-center font-semibold text-[#2a9d8f] mt-2">
+                  Click “Test Terms” to cancel time powers and verify homogeneity!
+                </p>
+              </div>
+
+              <!-- Example 1.3 Brief Box -->
+              <div class="bg-[#fffdf7] border border-[#1d2d44]/14 rounded-lg px-3 py-2 text-[12px] mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span><strong>Ex 1.3:</strong> <span class="font-mono-math">½mv² = mgh</span></span>
+                <span class="font-mono-math text-[#2a9d8f] font-bold">LHS = RHS = [M L² T⁻²] ✓</span>
+              </div>
+
+              <!-- Example 1.4 Visualized Kinetic Energy Candidates -->
+              <div class="bg-[#fffdf7] border border-[#1d2d44]/14 rounded-xl p-3">
+                <p class="text-[11px] uppercase tracking-wider font-bold text-[#1d2d44] mb-2">
+                  Ex 1.4 — Kinetic Energy Candidates (<span class="font-mono-math">[M L² T⁻²]</span>)
+                </p>
+                <div class="space-y-1.5 text-[11.5px] font-mono-math">
+                  <div class="flex items-center justify-between px-2 py-1 rounded bg-[#9b2226]/8 text-[#9b2226]">
+                    <span>(a) K = m²v³</span>
+                    <span>[M²L³T⁻³] ✗ Ruled out</span>
+                  </div>
+                  <div class="flex items-center justify-between px-2 py-1 rounded bg-[#2a9d8f]/12 text-[#1d6f65] font-semibold">
+                    <span>(b) K = ½mv²</span>
+                    <span>[ML²T⁻²] ✓ Passes</span>
+                  </div>
+                  <div class="flex items-center justify-between px-2 py-1 rounded bg-[#9b2226]/8 text-[#9b2226]">
+                    <span>(c) K = ma</span>
+                    <span>[MLT⁻²] ✗ Ruled out</span>
+                  </div>
+                  <div class="flex items-center justify-between px-2 py-1 rounded bg-[#2a9d8f]/12 text-[#1d6f65] font-semibold">
+                    <span>(d) K = (3/16)mv²</span>
+                    <span>[ML²T⁻²] ✓ Passes*</span>
+                  </div>
+                  <div class="flex items-center justify-between px-2 py-1 rounded bg-[#9b2226]/8 text-[#9b2226]">
+                    <span>(e) K = ½mv² + ma</span>
+                    <span>Mixed dims ✗ Ruled out</span>
+                  </div>
+                </div>
+                <p class="text-[10.5px] text-[#5c6b7a] mt-1.5 italic">
+                  *Dimensions cannot distinguish (b) ½mv² from (d) (3/16)mv². Physics defines (b) as exact.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#1d2d44]/10 text-xs text-[#7c664e]">
+              <span class="font-serif-book italic">Section 1.6.1</span>
+              <span class="mr-14 sm:mr-16">Page 6</span>
+            </div>
+
+            <button class="corner-curl right-curl" type="button" onclick="nextSpread()" aria-label="Next Spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SPREAD 4: SIMPLE PENDULUM & LIMITATIONS
+             ===================================================== -->
+        <section class="spread" data-spread="4" aria-label="Spread 4 of 4">
+          <!-- LEFT PAGE -->
+          <div class="book-page left-page">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#1d2d44]/15 pb-2 mb-3">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9b2226]">Section 1.6.2</span>
+                <span class="font-serif-book italic text-sm text-[#6c584c]">Example 1.5</span>
+              </div>
+
+              <h3 class="font-serif-book text-2xl sm:text-3xl font-bold text-[#1d2d44] mb-2">
+                Deducing Relations: Simple Pendulum
+              </h3>
+
+              <!-- Interactive Swinging Pendulum Diagram -->
+              <div class="diagram-card pendulum-card mb-3" id="pendulumCard">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-[#1d2d44]">Simple Pendulum Parts</span>
+                  <span class="hover-badge">Hover to swing</span>
+                </div>
+                <svg viewBox="0 0 240 124" class="w-full max-w-[230px] mx-auto h-auto" aria-label="Interactive swinging simple pendulum showing length l, bob mass m, and gravity g">
+                  <!-- Ceiling support -->
+                  <line x1="65" y1="18" x2="175" y2="18" stroke="#1d2d44" stroke-width="3" stroke-linecap="round" />
+                  <g class="pendulum-arm">
+                    <!-- String of length l -->
+                    <line x1="120" y1="18" x2="120" y2="88" stroke="#3a4a5e" stroke-width="2" />
+                    <text class="pendulum-part" x="131" y="56" font-size="11" font-weight="700" fill="#9b2226">l</text>
+                    <!-- Bob of mass m -->
+                    <circle cx="120" cy="96" r="13" fill="#2b7a9b" stroke="#1d2d44" stroke-width="1.8" />
+                    <text x="120" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">m</text>
+                  </g>
+                  <!-- Gravity arrow g -->
+                  <g class="pendulum-part">
+                    <line x1="192" y1="54" x2="192" y2="88" stroke="#c9971c" stroke-width="2" />
+                    <polygon points="188,84 196,84 192,92" fill="#c9971c" />
+                    <text x="200" y="75" font-size="11" font-weight="700" fill="#9c7211">g</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Interactive Step-by-Step Tabs -->
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <button type="button" class="tab-pill active" onclick="showStep(1, this)">Step 1</button>
+                <button type="button" class="tab-pill" onclick="showStep(2, this)">Step 2</button>
+                <button type="button" class="tab-pill" onclick="showStep(3, this)">Step 3</button>
+                <button type="button" class="tab-pill" onclick="showStep(4, this)">Step 4</button>
+              </div>
+
+              <div id="stepDisplay" class="bg-[#fffdf7] border border-[#1d2d44]/16 rounded-xl p-3 text-[12.5px] font-mono-math text-[#1d2d44] min-h-[96px] flex flex-col justify-center builder-pop">
+                <div class="text-[10.5px] font-sans font-bold uppercase tracking-wider text-[#9b2226] mb-1">Step 1 · Assume Product Dependence</div>
+                <div class="text-base font-bold">T = k · lˣ · gʸ · mᶻ</div>
+                <div class="text-[11px] font-sans text-[#5c6b7a] mt-1">where k is a dimensionless constant.</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#1d2d44]/10 text-xs text-[#7c664e]">
+              <span class="ml-14 sm:ml-16">Page 7</span>
+              <span class="font-serif-book italic">Chapter 1 · 1.6.2</span>
+            </div>
+
+            <button class="corner-curl left-curl" type="button" onclick="prevSpread()" aria-label="Previous Spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </div>
+
+          <!-- RIGHT PAGE -->
+          <div class="book-page right-page">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#1d2d44]/15 pb-2 mb-4">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9b2226]">Exam Essential</span>
+                <span class="font-serif-book italic text-sm text-[#6c584c]">Limitations</span>
+              </div>
+
+              <h3 class="font-serif-book text-3xl font-bold text-[#1d2d44] mb-3">
+                Limitations of Dimensional Analysis
+              </h3>
+
+              <div class="space-y-2.5 text-[13px] text-[#1d2d44] leading-relaxed mb-5">
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>1. Dimensionless Constants:</strong> Cannot determine numerical constants like <span class="font-mono-math">k = 2π</span> or <span class="font-mono-math">½</span>.
+                  </div>
+                </div>
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>2. Validity vs. Exactness:</strong> Only tests dimensional validity, not the exact physical relationship between quantities.
+                  </div>
+                </div>
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>3. Same-Dimension Quantities:</strong> Cannot distinguish between different physical quantities that share the same dimensions (e.g., work vs. energy).
+                  </div>
+                </div>
+                <div class="exam-box flex items-start">
+                  <span class="exam-star">★</span>
+                  <div>
+                    <strong>4. Product-Type Limit:</strong> Generally limited to product-type dependence on <strong>up to three</strong> linearly independent physical quantities.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chapter Complete Stamp Card -->
+              <div class="rounded-xl border-2 border-dashed border-[#c9971c]/65 bg-[#faf1db] p-4 text-center">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#1d2d44] text-[#f2c94c] text-lg font-bold mb-2 shadow-sm">
+                  ✓
+                </div>
+                <h4 class="font-serif-book text-xl font-bold text-[#1d2d44]">Chapter 1 Core Notes Complete</h4>
+                <p class="text-xs text-[#5c6b7a] mt-1">
+                  End-of-chapter exercises are skipped for now as requested — ready to revisit anytime!
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[#1d2d44]/10 text-xs text-[#7c664e]">
+              <span class="font-serif-book italic">Section 1.6.2</span>
+              <span class="mr-14 sm:mr-16">Page 8</span>
+            </div>
+
+            <button class="corner-curl right-curl" type="button" onclick="nextSpread()" aria-label="Next Spread" disabled>
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">End</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <nav class="flex items-center justify-between mt-4 px-2 text-[#faf4e6]" aria-label="Book pagination">
+      <button id="prevBtn" type="button" onclick="prevSpread()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed border border-[#c9971c]/40 text-xs sm:text-sm font-semibold transition">
+        ← Previous Spread
+      </button>
+      <span id="spreadIndicator" class="font-serif-book text-base sm:text-lg tracking-wide text-[#e5c98a]">
+        Spread 1 of 4
+      </span>
+      <button id="nextBtn" type="button" onclick="nextSpread()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed border border-[#c9971c]/40 text-xs sm:text-sm font-semibold transition">
+        Next Spread →
+      </button>
+    </nav>
+  </main>
+
+  <script>
+    const totalSpreads = 4;
+    let currentSpread = 1;
+
+    function updateBookView() {
+      document.querySelectorAll('.spread').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.spread) === currentSpread);
+      });
+      document.getElementById('spreadIndicator').textContent = `Spread ${currentSpread} of ${totalSpreads}`;
+      document.getElementById('prevBtn').disabled = currentSpread === 1;
+      document.getElementById('nextBtn').disabled = currentSpread === totalSpreads;
+    }
+
+    function nextSpread() {
+      if (currentSpread < totalSpreads) {
+        currentSpread++;
+        updateBookView();
+      }
+    }
+
+    function prevSpread() {
+      if (currentSpread > 1) {
+        currentSpread--;
+        updateBookView();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSpread();
+      if (e.key === 'ArrowLeft') prevSpread();
+    });
+
+    // Spread 2: Formula Builder Data
+    const builderData = {
+      force: {
+        title: 'Force = Mass × Acceleration',
+        blocks: ['[M¹]', '×', '[L¹]', '÷', '[T²]'],
+        result: '[F] = [M L T⁻²]'
+      },
+      volume: {
+        title: 'Volume = Length × Breadth × Height',
+        blocks: ['[L¹]', '×', '[L¹]', '×', '[L¹]'],
+        result: '[V] = [M⁰ L³ T⁰]'
+      },
+      speed: {
+        title: 'Speed = Distance ÷ Time',
+        blocks: ['[L¹]', '÷', '[T¹]'],
+        result: '[v] = [M⁰ L T⁻¹]'
+      },
+      density: {
+        title: 'Mass Density = Mass ÷ Volume',
+        blocks: ['[M¹]', '÷', '[L³]'],
+        result: '[ρ] = [M L⁻³ T⁰]'
+      }
+    };
+
+    function selectBuilder(key, btn) {
+      const container = btn.parentElement;
+      container.querySelectorAll('.tab-pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const item = builderData[key];
+      const out = document.getElementById('builderOutput');
+      const blocksHTML = item.blocks
+        .map((token) =>
+          token === '×' || token === '÷'
+            ? `<span class="font-bold text-[#9b2226]">${token}</span>`
+            : `<span class="exp-badge">${token}</span>`
+        )
+        .join('');
+
+      out.classList.remove('builder-pop');
+      void out.offsetWidth;
+      out.innerHTML = `
+        <div class="text-xs text-[#5c6b7a] font-semibold uppercase tracking-wider">${item.title}</div>
+        <div class="flex flex-wrap items-center justify-center gap-1.5 text-sm font-mono-math text-[#1d2d44]">${blocksHTML}</div>
+        <div class="pt-1 border-t border-dashed border-[#1d2d44]/20">
+          <span class="text-xs text-[#5c6b7a] mr-1">Result:</span>
+          <span class="formula-pill text-base text-[#9b2226]">${item.result}</span>
+        </div>
+      `;
+      out.classList.add('builder-pop');
+    }
+
+    // Spread 3: Term Checker Toggle
+    function toggleChecker() {
+      const card = document.getElementById('checkerCard');
+      const status = document.getElementById('checkerStatus');
+      const btn = document.getElementById('checkerBtn');
+      const active = card.classList.toggle('checker-active');
+      if (active) {
+        status.textContent = 'Every term simplifies to [L]! Equation is dimensionally consistent ✓';
+        btn.textContent = 'Reset Terms';
+      } else {
+        status.textContent = 'Click “Test Terms” to cancel time powers and verify homogeneity!';
+        btn.textContent = 'Test Terms';
+      }
+    }
+
+    // Spread 4: Simple Pendulum Steps
+    const pendulumSteps = {
+      1: {
+        label: 'Step 1 · Assume Product Dependence',
+        eq: 'T = k · lˣ · gʸ · mᶻ',
+        note: 'where k is a dimensionless constant and x, y, z are exponents.'
+      },
+      2: {
+        label: 'Step 2 · Substitute Dimensions',
+        eq: '[M⁰ L⁰ T¹] = [L]ˣ [L T⁻²]ʸ [M]ᶻ = [Mᶻ Lˣ⁺ʸ T⁻²ʸ]',
+        note: 'Collect base powers of [M], [L], and [T] on the RHS.'
+      },
+      3: {
+        label: 'Step 3 · Equate Exponents',
+        eq: 'z = 0,  -2y = 1 ⇒ y = -½,  x + y = 0 ⇒ x = ½',
+        note: 'Time period does NOT depend on bob mass m (since z = 0)!'
+      },
+      4: {
+        label: 'Step 4 · Final Result',
+        eq: 'T = k √(l / g)   (actual k = 2π)',
+        note: 'Constant 2π cannot be found by dimensional analysis.'
+      }
+    };
+
+    function showStep(stepNum, btn) {
+      const container = btn.parentElement;
+      container.querySelectorAll('.tab-pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const step = pendulumSteps[stepNum];
+      const box = document.getElementById('stepDisplay');
+      box.classList.remove('builder-pop');
+      void box.offsetWidth;
+      box.innerHTML = `
+        <div class="text-[10.5px] font-sans font-bold uppercase tracking-wider text-[#9b2226] mb-1">${step.label}</div>
+        <div class="text-sm sm:text-base font-bold text-[#1d2d44]">${step.eq}</div>
+        <div class="text-[11px] font-sans text-[#5c6b7a] mt-1">${step.note}</div>
+      `;
+      box.classList.add('builder-pop');
+    }
+
+    updateBookView();
+  </script>
+</body>
+</html>
