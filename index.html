@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12th — PCM Scrapbook</title>
+
+  <!-- Editorial serif, handwritten script & vintage typewriter fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <!-- Load Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       Palette & Design Tokens
+       ========================================================================== */
+    :root {
+      --desk-bg: #f4efe6;
+      --denim-deep: #1e325c;
+      --denim-mid: #2a4373;
+      --denim-dusty: #4f6b9a;
+      --cream-paper: #f8f3e6;
+      --cream-aged: #efe6d5;
+      --lace-white: #fdfbf7;
+      --gold-foil: #d4af37;
+      --gold-dark: #9c7b1e;
+      --burgundy: #7a3040;
+      --ink: #222938;
+      --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bow: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--desk-bg);
+      /* Layered warm linen grain + faint graph paper grid */
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.7), transparent 55%),
+        radial-gradient(ellipse at 85% 90%, rgba(212, 175, 55, 0.12), transparent 50%),
+        linear-gradient(to right, rgba(30, 50, 92, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 50, 92, 0.045) 1px, transparent 1px),
+        repeating-linear-gradient(
+          45deg,
+          rgba(122, 48, 64, 0.012) 0px,
+          rgba(122, 48, 64, 0.012) 2px,
+          transparent 2px,
+          transparent 6px
+        );
+      background-size: auto, auto, 32px 32px, 32px 32px, auto;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-script { font-family: 'Caveat', cursive; }
+    .font-typewriter { font-family: 'Courier Prime', monospace; }
+
+    /* ==========================================================================
+       Entrance Animations (Pieces softly settle onto the desk)
+       ========================================================================== */
+    .settle-in {
+      opacity: 0;
+      transform: translateY(22px) rotate(var(--rest-rot, 0deg)) scale(0.97);
+      animation: settleOnDesk 0.9s var(--ease-paper) forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    @keyframes settleOnDesk {
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--rest-rot, 0deg)) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       Fabric & Paper Textures
+       ========================================================================== */
+    .denim-texture {
+      background-color: var(--denim-deep);
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.055) 0px,
+          rgba(255, 255, 255, 0.055) 1px,
+          transparent 1px,
+          transparent 3.5px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(10, 18, 36, 0.25) 0px,
+          rgba(10, 18, 36, 0.25) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 30% 20%, rgba(79, 107, 154, 0.45), transparent 65%);
+    }
+
+    .denim-stitched {
+      position: relative;
+      border-radius: 10px;
+      box-shadow:
+        0 18px 34px -14px rgba(18, 28, 52, 0.42),
+        0 4px 10px -2px rgba(18, 28, 52, 0.2);
+    }
+
+    .denim-stitched::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1.8px dashed rgba(253, 251, 247, 0.85);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    /* Blue-and-cream striped fabric backing */
+    .striped-fabric {
+      background-color: #ebe2d0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #23406d 0px,
+        #23406d 7px,
+        #ebe2d0 7px,
+        #ebe2d0 14px,
+        #3b5984 14px,
+        #3b5984 17px,
+        #ebe2d0 17px,
+        #ebe2d0 22px
+      );
+      box-shadow: 0 10px 24px -10px rgba(18, 28, 52, 0.35);
+    }
+
+    /* Navy-and-cream gingham plaid with burgundy stars */
+    .gingham-plaid {
+      background-color: #f3ecdd;
+      background-image:
+        linear-gradient(90deg, rgba(30, 50, 92, 0.42) 50%, transparent 50%),
+        linear-gradient(rgba(30, 50, 92, 0.42) 50%, transparent 50%);
+      background-size: 28px 28px;
+      box-shadow: 0 12px 24px -10px rgba(18, 28, 52, 0.32);
+    }
+
+    /* Torn-edge crumpled cream paper texture */
+    .torn-paper {
+      background-color: var(--cream-paper);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.65), transparent 45%),
+        radial-gradient(circle at 78% 72%, rgba(196, 174, 134, 0.22), transparent 52%),
+        linear-gradient(125deg, rgba(255,255,255,0.4) 0%, rgba(235,224,200,0.45) 50%, rgba(255,255,255,0.3) 100%);
+      clip-path: polygon(
+        0% 2%, 3% 0%, 8% 2%, 14% 0%, 21% 1.8%, 29% 0.3%, 36% 2%, 44% 0.4%, 52% 1.6%,
+        60% 0.2%, 68% 1.9%, 75% 0%, 83% 1.5%, 90% 0.3%, 96% 1.8%, 100% 0%,
+        98.6% 9%, 100% 18%, 98.4% 28%, 100% 39%, 98.8% 51%, 100% 62%, 98.5% 74%, 100% 85%, 98.8% 96%, 100% 100%,
+        93% 98.4%, 85% 100%, 77% 98.2%, 69% 100%, 60% 98.6%, 51% 100%, 42% 98.2%, 33% 100%, 24% 98.5%, 15% 100%, 7% 98.2%, 0% 100%,
+        1.4% 90%, 0% 79%, 1.6% 68%, 0% 56%, 1.4% 44%, 0% 33%, 1.5% 22%, 0% 11%
+      );
+      filter: drop-shadow(0 8px 14px rgba(18, 28, 52, 0.2));
+    }
+
+    /* Subtle gold foil sheen */
+    .gold-foil {
+      filter: drop-shadow(0 4px 7px rgba(110, 82, 16, 0.35));
+      transition: transform 0.35s var(--ease-bow), filter 0.35s ease;
+    }
+
+    .gold-foil:hover {
+      transform: scale(1.14) rotate(8deg);
+      filter: drop-shadow(0 8px 12px rgba(160, 120, 20, 0.48));
+    }
+
+    /* ==========================================================================
+       Interactive 1: Satin Ribbon Bows Curl Up on Hover
+       ========================================================================== */
+    .satin-bow {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform-origin: center bottom;
+      transition:
+        transform 0.45s var(--ease-bow),
+        filter 0.45s var(--ease-paper);
+      filter: drop-shadow(0 6px 8px rgba(18, 28, 52, 0.28));
+      will-change: transform;
+    }
+
+    .satin-bow:hover,
+    .satin-bow:focus-visible {
+      transform: perspective(400px) rotateX(18deg) translateY(-6px) scale(1.06);
+      filter: drop-shadow(0 16px 16px rgba(18, 28, 52, 0.34));
+      outline: none;
+    }
+
+    .satin-bow .bow-loop-left,
+    .satin-bow .bow-loop-right,
+    .satin-bow .bow-tail-left,
+    .satin-bow .bow-tail-right {
+      transition: transform 0.45s var(--ease-bow);
+      transform-box: fill-box;
+    }
+
+    .satin-bow .bow-loop-left { transform-origin: right center; }
+    .satin-bow .bow-loop-right { transform-origin: left center; }
+    .satin-bow .bow-tail-left { transform-origin: top right; }
+    .satin-bow .bow-tail-right { transform-origin: top left; }
+
+    .satin-bow:hover .bow-loop-left {
+      transform: rotate(-11deg) translateY(-2px);
+    }
+
+    .satin-bow:hover .bow-loop-right {
+      transform: rotate(11deg) translateY(-2px);
+    }
+
+    .satin-bow:hover .bow-tail-left {
+      transform: rotate(10deg) translate(-2px, -3px) scaleY(0.95);
+    }
+
+    .satin-bow:hover .bow-tail-right {
+      transform: rotate(-10deg) translate(2px, -3px) scaleY(0.95);
+    }
+
+    /* ==========================================================================
+       Interactive 2: Multi-Page Scrapbook Stack with Corner Peel on Hover
+       ========================================================================== */
+    .scrapbook-stage {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      aspect-ratio: 4 / 5;
+      perspective: 1400px;
+      margin: 0 auto;
+    }
+
+    .scrapbook-page {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      transition:
+        transform 0.6s var(--ease-paper),
+        opacity 0.5s ease,
+        box-shadow 0.5s var(--ease-paper),
+        z-index 0s;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Stacked offset positions for 3 layers: front, middle, back */
+    .scrapbook-page[data-depth="0"] {
+      z-index: 30;
+      transform: translate(0px, 0px) rotate(-1deg);
+      box-shadow: 0 22px 44px -18px rgba(18, 28, 52, 0.42);
+    }
+
+    .scrapbook-page[data-depth="1"] {
+      z-index: 20;
+      transform: translate(16px, 14px) rotate(2.4deg) scale(0.985);
+      box-shadow: 0 18px 34px -16px rgba(18, 28, 52, 0.34);
+    }
+
+    .scrapbook-page[data-depth="2"] {
+      z-index: 10;
+      transform: translate(30px, 26px) rotate(5deg) scale(0.97);
+      box-shadow: 0 14px 28px -14px rgba(18, 28, 52, 0.28);
+    }
+
+    /* Inner paper surface that curls back on hover */
+    .page-surface {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: var(--cream-paper);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.7), transparent 45%),
+        linear-gradient(to bottom, transparent 31px, rgba(79, 107, 154, 0.14) 32px),
+        linear-gradient(to right, transparent 42px, rgba(122, 48, 64, 0.22) 43px, transparent 44px);
+      background-size: auto, 100% 32px, 100% 100%;
+      border: 1px solid rgba(30, 50, 92, 0.16);
+      /* Subtle clip at bottom-right expands into peel diagonal on hover */
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+      transition: clip-path 0.55s var(--ease-paper);
+    }
+
+    /* Curl flap: underside of the lifting bottom-right corner */
+    .corner-peel-flap {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      z-index: 25;
+      background: linear-gradient(
+        135deg,
+        #fffdf9 0%,
+        #f2ead9 46%,
+        #d8cab0 72%,
+        #bfb094 100%
+      );
+      border-top-left-radius: 10px;
+      box-shadow: -8px -8px 20px rgba(18, 28, 52, 0.28);
+      opacity: 0;
+      transition:
+        width 0.55s var(--ease-paper),
+        height 0.55s var(--ease-paper),
+        opacity 0.3s ease;
+    }
+
+    /* Soft shadow cast onto the revealed page underneath */
+    .corner-peel-shadow {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      z-index: 22;
+      background: linear-gradient(
+        315deg,
+        rgba(18, 28, 52, 0.32) 0%,
+        rgba(18, 28, 52, 0.08) 45%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition:
+        width 0.55s var(--ease-paper),
+        height 0.55s var(--ease-paper),
+        opacity 0.35s ease;
+    }
+
+    /* Subtle "hover to peek" badge in the bottom-right corner */
+    .peek-hint {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 26;
+      transition: opacity 0.3s ease, transform 0.4s var(--ease-paper);
+    }
+
+    /* HOVER PEEL EFFECT on the active top page */
+    .scrapbook-page[data-depth="0"]:hover {
+      transform: translate(-3px, -5px) rotate(-1.6deg);
+    }
+
+    .scrapbook-page[data-depth="0"]:hover .page-surface {
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 118px), calc(100% - 118px) 100%, 0 100%);
+    }
+
+    .scrapbook-page[data-depth="0"]:hover .corner-peel-flap {
+      width: 118px;
+      height: 118px;
+      opacity: 1;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      transform: rotate(0deg);
+    }
+
+    .scrapbook-page[data-depth="0"]:hover .corner-peel-shadow {
+      width: 146px;
+      height: 146px;
+      opacity: 1;
+    }
+
+    .scrapbook-page[data-depth="0"]:hover .peek-hint {
+      opacity: 0;
+      transform: translate(-12px, -12px);
+    }
+
+    /* Slight peek-out nudge on the page right behind when hovering the front page */
+    .scrapbook-stage:hover .scrapbook-page[data-depth="1"] {
+      transform: translate(22px, 18px) rotate(3.2deg) scale(0.99);
+    }
+
+    /* Stitched Denim Bookmark Tabs */
+    .denim-tab {
+      position: relative;
+      transition:
+        transform 0.35s var(--ease-bow),
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .denim-tab::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed rgba(253, 251, 247, 0.72);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .denim-tab:hover {
+      transform: translateX(6px);
+    }
+
+    .denim-tab.active {
+      background-color: var(--burgundy);
+      transform: translateX(10px) scale(1.03);
+      box-shadow: 0 10px 20px -8px rgba(122, 48, 64, 0.55);
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s var(--ease-bow), opacity 0.35s ease;
+    }
+
+    .toast-banner.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .settle-in {
+        opacity: 1 !important;
+        transform: rotate(var(--rest-rot, 0deg)) !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1e325c]/20 selection:text-[#1e325c]">
+
+  <!-- Main Desk Container -->
+  <main class="relative max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 min-h-screen flex flex-col justify-center">
+
+    <!-- Top Scrapbook Title Header -->
+    <header class="text-center mb-10 sm:mb-12 relative z-20 settle-in" style="--delay: 40ms; --rest-rot: 0deg;">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fdfbf7]/80 border border-[#1e325c]/20 shadow-sm mb-3">
+        <span class="w-2 h-2 rounded-full bg-[#7a3040]"></span>
+        <span class="font-typewriter text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#1e325c]">
+          Study Archive &bull; Class XII
+        </span>
+        <span class="w-2 h-2 rounded-full bg-[#d4af37]"></span>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 sm:gap-5">
+        <!-- Small Decorative Satin Bow (Left) -->
+        <button type="button" class="satin-bow hidden sm:inline-flex" aria-label="Decorative satin ribbon bow">
+          <svg width="58" height="44" viewBox="0 0 80 60" fill="none">
+            <defs>
+              <linearGradient id="bowNavy1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4f6b9a"/>
+                <stop offset="50%" stop-color="#2a4373"/>
+                <stop offset="100%" stop-color="#18284a"/>
+              </linearGradient>
+            </defs>
+            <path class="bow-tail-left" d="M37 26 L18 54 L27 51 L31 58 L41 29 Z" fill="url(#bowNavy1)"/>
+            <path class="bow-tail-right" d="M43 26 L62 54 L53 51 L49 58 L39 29 Z" fill="url(#bowNavy1)"/>
+            <path class="bow-loop-left" d="M39 25 C22 4, 4 11, 8 27 C11 39, 26 36, 39 27 Z" fill="url(#bowNavy1)" stroke="#fdfbf7" stroke-width="0.6" stroke-opacity="0.35"/>
+            <path class="bow-loop-right" d="M41 25 C58 4, 76 11, 72 27 C69 39, 54 36, 41 27 Z" fill="url(#bowNavy1)" stroke="#fdfbf7" stroke-width="0.6" stroke-opacity="0.35"/>
+            <rect x="34" y="19" width="12" height="12" rx="4" fill="#1e325c" stroke="#7a93be" stroke-width="0.7"/>
+          </svg>
+        </button>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-[#1e325c]">
+          Class 12<sup class="text-2xl sm:text-3xl font-script text-[#7a3040] ml-0.5">th</sup>
+          <span class="font-script font-semibold text-[#4f6b9a] mx-1">&mdash;</span>
+          <span class="italic text-[#7a3040]">PCM</span>
+        </h1>
+
+        <!-- Small Decorative Satin Bow (Right) -->
+        <button type="button" class="satin-bow hidden sm:inline-flex" aria-label="Decorative satin ribbon bow">
+          <svg width="58" height="44" viewBox="0 0 80 60" fill="none">
+            <defs>
+              <linearGradient id="bowBurg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a24c5d"/>
+                <stop offset="55%" stop-color="#7a3040"/>
+                <stop offset="100%" stop-color="#4e1b26"/>
+              </linearGradient>
+            </defs>
+            <path class="bow-tail-left" d="M37 26 L18 54 L27 51 L31 58 L41 29 Z" fill="url(#bowBurg1)"/>
+            <path class="bow-tail-right" d="M43 26 L62 54 L53 51 L49 58 L39 29 Z" fill="url(#bowBurg1)"/>
+            <path class="bow-loop-left" d="M39 25 C22 4, 4 11, 8 27 C11 39, 26 36, 39 27 Z" fill="url(#bowBurg1)" stroke="#fdfbf7" stroke-width="0.6" stroke-opacity="0.35"/>
+            <path class="bow-loop-right" d="M41 25 C58 4, 76 11, 72 27 C69 39, 54 36, 41 27 Z" fill="url(#bowBurg1)" stroke="#fdfbf7" stroke-width="0.6" stroke-opacity="0.35"/>
+            <rect x="34" y="19" width="12" height="12" rx="4" fill="#632230" stroke="#c88592" stroke-width="0.7"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="font-script text-xl sm:text-2xl text-[#4f6b9a] mt-1">
+        Hover the corner of a page to peek underneath &bull; click to open notes
+      </p>
+    </header>
+
+    <!-- Main Scrapbook Desk Layout -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+
+      <!-- LEFT COLUMN: Vintage Denim Patch + Safety Pin + Lace Doily Heart -->
+      <aside class="lg:col-span-3 flex flex-col items-center gap-7 order-2 lg:order-1">
+
+        <!-- Stitched Navy Denim Patch with Torn Cream Note, Safety Pin & Distressed Star -->
+        <div class="relative w-60 sm:w-64 p-4 denim-texture denim-stitched settle-in" style="--delay: 180ms; --rest-rot: -4deg;">
+          <!-- Antique-Gold Safety Pin SVG -->
+          <svg class="absolute -top-6 -left-4 w-16 h-16 z-20 drop-shadow-md pointer-events-none" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M22 14 C16 8, 6 16, 12 24 L46 66 C52 73, 62 66, 56 58 L28 24" stroke="#b99335" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M22 14 C16 8, 6 16, 12 24 L46 66 C52 73, 62 66, 56 58 L28 24" stroke="#f0d77d" stroke-width="1.2" stroke-linecap="round"/>
+            <ellipse cx="16" cy="18" rx="7" ry="10" transform="rotate(-38 16 18)" fill="#d4af37" stroke="#856619" stroke-width="1.5"/>
+            <circle cx="52" cy="63" r="4.5" fill="none" stroke="#9c7b1e" stroke-width="2.2"/>
+          </svg>
+
+          <!-- Distressed Denim Star Badge -->
+          <svg class="absolute -top-3 left-8 w-11 h-11 z-20 drop-shadow-md" viewBox="0 0 60 60" aria-hidden="true">
+            <polygon points="30,3 38,21 57,22 42,35 47,54 30,44 13,54 18,35 3,22 22,21"
+                     fill="#4f6b9a" stroke="#fdfbf7" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <polygon points="30,11 35,23 48,24 38,32 41,45 30,38 19,45 22,32 12,24 25,23"
+                     fill="#1e325c"/>
+          </svg>
+
+          <!-- Torn Cream Note inside Denim Patch -->
+          <div class="torn-paper px-5 py-6 mt-5 text-center">
+            <p class="font-typewriter text-[10px] tracking-[0.18em] uppercase text-[#7a3040] mb-1">Binder Note</p>
+            <p class="font-script text-2xl leading-snug text-[#1e325c]">
+              formulas, derivations &amp; late-night study sparks &#10022;
+            </p>
+            <div class="mt-3 pt-2 border-t border-dashed border-[#1e325c]/25 font-typewriter text-[10px] text-[#4f6b9a]">
+              Session 2026&ndash;27
+            </div>
+          </div>
+        </div>
+
+        <!-- Vintage Lace-Trimmed Blue Denim Heart Doily -->
+        <div class="relative settle-in" style="--delay: 300ms; --rest-rot: 5deg;">
+          <svg class="w-44 h-40 drop-shadow-lg" viewBox="0 0 200 180" fill="none" aria-label="Vintage lace-trimmed blue heart doily">
+            <!-- Outer Crochet Lace Scallops -->
+            <path d="M100 164 C60 132, 16 98, 16 58 C16 31, 38 12, 62 12 C79 12, 92 22, 100 35 C108 22, 121 12, 138 12 C162 12, 184 31, 184 58 C184 98, 140 132, 100 164 Z"
+                  fill="#fdfbf7" stroke="#2a4373" stroke-width="2" stroke-dasharray="4 4"/>
+            <!-- Delicate Eyelet Lace Rim -->
+            <path d="M100 156 C64 126, 24 94, 24 58 C24 35, 42 20, 62 20 C78 20, 91 30, 100 44 C109 30, 122 20, 138 20 C158 20, 176 35, 176 58 C176 94, 136 126, 100 156 Z"
+                  fill="#fdfbf7" stroke="#d8cfc0" stroke-width="2.5" stroke-dasharray="2 3"/>
+            <!-- Inner Woven Blue Linen Heart -->
+            <path d="M100 144 C70 118, 36 90, 36 60 C36 42, 49 30, 64 30 C78 30, 90 40, 100 54 C110 40, 122 30, 136 30 C151 30, 164 42, 164 60 C164 90, 130 118, 100 144 Z"
+                  fill="#486496"/>
+            <!-- Woven crosshatch lines inside heart -->
+            <path d="M100 144 C70 118, 36 90, 36 60 C36 42, 49 30, 64 30 C78 30, 90 40, 100 54 C110 40, 122 30, 136 30 C151 30, 164 42, 164 60 C164 90, 130 118, 100 144 Z"
+                  fill="none" stroke="#fdfbf7" stroke-width="3.5" stroke-dasharray="3 3"/>
+            <text x="100" y="88" text-anchor="middle" fill="#fdfbf7" font-family="Caveat, cursive" font-size="22" font-weight="600">
+              P &bull; C &bull; M
+            </text>
+            <text x="100" y="106" text-anchor="middle" fill="#e6dcc8" font-family="Courier Prime, monospace" font-size="9" letter-spacing="2">
+              CLASS 12
+            </text>
+          </svg>
+        </div>
+
+      </aside>
+
+      <!-- CENTER COLUMN: Stacked Multi-Page Scrapbook with Corner Peel -->
+      <div class="lg:col-span-6 order-1 lg:order-2 flex flex-col items-center">
+
+        <!-- Main Satin Ribbon Bow perched on top of the scrapbook stack -->
+        <div class="relative z-40 -mb-6 settle-in" style="--delay: 120ms; --rest-rot: -2deg;">
+          <button type="button" class="satin-bow" aria-label="Main navy satin ribbon bow - hover to curl">
+            <svg width="128" height="84" viewBox="0 0 160 100" fill="none">
+              <defs>
+                <linearGradient id="mainBowGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#5c79ac"/>
+                  <stop offset="45%" stop-color="#2a4373"/>
+                  <stop offset="100%" stop-color="#172747"/>
+                </linearGradient>
+                <linearGradient id="mainBowShine" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Flowing Ribbon Tails -->
+              <path class="bow-tail-left" d="M74 42 C60 60, 42 74, 24 94 L42 87 L48 98 C60 79, 69 62, 80 46 Z" fill="url(#mainBowGrad)"/>
+              <path class="bow-tail-right" d="M86 42 C100 60, 118 74, 136 94 L118 87 L112 98 C100 79, 91 62, 80 46 Z" fill="url(#mainBowGrad)"/>
+              <!-- Left Loop -->
+              <path class="bow-loop-left" d="M77 38 C52 4, 12 10, 16 40 C19 64, 52 58, 77 44 Z" fill="url(#mainBowGrad)" stroke="#fdfbf7" stroke-width="0.9" stroke-opacity="0.35"/>
+              <path class="bow-loop-left" d="M68 35 C48 16, 26 20, 28 36" stroke="url(#mainBowShine)" stroke-width="4" stroke-linecap="round"/>
+              <!-- Right Loop -->
+              <path class="bow-loop-right" d="M83 38 C108 4, 148 10, 144 40 C141 64, 108 58, 83 44 Z" fill="url(#mainBowGrad)" stroke="#fdfbf7" stroke-width="0.9" stroke-opacity="0.35"/>
+              <path class="bow-loop-right" d="M92 35 C112 16, 134 20, 132 36" stroke="url(#mainBowShine)" stroke-width="4" stroke-linecap="round"/>
+              <!-- Center Knot -->
+              <rect x="66" y="27" width="28" height="24" rx="8" fill="#1e325c" stroke="#8da6cf" stroke-width="1"/>
+              <path d="M71 33 C76 30, 84 30, 89 33" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Stacked Pages Stage -->
+        <div class="scrapbook-stage settle-in" id="scrapbookStage" style="--delay: 220ms; --rest-rot: 0deg;">
+
+          <!-- PAGE 1: PHYSICS -->
+          <article
+            class="scrapbook-page"
+            data-subject="physics"
+            data-depth="0"
+            role="button"
+            tabindex="0"
+            aria-label="Physics page - hover corner to peek next page, click to open"
+          >
+            <div class="page-surface p-7 sm:p-9 flex flex-col justify-between">
+              <!-- Metallic Paperclip Top Right -->
+              <svg class="absolute top-3 right-6 w-8 h-14 text-[#4c5566] drop-shadow-sm pointer-events-none" viewBox="0 0 32 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M10 18 V48 C10 55, 22 55, 22 48 V12 C22 6, 14 6, 14 12 V42 C14 46, 18 46, 18 42 V16"/>
+              </svg>
+
+              <!-- Top Row -->
+              <div class="pl-8">
+                <div class="inline-flex items-center gap-2 font-typewriter text-[11px] uppercase tracking-[0.22em] text-[#7a3040] mb-2">
+                  <span>Page 01 / 03</span>
+                  <span>&bull;</span>
+                  <span>Subject P</span>
+                </div>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#1e325c] leading-tight">
+                  Physics
+                </h2>
+                <p class="font-script text-2xl text-[#4f6b9a] mt-1">
+                  Waves, Optics, Electromagnetism &amp; Modern
+                </p>
+              </div>
+
+              <!-- Middle Torn Scrapbook Snippet -->
+              <div class="pl-6 my-4 relative">
+                <div class="bg-[#1e325c] text-[#fdfbf7] rounded-lg px-5 py-4 shadow-md transform -rotate-1 relative border border-dashed border-[#fdfbf7]/60">
+                  <p class="font-typewriter text-[10px] uppercase tracking-[0.18em] text-[#d4af37] mb-1">Quick Note</p>
+                  <p class="font-script text-xl sm:text-2xl leading-snug">
+                    &ldquo;Everything in the universe moves in rhythms &mdash; from pendulums to photons.&rdquo;
+                  </p>
+                </div>
+
+                <!-- Handwritten Equation Doodles -->
+                <div class="mt-4 flex flex-wrap gap-2.5 font-typewriter text-xs text-[#1e325c]/80">
+                  <span class="px-2.5 py-1 bg-[#fdfbf7] border border-[#1e325c]/20 rounded shadow-sm">F = q(E + v &times; B)</span>
+                  <span class="px-2.5 py-1 bg-[#fdfbf7] border border-[#1e325c]/20 rounded shadow-sm">&lambda; = h / p</span>
+                  <span class="px-2.5 py-1 bg-[#fdfbf7] border border-[#1e325c]/20 rounded shadow-sm">E = mc&sup2;</span>
+                </div>
+              </div>
+
+              <!-- Bottom Row -->
+              <div class="pl-8 pr-20 flex items-center justify-between text-xs font-typewriter text-[#4f6b9a]">
+                <span>Click to enter Physics &rarr;</span>
+              </div>
+            </div>
+
+            <!-- Corner Peel Flap & Shadow -->
+            <div class="corner-peel-shadow" aria-hidden="true"></div>
+            <div class="corner-peel-flap" aria-hidden="true"></div>
+
+            <!-- Subtle Peek Hint -->
+            <div class="peek-hint font-script text-base text-[#7a3040] bg-[#fdfbf7]/90 border border-[#7a3040]/25 px-3 py-0.5 rounded-full shadow-sm">
+              peel corner &#8600;
+            </div>
+          </article>
+
+          <!-- PAGE 2: CHEMISTRY -->
+          <article
+            class="scrapbook-page"
+            data-subject="chemistry"
+            data-depth="1"
+            role="button"
+            tabindex="0"
+            aria-label="Chemistry page - hover corner to peek next page, click to open"
+          >
+            <div class="page-surface p-7 sm:p-9 flex flex-col justify-between" style="background-color: #f4ece0;">
+              <!-- Paperclip Top Right -->
+              <svg class="absolute top-3 right-6 w-8 h-14 text-[#7a3040] drop-shadow-sm pointer-events-none" viewBox="0 0 32 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M10 18 V48 C10 55, 22 55, 22 48 V12 C22 6, 14 6, 14 12 V42 C14 46, 18 46, 18 42 V16"/>
+              </svg>
+
+              <div class="pl-8">
+                <div class="inline-flex items-center gap-2 font-typewriter text-[11px] uppercase tracking-[0.22em] text-[#7a3040] mb-2">
+                  <span>Page 02 / 03</span>
+                  <span>&bull;</span>
+                  <span>Subject C</span>
+                </div>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#7a3040] leading-tight">
+                  Chemistry
+                </h2>
+                <p class="font-script text-2xl text-[#4f6b9a] mt-1">
+                  Organic Mechanisms, Solutions &amp; Kinetics
+                </p>
+              </div>
+
+              <div class="pl-6 my-4 relative">
+                <div class="bg-[#7a3040] text-[#fdfbf7] rounded-lg px-5 py-4 shadow-md transform rotate-1 border border-dashed border-[#fdfbf7]/60">
+                  <p class="font-typewriter text-[10px] uppercase tracking-[0.18em] text-[#f3d98b] mb-1">Lab Margin</p>
+                  <p class="font-script text-xl sm:text-2xl leading-snug">
+                    &ldquo;Tiny bonds, bold reactions &mdash; color changes and crystalline truths.&rdquo;
+                  </p>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-2.5 font-typewriter text-xs text-[#7a3040]">
+                  <span class="px-2.5 py-1 bg-[#fdfbf7] border border-[#7a3040]/20 rounded shadow-sm">&Delta;G = &Delta;H &minus; T&Delta;S</span>
+                  <span class="px-2.5 py-1 bg-[#fdfbf7] border border-[#7a3040]/20 rounded shadow-sm">PV = nRT</span>
+                  <span class="px-2.5 py-1 bg-[#fdfbf7] border border-[#7a3040]/20 rounded shadow-sm">C&#8326;H&#8326;</span>
+                </div>
+              </div>
+
+              <div class="pl-8 pr-20 flex items-center justify-between text-xs font-typewriter text-[#7a3040]/80">
+                <span>Click to enter Chemistry &rarr;</span>
+              </div>
+            </div>
+
+            <div class="corner-peel-shadow" aria-hidden="true"></div>
+            <div class="corner-peel-flap" aria-hidden="true"></div>
+            <div class="peek-hint font-script text-base text-[#1e325c] bg-[#fdfbf7]/90 border border-[#1e325c]/25 px-3 py-0.5 rounded-full shadow-sm">
+              peel corner &#8600;
+            </div>
+          </article>
+
+          <!-- PAGE 3: MATHEMATICS -->
+          <article
+            class="scrapbook-page"
+            data-subject="mathematics"
+            data-depth="2"
+            role="button"
+            tabindex="0"
+            aria-label="Mathematics page - hover corner to peek next page, click to open"
+          >
+            <div class="page-surface p-7 sm:p-9 flex flex-col justify-between" style="background-color: #f6f2e8;">
+              <!-- Paperclip Top Right -->
+              <svg class="absolute top-3 right-6 w-8 h-14 text-[#9c7b1e] drop-shadow-sm pointer-events-none" viewBox="0 0 32 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M10 18 V48 C10 55, 22 55, 22 48 V12 C22 6, 14 6, 14 12 V42 C14 46, 18 46, 18 42 V16"/>
+              </svg>
+
+              <div class="pl-8">
+                <div class="inline-flex items-center gap-2 font-typewriter text-[11px] uppercase tracking-[0.22em] text-[#9c7b1e] mb-2">
+                  <span>Page 03 / 03</span>
+                  <span>&bull;</span>
+                  <span>Subject M</span>
+                </div>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#1e325c] leading-tight">
+                  Mathematics
+                </h2>
+                <p class="font-script text-2xl text-[#4f6b9a] mt-1">
+                  Calculus, Vectors, Matrices &amp; Probability
+                </p>
+              </div>
+
+              <div class="pl-6 my-4 relative">
+                <div class="bg-[#2a4373] text-[#fdfbf7] rounded-lg px-5 py-4 shadow-md transform -rotate-1 border border-dashed border-[#f0d77d]/70">
+                  <p class="font-typewriter text-[10px] uppercase tracking-[0.18em] text-[#f0d77d] mb-1">Proof Corner</p>
+                  <p class="font-script text-xl sm:text-2xl leading-snug">
+                    &ldquo;Elegance is finding the simplest line through infinite complexity.&rdquo;
+                  </p>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-2.5 font-typewriter text-xs text-[#1e325c]/85">
+                  <span class="px-2.5 py-1 bg-[#fdfbf7] border border-[#d4af37]/50 rounded shadow-sm">&int; e&#739; dx = e&#739; + C</span>
+                  <span class="px-2.5 py-1 bg-[#fdfbf7] border border-[#d4af37]/50 rounded shadow-sm">e^(i&pi;) + 1 = 0</span>
+                </div>
+              </div>
+
+              <div class="pl-8 pr-20 flex items-center justify-between text-xs font-typewriter text-[#4f6b9a]">
+                <span>Click to enter Maths &rarr;</span>
+              </div>
+            </div>
+
+            <div class="corner-peel-shadow" aria-hidden="true"></div>
+            <div class="corner-peel-flap" aria-hidden="true"></div>
+            <div class="peek-hint font-script text-base text-[#7a3040] bg-[#fdfbf7]/90 border border-[#7a3040]/25 px-3 py-0.5 rounded-full shadow-sm">
+              peel corner &#8600;
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Stitched Denim Bookmark Tabs + Gingham/Stripe Collage -->
+      <aside class="lg:col-span-3 flex flex-col items-center lg:items-start gap-7 order-3">
+
+        <!-- Stitched-Denim Bookmark Tabs to Flip Pages -->
+        <nav class="flex flex-row lg:flex-col gap-3 w-full max-w-[230px] settle-in" style="--delay: 260ms; --rest-rot: 0deg;" aria-label="Subject bookmark tabs">
+          <p class="hidden lg:block font-typewriter text-[10px] uppercase tracking-[0.2em] text-[#4f6b9a] mb-0.5">
+            Flip Subject Page
+          </p>
+          <button type="button" class="denim-tab active flex-1 lg:flex-none px-4 py-3 rounded-lg denim-texture text-[#fdfbf7] text-left shadow-md" data-tab="physics">
+            <span class="font-display font-bold text-lg mr-2 text-[#f3d98b]">P</span>
+            <span class="font-script text-xl">Physics</span>
+          </button>
+          <button type="button" class="denim-tab flex-1 lg:flex-none px-4 py-3 rounded-lg denim-texture text-[#fdfbf7] text-left shadow-md" data-tab="chemistry">
+            <span class="font-display font-bold text-lg mr-2 text-[#f3d98b]">C</span>
+            <span class="font-script text-xl">Chemistry</span>
+          </button>
+          <button type="button" class="denim-tab flex-1 lg:flex-none px-4 py-3 rounded-lg denim-texture text-[#fdfbf7] text-left shadow-md" data-tab="mathematics">
+            <span class="font-display font-bold text-lg mr-2 text-[#f3d98b]">M</span>
+            <span class="font-script text-xl">Maths</span>
+          </button>
+        </nav>
+
+        <!-- Striped Backing + Gingham Plaid Collage with Burgundy & Gold Stars -->
+        <div class="relative w-56 h-52 settle-in" style="--delay: 360ms; --rest-rot: 3deg;">
+          <!-- Striped Fabric Layer -->
+          <div class="striped-fabric absolute inset-x-4 top-0 bottom-4 rounded-sm"></div>
+          <!-- Gingham Plaid Layer -->
+          <div class="gingham-plaid absolute left-0 bottom-0 w-40 h-28 rounded-sm flex items-center justify-around p-3">
+            <!-- Muted Burgundy Stars -->
+            <svg class="w-5 h-5 text-[#7a3040]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4 text-[#7a3040] translate-y-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-[#7a3040] -translate-y-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+          </div>
+          <!-- Layered Torn Cream Note -->
+          <div class="torn-paper absolute right-1 top-6 w-36 px-3.5 py-4">
+            <p class="font-script text-xl text-[#1e325c] leading-tight">
+              tap a bow to watch it curl &#9825;
+            </p>
+          </div>
+
+          <!-- Glossy Gold Foil Stars -->
+          <svg class="gold-foil absolute -top-3 -left-2 w-10 h-10" viewBox="0 0 40 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldStarGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6e291"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#96731a"/>
+              </linearGradient>
+            </defs>
+            <polygon points="20,2 25,14 38,15 28,24 31,37 20,30 9,37 12,24 2,15 15,14" fill="url(#goldStarGrad)"/>
+          </svg>
+
+          <svg class="gold-foil absolute top-11 -left-5 w-7 h-7" viewBox="0 0 40 40" aria-hidden="true">
+            <polygon points="20,2 25,14 38,15 28,24 31,37 20,30 9,37 12,24 2,15 15,14" fill="url(#goldStarGrad)"/>
+          </svg>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="mt-12 text-center font-typewriter text-[11px] text-[#4f6b9a]/80 settle-in" style="--delay: 420ms; --rest-rot: 0deg;">
+      Class 12th PCM Scrapbook &bull; Hover bows &amp; page corners to interact
+    </footer>
+
+  </main>
+
+  <!-- Subtle Toast Notification for Page Clicks (Ready for Real URLs) -->
+  <div
+    id="linkToast"
+    role="status"
+    aria-live="polite"
+    class="toast-banner fixed bottom-6 left-1/2 z-50 bg-[#1e325c] text-[#fdfbf7] px-6 py-3.5 rounded-xl shadow-2xl border border-dashed border-[#f3d98b]/70 flex items-center gap-3 max-w-[92vw]"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-[#d4af37] shrink-0"></span>
+    <span id="toastMessage" class="font-typewriter text-xs sm:text-sm">
+      Opening Physics — link coming soon!
+    </span>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       EASY CONFIGURATION: Add your real subject page URLs below whenever ready!
+       Leave as '#' to show the friendly preview toast notification.
+       ========================================================================== */
+    const SUBJECT_LINKS = {
+      physics: '#',      // e.g. 'physics.html' or 'https://...'
+      chemistry: '#',    // e.g. 'chemistry.html' or 'https://...'
+      mathematics: '#'   // e.g. 'maths.html' or 'https://...'
+    };
+
+    const SUBJECT_LABELS = {
+      physics: 'Physics',
+      chemistry: 'Chemistry',
+      mathematics: 'Mathematics'
+    };
+
+    (function () {
+      const order = ['physics', 'chemistry', 'mathematics'];
+      const pages = Array.from(document.querySelectorAll('.scrapbook-page'));
+      const tabs = Array.from(document.querySelectorAll('.denim-tab'));
+      const toast = document.getElementById('linkToast');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      // Update stacked depth attributes so the selected subject comes to front
+      function bringToFront(subject) {
+        const idx = order.indexOf(subject);
+        if (idx === -1) return;
+
+        const rotated = [...order.slice(idx), ...order.slice(0, idx)];
+        pages.forEach((page) => {
+          const depth = rotated.indexOf(page.dataset.subject);
+          page.setAttribute('data-depth', String(depth));
+        });
+
+        tabs.forEach((tab) => {
+          tab.classList.toggle('active', tab.dataset.tab === subject);
+        });
+      }
+
+      // Show toast notification when a page is clicked
+      function showLinkToast(subject) {
+        const label = SUBJECT_LABELS[subject] || subject;
+        const url = SUBJECT_LINKS[subject];
+
+        if (url && url !== '#') {
+          window.location.href = url;
+          return;
+        }
+
+        toastMessage.textContent = `Opening ${label} — link coming soon!`;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      // Clicking a bookmark tab flips that subject to the front
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          bringToFront(tab.dataset.tab);
+        });
+      });
+
+      // Clicking a scrapbook page: if front page, trigger link toast; if behind, flip to front
+      pages.forEach((page) => {
+        page.addEventListener('click', () => {
+          const subject = page.dataset.subject;
+          const depth = page.getAttribute('data-depth');
+          if (depth === '0') {
+            showLinkToast(subject);
+          } else {
+            bringToFront(subject);
+          }
+        });
+
+        page.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            page.click();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
