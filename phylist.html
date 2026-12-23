@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11th Physics Chapters — Circular Weightage Map</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #f7f4eb;
+      --bg-bottom: #ece6d5;
+      --card-surface: #fffdf8;
+      --ink-main: #1b2a38;
+      --ink-muted: #526373;
+      --border-soft: rgba(27, 42, 56, 0.13);
+      --hover-bg: #dcf5e6;
+      --hover-border: #2e8b57;
+      --hover-glow: rgba(46, 139, 87, 0.28);
+      --hover-text: #144d2e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink-main);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(46, 139, 87, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(27, 42, 56, 0.07), transparent 42%),
+        linear-gradient(170deg, var(--bg-top), var(--bg-bottom));
+    }
+
+    .font-display-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Circular chapter badges with balanced size tiers so text always fits comfortably */
+    .chapter-circle {
+      width: var(--circle-size, 154px);
+      height: var(--circle-size, 154px);
+      border-radius: 9999px;
+      background: var(--card-surface);
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 8px 20px rgba(27, 42, 56, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      cursor: pointer;
+      position: relative;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        color 0.25s ease;
+    }
+
+    .chapter-circle:hover,
+    .chapter-circle:focus-visible {
+      transform: scale(1.08);
+      background-color: var(--hover-bg);
+      border-color: var(--hover-border);
+      box-shadow: 0 14px 28px var(--hover-glow);
+      outline: none;
+    }
+
+    .chapter-circle.selected {
+      border-color: #1f6f44;
+      box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.22), 0 12px 24px rgba(27, 42, 56, 0.12);
+    }
+
+    .chapter-circle:hover .chapter-title,
+    .chapter-circle:focus-visible .chapter-title {
+      color: var(--hover-text);
+    }
+
+    .chapter-circle:hover .chapter-num,
+    .chapter-circle:focus-visible .chapter-num {
+      color: #236b43;
+    }
+
+    /* Small distinct notes trigger badge on each circle */
+    .notes-icon-btn {
+      position: relative;
+      z-index: 2;
+      margin-top: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #f4efe3;
+      border: 1.5px solid rgba(27, 42, 56, 0.22);
+      color: var(--ink-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(27, 42, 56, 0.1);
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .notes-icon-btn:hover,
+    .notes-icon-btn:focus-visible {
+      transform: scale(1.14);
+      background-color: #1f6f44;
+      border-color: #144d2e;
+      color: #ffffff;
+      outline: 2px solid rgba(31, 111, 68, 0.35);
+      outline-offset: 2px;
+    }
+
+    .notes-icon-btn.has-notes::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #2e8b57;
+      border: 1.5px solid #fffdf8;
+    }
+
+    .chapter-title {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+      line-height: 1.22;
+      font-weight: 700;
+      color: var(--ink-main);
+      transition: color 0.25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chapter-circle,
+      .chapter-title,
+      .chapter-num,
+      .notes-icon-btn {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="px-4 py-7 sm:px-8">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <header class="text-center max-w-2xl mx-auto mb-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#2e8b57] mb-1.5">
+        Class 11th Physics · Chapter Weightage Map
+      </p>
+      <h1 class="font-display-serif text-3xl sm:text-5xl font-bold text-[#1b2a38] leading-tight">
+        Chapters in Circular Weightage
+      </h1>
+      <p class="text-sm sm:text-base text-[#526373] mt-2">
+        Larger circles indicate higher relative study weightage, and smaller circles indicate lighter relative weightage—sized so every chapter title fits cleanly inside.
+      </p>
+    </header>
+
+    <!-- Filter & Sort Bar + Legend -->
+    <section
+      aria-label="Filter and sort chapters"
+      class="bg-white/80 backdrop-blur-sm border border-[#1b2a38]/12 rounded-2xl p-3.5 sm:p-4 mb-6 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3"
+    >
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by weightage tier">
+        <button
+          type="button"
+          data-filter="all"
+          class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#1b2a38] text-white transition cursor-pointer"
+        >
+          All Chapters (14)
+        </button>
+        <button
+          type="button"
+          data-filter="high"
+          class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#f4f0e6] text-[#1b2a38] hover:bg-[#e7f5ec] border border-[#1b2a38]/10 transition cursor-pointer"
+        >
+          High Weightage
+        </button>
+        <button
+          type="button"
+          data-filter="moderate-low"
+          class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#f4f0e6] text-[#1b2a38] hover:bg-[#e7f5ec] border border-[#1b2a38]/10 transition cursor-pointer"
+        >
+          Moderate / Low Weightage
+        </button>
+      </div>
+
+      <!-- Sort Selector & Size Legend -->
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
+        <div class="flex items-center gap-2 text-xs text-[#526373]">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full border-2 border-[#1b2a38]/50 inline-block"></span>
+            Lighter
+          </span>
+          <span class="text-[#1b2a38]/30">→</span>
+          <span class="inline-flex items-center gap-1.5 font-medium text-[#1b2a38]">
+            <span class="w-4 h-4 rounded-full border-2 border-[#2e8b57] bg-[#dcf5e6] inline-block"></span>
+            Heavier
+          </span>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#1b2a38]">
+          <span>Sort:</span>
+          <select
+            id="sortSelect"
+            class="px-3 py-2 rounded-xl bg-[#faf7f0] border border-[#1b2a38]/15 text-xs sm:text-sm font-semibold text-[#1b2a38] focus:outline-none focus:border-[#2e8b57] cursor-pointer"
+          >
+            <option value="order">Chapter Order (1–14)</option>
+            <option value="weight-desc">Weightage: High to Low</option>
+            <option value="weight-asc">Weightage: Low to High</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Front-and-Center Circular Weightage Cluster -->
+    <section aria-label="Class 11 Physics chapters in circles" class="mb-6">
+      <div
+        id="circleCluster"
+        class="flex flex-wrap items-center justify-center gap-5 sm:gap-7 py-3 px-2"
+      ></div>
+    </section>
+
+    <!-- Lightweight Detail Preview Card -->
+    <section
+      id="detailCard"
+      aria-live="polite"
+      class="bg-white/90 border border-[#1b2a38]/12 rounded-2xl p-4 sm:p-5 shadow-sm transition-all"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-[#1b2a38]/10">
+        <div>
+          <span id="detailBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#dcf5e6] text-[#144d2e] mb-1">
+            High Weightage · ~9% Share
+          </span>
+          <h2 id="detailTitle" class="font-display-serif text-2xl sm:text-3xl font-bold text-[#1b2a38]">
+            Ch. 4: Laws of Motion
+          </h2>
+        </div>
+        <div id="detailWeightPill" class="font-mono-code text-xs sm:text-sm font-semibold text-[#236b43] bg-[#eef9f2] border border-[#2e8b57]/25 px-3 py-1.5 rounded-xl self-start sm:self-center">
+          Relative Score: 92 / 100
+        </div>
+      </div>
+      <p id="detailSummary" class="text-sm text-[#3a4a5e] leading-relaxed mb-2">
+        Newton’s laws of motion, inertia, impulse, momentum conservation, friction, and circular motion dynamics—core mechanics forming the backbone of problem-solving.
+      </p>
+      <p id="detailFocus" class="text-xs text-[#526373]">
+        <strong class="text-[#1b2a38]">Key focus areas:</strong> Free-body diagrams, friction limits, centripetal force, and conservation of momentum.
+      </p>
+    </section>
+
+    <!-- Chapter Notes Modal / View -->
+    <div
+      id="notesModalBackdrop"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="notesModalTitle"
+    >
+      <div
+        id="notesModalPanel"
+        class="w-full max-w-xl rounded-2xl bg-[#fffdf8] border border-[#1b2a38]/15 shadow-2xl overflow-hidden"
+      >
+        <div class="flex items-start justify-between gap-3 px-5 py-4 bg-[#f6f1e4] border-b border-[#1b2a38]/12">
+          <div>
+            <span
+              id="notesModalBadge"
+              class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#dcf5e6] text-[#144d2e] mb-1"
+            >
+              Chapter Notes Slot
+            </span>
+            <h2 id="notesModalTitle" class="font-display-serif text-2xl sm:text-3xl font-bold text-[#1b2a38]">
+              Chapter Notes
+            </h2>
+          </div>
+          <button
+            id="closeNotesModalBtn"
+            type="button"
+            aria-label="Close chapter notes"
+            class="w-9 h-9 rounded-xl bg-white/80 hover:bg-[#dcf5e6] border border-[#1b2a38]/15 text-[#1b2a38] font-bold flex items-center justify-center transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4 text-sm text-[#3a4a5e]">
+          <div id="notesConfiguredContent" class="hidden space-y-3">
+            <p id="notesCustomSummary" class="leading-relaxed text-[#1b2a38]"></p>
+            <div class="rounded-xl bg-[#f9f6ee] border border-[#1b2a38]/12 p-3.5 text-xs space-y-1.5">
+              <div class="font-bold uppercase tracking-wider text-[#526373]">Attached Notes Reference</div>
+              <div id="notesUrlLabel" class="font-mono-code text-[#1b2a38] break-all"></div>
+            </div>
+          </div>
+
+          <div id="notesPlaceholderContent" class="rounded-xl border border-dashed border-[#2e8b57]/45 bg-[#f4fbf6] p-4 space-y-2">
+            <div class="font-semibold text-[#144d2e]">Notes not attached yet</div>
+            <p class="text-xs sm:text-sm leading-relaxed text-[#3a4a5e]">
+              This notes view is ready for your chapter material. Add a <code class="font-mono-code text-xs bg-white px-1.5 py-0.5 rounded border border-[#1b2a38]/10">url</code> or <code class="font-mono-code text-xs bg-white px-1.5 py-0.5 rounded border border-[#1b2a38]/10">notesText</code> entry for this chapter inside <code class="font-mono-code text-xs bg-white px-1.5 py-0.5 rounded border border-[#1b2a38]/10">CHAPTER_NOTES</code> in the script.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#1b2a38]/10">
+            <span class="text-xs text-[#526373]">Tip: Press <kbd class="font-mono-code px-1.5 py-0.5 rounded bg-[#f2ede2] border border-[#1b2a38]/15">Esc</kbd> to close</span>
+            <div class="flex items-center gap-2.5">
+              <button
+                id="doneNotesModalBtn"
+                type="button"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#f2ede2] hover:bg-[#e6dfd0] text-[#1b2a38] border border-[#1b2a38]/15 transition cursor-pointer"
+              >
+                Close
+              </button>
+              <a
+                id="openNotesLinkBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#1f6f44] hover:bg-[#175734] text-white transition"
+              >
+                <span>Open Notes Link</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Illustrative Note Footer -->
+    <footer class="mt-5 text-center text-xs text-[#526373] max-w-3xl mx-auto leading-relaxed">
+      <strong>Note:</strong> Circle sizes and weightage tiers shown here are illustrative study estimates created to help prioritize practice and revision—they are not official board exam mark allocations.
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Class 11th Physics chapters with relative weightage scores (0-100).
+     * Sizes are mapped into a clear, balanced range (136px to 198px) so
+     * larger vs. smaller circles are unmistakably different while every
+     * chapter title fits inside cleanly without clipping or overflow.
+     */
+    const chaptersData = [
+      {
+        num: 1,
+        title: "Units and Measurements",
+        weight: 54,
+        tier: "moderate-low",
+        tierLabel: "Moderate / Low Weightage",
+        summary: "SI base and supplementary units, significant figures, dimensional formulae, dimensional consistency, and deducing physical relations.",
+        focus: "Dimensional analysis, homogeneity principle, and significant figure rules."
+      },
+      {
+        num: 2,
+        title: "Motion in a Straight Line",
+        weight: 66,
+        tier: "moderate-low",
+        tierLabel: "Moderate / Low Weightage",
+        summary: "Position, displacement, velocity, acceleration, kinematic equations for uniform acceleration, and position/velocity-time graphs.",
+        focus: "Kinematic equations, relative velocity in 1D, and motion graphs."
+      },
+      {
+        num: 3,
+        title: "Motion in a Plane",
+        weight: 84,
+        tier: "high",
+        tierLabel: "High Weightage",
+        summary: "Scalars and vectors, vector resolution, projectile motion in two dimensions, and uniform circular motion.",
+        focus: "Vector components, projectile range/time/height, and centripetal acceleration."
+      },
+      {
+        num: 4,
+        title: "Laws of Motion",
+        weight: 92,
+        tier: "high",
+        tierLabel: "High Weightage",
+        summary: "Newton’s laws of motion, inertia, impulse, conservation of linear momentum, static/kinetic friction, and circular dynamics.",
+        focus: "Free-body diagrams, friction cases, and momentum conservation."
+      },
+      {
+        num: 5,
+        title: "Work, Energy and Power",
+        weight: 88,
+        tier: "high",
+        tierLabel: "High Weightage",
+        summary: "Work done by constant and variable forces, work-energy theorem, kinetic and potential energy, conservative forces, and collisions.",
+        focus: "Work-energy theorem, mechanical energy conservation, and elastic/inelastic collisions."
+      },
+      {
+        num: 6,
+        title: "System of Particles & Rotational Motion",
+        weight: 96,
+        tier: "high",
+        tierLabel: "High Weightage",
+        summary: "Centre of mass, linear momentum of a system, torque, angular momentum, moment of inertia, and rolling motion.",
+        focus: "Centre of mass, moment of inertia theorems, torque, and angular momentum conservation."
+      },
+      {
+        num: 7,
+        title: "Gravitation",
+        weight: 76,
+        tier: "high",
+        tierLabel: "High Weightage",
+        summary: "Kepler’s laws, universal law of gravitation, variation of g with altitude and depth, gravitational potential energy, and satellites.",
+        focus: "Orbital and escape speeds, gravitational potential energy, and satellite motion."
+      },
+      {
+        num: 8,
+        title: "Mechanical Properties of Solids",
+        weight: 58,
+        tier: "moderate-low",
+        tierLabel: "Moderate / Low Weightage",
+        summary: "Stress-strain curve, Hooke’s law, Young’s modulus, shear modulus, bulk modulus, and elastic potential energy.",
+        focus: "Hooke’s law, Young’s modulus, and strain energy in stretched wires."
+      },
+      {
+        num: 9,
+        title: "Mechanical Properties of Fluids",
+        weight: 72,
+        tier: "moderate-low",
+        tierLabel: "Moderate / Low Weightage",
+        summary: "Fluid pressure, Pascal’s law, viscosity, Stokes’ law, terminal velocity, Bernoulli’s principle, and surface tension.",
+        focus: "Bernoulli’s theorem, viscosity/terminal velocity, and surface tension/capillarity."
+      },
+      {
+        num: 10,
+        title: "Thermal Properties of Matter",
+        weight: 68,
+        tier: "moderate-low",
+        tierLabel: "Moderate / Low Weightage",
+        summary: "Temperature and heat, thermal expansion of solids/liquids/gases, specific heat capacity, calorimetry, change of state, and heat transfer.",
+        focus: "Thermal expansion, calorimetry, latent heat, and conduction/radiation."
+      },
+      {
+        num: 11,
+        title: "Thermodynamics",
+        weight: 86,
+        tier: "high",
+        tierLabel: "High Weightage",
+        summary: "Thermal equilibrium, zeroth and first laws of thermodynamics, internal energy, work, and isothermal/adiabatic processes.",
+        focus: "First law of thermodynamics, PV work, and isothermal vs. adiabatic relations."
+      },
+      {
+        num: 12,
+        title: "Kinetic Theory",
+        weight: 62,
+        tier: "moderate-low",
+        tierLabel: "Moderate / Low Weightage",
+        summary: "Molecular nature of matter, ideal gas laws, kinetic interpretation of temperature, degrees of freedom, and equipartition of energy.",
+        focus: "RMS speed, kinetic energy and temperature, and equipartition theorem."
+      },
+      {
+        num: 13,
+        title: "Oscillations",
+        weight: 78,
+        tier: "high",
+        tierLabel: "High Weightage",
+        summary: "Periodic and oscillatory motion, simple harmonic motion (SHM), spring and pendulum oscillations, and energy in SHM.",
+        focus: "SHM equations, time period of spring-mass and pendulum, and SHM energy."
+      },
+      {
+        num: 14,
+        title: "Waves",
+        weight: 74,
+        tier: "moderate-low",
+        tierLabel: "Moderate / Low Weightage",
+        summary: "Transverse and longitudinal waves, wave speed, principle of superposition, reflection of waves, and standing waves.",
+        focus: "Wave equation parameters, speed of waves, and standing wave harmonics."
+      }
+    ];
+
+    /**
+     * Configure chapter notes links or summaries here as you attach your notes files/pages.
+     * Example:
+     * 1: { url: "./dimensional_formula_book.html", notesText: "Dimensional analysis, homogeneity & pendulum notes." },
+     * 10: { url: "./thermal_expansion_book.html", notesText: "Thermal expansion, water anomaly & ring-fit notes." }
+     */
+    const CHAPTER_NOTES = {
+      1: {
+        url: "",
+        notesText: ""
+      },
+      10: {
+        url: "",
+        notesText: ""
+      }
+    };
+
+    let activeFilter = "all";
+    let activeSort = "order";
+    let selectedChapterNum = 4;
+    let lastFocusedNotesBtn = null;
+
+    const clusterEl = document.getElementById("circleCluster");
+    const sortSelect = document.getElementById("sortSelect");
+    const notesModalBackdrop = document.getElementById("notesModalBackdrop");
+    const closeNotesModalBtn = document.getElementById("closeNotesModalBtn");
+    const doneNotesModalBtn = document.getElementById("doneNotesModalBtn");
+    const openNotesLinkBtn = document.getElementById("openNotesLinkBtn");
+
+    /**
+     * Maps weightage score (50-100) into a balanced circle diameter (144px-206px)
+     * so smaller and larger circles look distinct while titles fit comfortably.
+     */
+    function getCircleDiameter(weight) {
+      const minWeight = 50;
+      const maxWeight = 100;
+      const minSize = 144;
+      const maxSize = 206;
+      const clamped = Math.max(minWeight, Math.min(maxWeight, weight));
+      const ratio = (clamped - minWeight) / (maxWeight - minWeight);
+      return Math.round(minSize + ratio * (maxSize - minSize));
+    }
+
+    /**
+     * Adjusts font size subtly inside smaller vs. larger circles so
+     * multi-word chapter names never clip or crowd the circular edge.
+     */
+    function getTitleFontSize(diameter) {
+      if (diameter >= 190) return "0.95rem";
+      if (diameter >= 168) return "0.875rem";
+      return "0.79rem";
+    }
+
+    function hasConfiguredNotes(chapterNum) {
+      const entry = CHAPTER_NOTES[chapterNum];
+      if (!entry) return false;
+      const hasUrl = typeof entry.url === "string" && entry.url.trim().length > 0;
+      const hasText = typeof entry.notesText === "string" && entry.notesText.trim().length > 0;
+      return hasUrl || hasText;
+    }
+
+    function openChapterNotesModal(chapter, triggerBtn) {
+      if (!chapter) return;
+      lastFocusedNotesBtn = triggerBtn || null;
+      updateDetailCard(chapter);
+
+      const entry = CHAPTER_NOTES[chapter.num] || {};
+      const cleanUrl = typeof entry.url === "string" ? entry.url.trim() : "";
+      const cleanText = typeof entry.notesText === "string" ? entry.notesText.trim() : "";
+
+      document.getElementById("notesModalTitle").textContent = `Ch. ${chapter.num}: ${chapter.title}`;
+
+      const configuredBox = document.getElementById("notesConfiguredContent");
+      const placeholderBox = document.getElementById("notesPlaceholderContent");
+      const badgeEl = document.getElementById("notesModalBadge");
+      const urlLabelEl = document.getElementById("notesUrlLabel");
+      const summaryEl = document.getElementById("notesCustomSummary");
+
+      if (cleanUrl || cleanText) {
+        badgeEl.textContent = "Notes Ready";
+        configuredBox.classList.remove("hidden");
+        placeholderBox.classList.add("hidden");
+        summaryEl.textContent = cleanText || `Notes attached for Chapter ${chapter.num} (${chapter.title}).`;
+        urlLabelEl.textContent = cleanUrl ? `Link / File: ${cleanUrl}` : "Inline notes note configured (no external URL set).";
+      } else {
+        badgeEl.textContent = "Placeholder · Ready to Attach";
+        configuredBox.classList.add("hidden");
+        placeholderBox.classList.remove("hidden");
+      }
+
+      if (cleanUrl) {
+        openNotesLinkBtn.href = cleanUrl;
+        openNotesLinkBtn.classList.remove("hidden");
+        openNotesLinkBtn.classList.add("inline-flex");
+      } else {
+        openNotesLinkBtn.href = "#";
+        openNotesLinkBtn.classList.add("hidden");
+        openNotesLinkBtn.classList.remove("inline-flex");
+      }
+
+      notesModalBackdrop.classList.remove("hidden");
+      notesModalBackdrop.classList.add("flex");
+      closeNotesModalBtn.focus();
+    }
+
+    function closeChapterNotesModal() {
+      notesModalBackdrop.classList.add("hidden");
+      notesModalBackdrop.classList.remove("flex");
+      if (lastFocusedNotesBtn && typeof lastFocusedNotesBtn.focus === "function") {
+        lastFocusedNotesBtn.focus();
+      }
+    }
+
+    function updateDetailCard(chapter) {
+      if (!chapter) return;
+      selectedChapterNum = chapter.num;
+
+      const totalWeight = chaptersData.reduce((sum, item) => sum + item.weight, 0);
+      const approxShare = ((chapter.weight / totalWeight) * 100).toFixed(1);
+
+      document.getElementById("detailBadge").textContent = `${chapter.tierLabel} · ~${approxShare}% Share`;
+      document.getElementById("detailTitle").textContent = `Ch. ${chapter.num}: ${chapter.title}`;
+      document.getElementById("detailWeightPill").textContent = `Relative Score: ${chapter.weight} / 100`;
+      document.getElementById("detailSummary").textContent = chapter.summary;
+      document.getElementById("detailFocus").innerHTML = `<strong class="text-[#1b2a38]">Key focus areas:</strong> ${chapter.focus}`;
+
+      document.querySelectorAll(".chapter-circle").forEach((btn) => {
+        btn.classList.toggle("selected", Number(btn.dataset.num) === chapter.num);
+      });
+    }
+
+    function renderCircles() {
+      let list = chaptersData.filter((ch) => {
+        if (activeFilter === "high") return ch.tier === "high";
+        if (activeFilter === "moderate-low") return ch.tier === "moderate-low";
+        return true;
+      });
+
+      if (activeSort === "weight-desc") {
+        list = [...list].sort((a, b) => b.weight - a.weight || a.num - b.num);
+      } else if (activeSort === "weight-asc") {
+        list = [...list].sort((a, b) => a.weight - b.weight || a.num - b.num);
+      } else {
+        list = [...list].sort((a, b) => a.num - b.num);
+      }
+
+      clusterEl.innerHTML = "";
+
+      list.forEach((chapter) => {
+        const size = getCircleDiameter(chapter.weight);
+        const fontSize = getTitleFontSize(size);
+        const notesReady = hasConfiguredNotes(chapter.num);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chapter-circle ${chapter.num === selectedChapterNum ? "selected" : ""}`;
+        btn.style.setProperty("--circle-size", `${size}px`);
+        btn.dataset.num = String(chapter.num);
+        btn.setAttribute("aria-label", `Chapter ${chapter.num}: ${chapter.title}, weightage score ${chapter.weight} out of 100`);
+
+        btn.innerHTML = `
+          <span class="chapter-num font-mono-code text-[11px] font-semibold text-[#526373] mb-1 transition-colors">
+            Ch. ${chapter.num} · ${chapter.weight}
+          </span>
+          <span class="chapter-title" style="font-size: ${fontSize};">
+            ${chapter.title}
+          </span>
+          <button
+            type="button"
+            class="notes-icon-btn ${notesReady ? "has-notes" : ""}"
+            title="Open ${chapter.title} notes"
+            aria-label="Open notes for Chapter ${chapter.num}: ${chapter.title}"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <line x1="8" y1="7" x2="16" y2="7"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </button>
+        `;
+
+        const notesBtn = btn.querySelector(".notes-icon-btn");
+        notesBtn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          openChapterNotesModal(chapter, notesBtn);
+        });
+
+        btn.addEventListener("click", () => updateDetailCard(chapter));
+        clusterEl.appendChild(btn);
+      });
+
+      if (list.length > 0 && !list.some((c) => c.num === selectedChapterNum)) {
+        updateDetailCard(list[0]);
+      }
+    }
+
+    // Filter button listeners
+    document.querySelectorAll(".filter-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          const isActive = b === button;
+          b.classList.toggle("bg-[#1b2a38]", isActive);
+          b.classList.toggle("text-white", isActive);
+          b.classList.toggle("bg-[#f4f0e6]", !isActive);
+          b.classList.toggle("text-[#1b2a38]", !isActive);
+        });
+        renderCircles();
+      });
+    });
+
+    // Sort select listener
+    sortSelect.addEventListener("change", (e) => {
+      activeSort = e.target.value;
+      renderCircles();
+    });
+
+    // Notes modal close interactions
+    closeNotesModalBtn.addEventListener("click", closeChapterNotesModal);
+    doneNotesModalBtn.addEventListener("click", closeChapterNotesModal);
+    notesModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === notesModalBackdrop) {
+        closeChapterNotesModal();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !notesModalBackdrop.classList.contains("hidden")) {
+        closeChapterNotesModal();
+      }
+    });
+
+    // Initial render
+    renderCircles();
+    updateDetailCard(chaptersData.find((c) => c.num === selectedChapterNum));
+  </script>
+</body>
+</html>
