@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11th Mathematics — Blackboard Chapter Index</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS: CLASSIC GREEN SLATE BLACKBOARD & WARM OAK FRAME
+       ===================================================================== */
+    :root {
+      --slate-center: #1e4030;
+      --slate-mid: #1a372a;
+      --slate-edge: #13281e;
+      --oak-light: #a67446;
+      --oak-mid: #7d522e;
+      --oak-dark: #4f3119;
+      --chalk-white: #f4f2ea;
+      --chalk-soft: rgba(244, 242, 234, 0.78);
+      --chalk-faint: rgba(244, 242, 234, 0.12);
+      --chalk-yellow: #f6e08b;
+      --chalk-pink: #f4b6c2;
+      --chalk-blue: #a8d8ea;
+      --chalk-mint: #b8e6c1;
+      --room-bg: #121514;
+      --chalk-font: "Chalkboard SE", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive, sans-serif;
+      --math-font: Georgia, "Times New Roman", Times, serif;
+      --mono-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--chalk-font);
+      color: var(--chalk-white);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 244, 214, 0.08), transparent 55%),
+        linear-gradient(180deg, #1a1e1c 0%, #0f1211 100%);
+      padding: 22px 14px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       REALISTIC OAK WOODEN BLACKBOARD FRAME
+       ===================================================================== */
+    .board-frame-outer {
+      width: 100%;
+      max-width: 1180px;
+      padding: 18px 18px 0;
+      border-radius: 10px 10px 4px 4px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 14px),
+        linear-gradient(135deg, var(--oak-light) 0%, var(--oak-mid) 45%, var(--oak-dark) 100%);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.65),
+        0 8px 24px rgba(0, 0, 0, 0.45),
+        inset 0 2px 2px rgba(255, 224, 180, 0.35),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    /* Mitered wooden corner accent lines */
+    .board-frame-outer::before,
+    .board-frame-outer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .board-frame-outer::before {
+      left: 0;
+      background: linear-gradient(135deg, transparent 48%, #2e1b0c 49%, #2e1b0c 52%, transparent 53%);
+    }
+    .board-frame-outer::after {
+      right: 0;
+      background: linear-gradient(225deg, transparent 48%, #2e1b0c 49%, #2e1b0c 52%, transparent 53%);
+    }
+
+    /* =====================================================================
+       GREEN SLATE BLACKBOARD SURFACE
+       ===================================================================== */
+    .blackboard {
+      position: relative;
+      width: 100%;
+      min-height: 680px;
+      border-radius: 3px;
+      overflow: hidden;
+      background:
+        /* Chalk dust smudges & wipe streaks */
+        radial-gradient(ellipse at 22% 28%, rgba(244, 242, 234, 0.065), transparent 46%),
+        radial-gradient(ellipse at 76% 62%, rgba(244, 242, 234, 0.055), transparent 50%),
+        repeating-linear-gradient(
+          -8deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 3px,
+          transparent 3px,
+          transparent 16px
+        ),
+        /* Core deep matte green slate */
+        radial-gradient(circle at 50% 42%, var(--slate-center) 0%, var(--slate-mid) 58%, var(--slate-edge) 100%);
+      box-shadow:
+        inset 0 0 60px rgba(0, 0, 0, 0.55),
+        inset 0 2px 10px rgba(0, 0, 0, 0.5);
+      padding: 28px 26px 40px;
+    }
+
+    /* Ghostly Old Solved Equations Layer (Low Opacity) */
+    .ghost-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      transition: opacity 0.5s ease;
+    }
+
+    .ghost-eq {
+      position: absolute;
+      font-family: var(--math-font);
+      font-style: italic;
+      color: var(--chalk-white);
+      opacity: 0.1;
+      user-select: none;
+      white-space: nowrap;
+      text-shadow: 0 0 2px rgba(244, 242, 234, 0.3);
+    }
+
+    .ghost-svg {
+      position: absolute;
+      opacity: 0.11;
+      pointer-events: none;
+    }
+
+    /* Overlay Canvas for Live Chalk Dust Particles */
+    #dustCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Interactive Foreground Content */
+    .board-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* =====================================================================
+       CHALK HEADER & FILTER PILLS
+       ===================================================================== */
+    .board-header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed rgba(244, 242, 234, 0.25);
+    }
+
+    .board-eyebrow {
+      margin: 0 0 6px;
+      font-family: var(--mono-font);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--chalk-yellow);
+      opacity: 0.9;
+    }
+
+    .board-title {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      color: var(--chalk-white);
+      letter-spacing: 0.02em;
+      text-shadow:
+        1px 1px 0 rgba(255, 255, 255, 0.12),
+        0 0 8px rgba(244, 242, 234, 0.22);
+    }
+
+    .board-subtitle {
+      margin: 6px 0 14px;
+      font-size: 13.5px;
+      color: rgba(244, 242, 234, 0.72);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      font-family: var(--chalk-font);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--chalk-white);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px dashed rgba(244, 242, 234, 0.36);
+      border-radius: 999px;
+      padding: 5px 14px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, color 0.2s ease;
+    }
+
+    .filter-pill:hover,
+    .filter-pill:focus-visible {
+      background: rgba(246, 224, 139, 0.15);
+      border-color: var(--chalk-yellow);
+      color: var(--chalk-yellow);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .filter-pill.active {
+      background: rgba(246, 224, 139, 0.22);
+      border-style: solid;
+      border-color: var(--chalk-yellow);
+      color: var(--chalk-yellow);
+      text-shadow: 0 0 8px rgba(246, 224, 139, 0.35);
+    }
+
+    .dust-toggle-btn {
+      appearance: none;
+      font-family: var(--mono-font);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--chalk-blue);
+      background: rgba(168, 216, 234, 0.08);
+      border: 1.5px solid rgba(168, 216, 234, 0.38);
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dust-toggle-btn:hover {
+      background: rgba(168, 216, 234, 0.18);
+    }
+
+    /* =====================================================================
+       14 FRESHLY WRITTEN CHALK CHAPTER ROWS (2-COLUMN ON DESKTOP)
+       ===================================================================== */
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px 28px;
+    }
+
+    @media (min-width: 860px) {
+      .chapter-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .chapter-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: rgba(10, 22, 16, 0.22);
+      border: 1px dashed rgba(244, 242, 234, 0.2);
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+      overflow: hidden;
+    }
+
+    .chapter-row:hover,
+    .chapter-row:focus-visible {
+      background: rgba(244, 242, 234, 0.07);
+      border-color: rgba(244, 242, 234, 0.55);
+      transform: translateX(3px);
+      outline: none;
+    }
+
+    .chapter-row.hidden {
+      display: none;
+    }
+
+    /* Animated hand-drawn chalk underline */
+    .chapter-row::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 6px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--tag-color, var(--chalk-yellow)), rgba(244, 242, 234, 0.7));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 999px;
+      opacity: 0.85;
+    }
+
+    .chapter-row:hover::after,
+    .chapter-row:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .ch-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ch-badge {
+      flex-shrink: 0;
+      font-family: var(--mono-font);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tag-color, var(--chalk-yellow));
+      border: 1.5px solid var(--tag-color, var(--chalk-yellow));
+      border-radius: 6px;
+      padding: 3px 7px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .ch-text {
+      min-width: 0;
+    }
+
+    .ch-title {
+      margin: 0 0 2px;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      font-weight: 700;
+      color: var(--chalk-white);
+      text-shadow: 0 0 5px rgba(244, 242, 234, 0.2);
+      line-height: 1.25;
+    }
+
+    .ch-cat {
+      font-family: var(--mono-font);
+      font-size: 10.5px;
+      color: var(--tag-color, var(--chalk-mint));
+      opacity: 0.88;
+      letter-spacing: 0.04em;
+    }
+
+    .open-notes-btn {
+      flex-shrink: 0;
+      appearance: none;
+      font-family: var(--chalk-font);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--chalk-white);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(244, 242, 234, 0.45);
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .open-notes-btn:hover,
+    .open-notes-btn:focus-visible {
+      background: var(--chalk-yellow);
+      color: #162a20;
+      border-style: solid;
+      border-color: var(--chalk-yellow);
+      outline: none;
+    }
+
+    /* =====================================================================
+       WOODEN CHALK TRAY, CHALK STICKS & INTERACTIVE ERASER
+       ===================================================================== */
+    .chalk-tray {
+      position: relative;
+      height: 36px;
+      margin: 0 -18px;
+      padding: 0 32px;
+      background:
+        linear-gradient(180deg, #b88552 0%, #865933 28%, #59381d 100%);
+      border-top: 2px solid rgba(255, 224, 180, 0.3);
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .chalk-sticks {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding-bottom: 6px;
+    }
+
+    .chalk-stick {
+      height: 8px;
+      border-radius: 3px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .chalk-stick.white { width: 54px; background: linear-gradient(180deg, #ffffff, #dcd8cc); transform: rotate(-1deg); }
+    .chalk-stick.yellow { width: 42px; background: linear-gradient(180deg, #fff0a8, #d9bc52); transform: rotate(2deg); }
+    .chalk-stick.pink { width: 34px; background: linear-gradient(180deg, #ffd1dc, #d48c9c); transform: rotate(-2deg); }
+
+    .tray-hint {
+      font-family: var(--mono-font);
+      font-size: 10.5px;
+      color: rgba(255, 244, 224, 0.78);
+      padding-bottom: 8px;
+      display: none;
+    }
+    @media (min-width: 640px) {
+      .tray-hint { display: block; }
+    }
+
+    .eraser-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0 0 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .eraser-btn:hover {
+      transform: translateY(-3px) rotate(-2deg);
+    }
+
+    .eraser-felt {
+      width: 68px;
+      height: 11px;
+      background: linear-gradient(180deg, #dcd7ca, #999386);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .eraser-wood {
+      width: 72px;
+      height: 13px;
+      background: linear-gradient(180deg, #5e3d22, #382312);
+      border-radius: 0 0 3px 3px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* =====================================================================
+       DARK-SLATE CHAPTER NOTES MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 14, 11, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(244, 242, 234, 0.06), transparent 55%),
+        linear-gradient(160deg, #1f4131, #13281e);
+      border: 4px solid var(--oak-mid);
+      border-radius: 12px;
+      padding: 24px 26px;
+      color: var(--chalk-white);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: 1.5px dashed rgba(244, 242, 234, 0.45);
+      background: transparent;
+      color: var(--chalk-white);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-eyebrow {
+      margin: 0 0 4px;
+      font-family: var(--mono-font);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--chalk-yellow);
+    }
+
+    .modal-title {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      padding-right: 28px;
+    }
+
+    .modal-formula {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px dashed rgba(246, 224, 139, 0.45);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--math-font);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--chalk-yellow);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .modal-notes-desc {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--chalk-soft);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-family: var(--chalk-font);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .modal-btn.primary {
+      background: var(--chalk-yellow);
+      color: #162a20;
+      border: none;
+    }
+
+    .modal-btn.secondary {
+      background: transparent;
+      color: var(--chalk-white);
+      border: 1.5px dashed rgba(244, 242, 234, 0.45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="board-frame-outer">
+    <main class="blackboard" id="blackboard">
+      <!-- Ghostly Old Solved Math Equations & Hand-Drawn Sketches -->
+      <div class="ghost-layer" id="ghostLayer" aria-hidden="true">
+        <span class="ghost-eq" style="top: 4%; left: 3%; font-size: 20px; transform: rotate(-4deg);">∫ sin(x) dx = −cos(x) + C</span>
+        <span class="ghost-eq" style="top: 8%; right: 4%; font-size: 18px; transform: rotate(3deg);">e<sup>iπ</sup> + 1 = 0</span>
+        <span class="ghost-eq" style="top: 24%; left: 38%; font-size: 19px; transform: rotate(-2deg);">x = (−b ± √(b² − 4ac)) / 2a</span>
+        <span class="ghost-eq" style="top: 41%; left: 2%; font-size: 17px; transform: rotate(2deg);">lim<sub>x→0</sub> (sin x)/x = 1</span>
+        <span class="ghost-eq" style="top: 52%; right: 3%; font-size: 18px; transform: rotate(-3deg);">(a + b)<sup>n</sup> = Σ C(n,r) a<sup>n−r</sup> b<sup>r</sup></span>
+        <span class="ghost-eq" style="top: 68%; left: 42%; font-size: 18px; transform: rotate(1deg);">d/dx (x<sup>n</sup>) = n·x<sup>n−1</sup></span>
+        <span class="ghost-eq" style="bottom: 11%; left: 6%; font-size: 19px; transform: rotate(-2deg);">a² + b² = c²</span>
+        <span class="ghost-eq" style="bottom: 8%; right: 8%; font-size: 18px; transform: rotate(2deg);">sin²θ + cos²θ = 1</span>
+
+        <!-- Faint Hand-Drawn Right Triangle -->
+        <svg class="ghost-svg" style="bottom: 14%; left: 16%; width: 92px; height: 70px;" viewBox="0 0 100 76">
+          <path d="M12 64 L84 64 L12 12 Z" fill="none" stroke="#f4f2ea" stroke-width="2" />
+          <path d="M12 52 L24 52 L24 64" fill="none" stroke="#f4f2ea" stroke-width="1.5" />
+          <text x="64" y="59" font-size="11" fill="#f4f2ea" font-family="Georgia">θ</text>
+        </svg>
+
+        <!-- Faint Coordinate Axes + Parabola -->
+        <svg class="ghost-svg" style="top: 14%; right: 16%; width: 110px; height: 84px;" viewBox="0 0 120 90">
+          <line x1="10" y1="68" x2="112" y2="68" stroke="#f4f2ea" stroke-width="1.6" />
+          <line x1="60" y1="82" x2="60" y2="10" stroke="#f4f2ea" stroke-width="1.6" />
+          <path d="M24 22 Q60 98 96 22" fill="none" stroke="#f4f2ea" stroke-width="1.8" />
+        </svg>
+      </div>
+
+      <!-- Chalk Dust Particle Canvas Overlay -->
+      <canvas id="dustCanvas"></canvas>
+
+      <!-- Foreground Chapter Index -->
+      <div class="board-content">
+        <header class="board-header">
+          <p class="board-eyebrow">NCERT Class 11 Mathematics · Complete Syllabus</p>
+          <h1 class="board-title">Blackboard Chapter Index</h1>
+          <p class="board-subtitle">Hover over any freshly written chapter name to puff chalk dust, or click to preview its key formula and notes.</p>
+
+          <div class="toolbar" role="toolbar" aria-label="Filter chapters by topic">
+            <button type="button" class="filter-pill active" data-cat="All" onclick="filterChapters('All', this)">All (14)</button>
+            <button type="button" class="filter-pill" data-cat="Algebra" onclick="filterChapters('Algebra', this)">Algebra</button>
+            <button type="button" class="filter-pill" data-cat="Trigonometry" onclick="filterChapters('Trigonometry', this)">Trigonometry</button>
+            <button type="button" class="filter-pill" data-cat="Geometry" onclick="filterChapters('Geometry', this)">Geometry</button>
+            <button type="button" class="filter-pill" data-cat="Calculus" onclick="filterChapters('Calculus', this)">Calculus</button>
+            <button type="button" class="filter-pill" data-cat="Stats & Prob" onclick="filterChapters('Stats & Prob', this)">Stats &amp; Prob</button>
+            <button type="button" class="dust-toggle-btn" id="dustToggleBtn" onclick="toggleDust()">Dust: ON</button>
+          </div>
+        </header>
+
+        <section class="chapter-grid" id="chapterGrid" aria-label="Class 11 Mathematics Chapters"></section>
+      </div>
+    </main>
+
+    <!-- Wooden Chalk Tray with Chalk Sticks & Interactive Eraser -->
+    <footer class="chalk-tray">
+      <div class="chalk-sticks" aria-hidden="true">
+        <div class="chalk-stick white"></div>
+        <div class="chalk-stick yellow"></div>
+        <div class="chalk-stick pink"></div>
+      </div>
+      <span class="tray-hint">Click the felt eraser to puff &amp; wipe board dust →</span>
+      <button type="button" class="eraser-btn" id="eraserBtn" onclick="wipeBoardDust()" title="Click eraser to clear chalk dust" aria-label="Click felt eraser to clear chalk dust">
+        <span class="eraser-felt"></span>
+        <span class="eraser-wood"></span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Dark-Slate Chapter Notes Modal -->
+  <div class="modal-backdrop" id="notesModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+      <p class="modal-eyebrow" id="modalEyebrow">Chapter 01</p>
+      <h2 class="modal-title" id="modalTitle">Sets</h2>
+      <div class="modal-formula" id="modalFormula">A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</div>
+      <p class="modal-notes-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn secondary" onclick="closeModal()">Close</button>
+        <a id="modalLink" href="#" target="_blank" rel="noopener" class="modal-btn primary">Open Notes ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CHAPTER NOTES CONFIG (Add your HTML note filenames/URLs here anytime)
+       ===================================================================== */
+    const CHAPTER_NOTES = {
+      1: "",
+      2: "",
+      3: "",
+      4: "",
+      5: "",
+      6: "",
+      7: "",
+      8: "",
+      9: "",
+      10: "",
+      11: "",
+      12: "",
+      13: "",
+      14: ""
+    };
+
+    const CATEGORY_COLORS = {
+      "Algebra": "#f6e08b",
+      "Trigonometry": "#f4b6c2",
+      "Geometry": "#a8d8ea",
+      "Calculus": "#b8e6c1",
+      "Stats & Prob": "#ffd4a8"
+    };
+
+    const CHAPTERS = [
+      { num: 1, name: "Sets", cat: "Algebra", formula: "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)", desc: "Roster & set-builder forms, subsets, power sets, Venn diagrams, and De Morgan's Laws." },
+      { num: 2, name: "Relations and Functions", cat: "Algebra", formula: "(f + g)(x) = f(x) + g(x)", desc: "Cartesian products, domain, co-domain, range, and standard real-valued function graphs." },
+      { num: 3, name: "Trigonometric Functions", cat: "Trigonometry", formula: "sin(A + B) = sin A cos B + cos A sin B", desc: "Radian measure, unit circle identities, compound/multiple angle formulas, and trig equations." },
+      { num: 4, name: "Complex Numbers and Quadratic Equations", cat: "Algebra", formula: "z = a + ib,   |z| = √(a² + b²)", desc: "Algebra of iota (i² = −1), modulus, conjugate, Argand plane, and polar form." },
+      { num: 5, name: "Linear Inequalities", cat: "Algebra", formula: "ax + b ≤ c   ⇒   reverse sign if dividing by negative", desc: "Algebraic solutions on number lines and graphical half-plane shading in 2D." },
+      { num: 6, name: "Permutations and Combinations", cat: "Algebra", formula: "ⁿPᵣ = n! / (n − r)!   ·   ⁿCᵣ = n! / [r!(n − r)!]", desc: "Fundamental counting principle, factorials, ordered arrangements, and unordered selections." },
+      { num: 7, name: "Binomial Theorem", cat: "Algebra", formula: "(a + b)ⁿ = Σ ⁿCᵣ aⁿ⁻ʳ bʳ", desc: "Expansion for positive integral index n, Pascal's triangle, and general/middle term." },
+      { num: 8, name: "Sequences and Series", cat: "Algebra", formula: "Sₙ(GP) = a(rⁿ − 1) / (r − 1),   AM ≥ GM", desc: "Arithmetic & Geometric Progressions (AP/GP), special sums, and AM–GM inequality." },
+      { num: 9, name: "Straight Lines", cat: "Geometry", formula: "y − y₁ = m(x − x₁)   ·   d = |Ax₁ + By₁ + C| / √(A² + B²)", desc: "Slope, angle between two lines, slope-intercept/normal forms, and point-to-line distance." },
+      { num: 10, name: "Conic Sections", cat: "Geometry", formula: "x²/a² + y²/b² = 1   ·   y² = 4ax", desc: "Standard equations, foci, eccentricity, and latus rectum of circles, parabolas, ellipses, and hyperbolas." },
+      { num: 11, name: "Introduction to Three Dimensional Geometry", cat: "Geometry", formula: "d = √[(x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²]", desc: "Octants in 3D space, coordinates of a point, 3D distance formula, and section formula." },
+      { num: 12, name: "Limits and Derivatives", cat: "Calculus", formula: "f′(x) = lim_{h→0} [f(x + h) − f(x)] / h", desc: "Intuitive idea of limits, standard trigonometric limits, product/quotient rules, and derivatives." },
+      { num: 13, name: "Statistics", cat: "Stats & Prob", formula: "σ² = (1/N) Σ (xᵢ − x̄)²", desc: "Measures of dispersion: range, mean deviation, variance, and standard deviation." },
+      { num: 14, name: "Probability", cat: "Stats & Prob", formula: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)", desc: "Random experiments, sample spaces, mutually exclusive & exhaustive events, and axiomatic probability." }
+    ];
+
+    let dustEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* =====================================================================
+       RENDER CHAPTER ROWS
+       ===================================================================== */
+    function renderChapters() {
+      const grid = document.getElementById("chapterGrid");
+      grid.innerHTML = "";
+
+      CHAPTERS.forEach((ch) => {
+        const row = document.createElement("article");
+        row.className = "chapter-row";
+        row.dataset.cat = ch.cat;
+        row.style.setProperty("--tag-color", CATEGORY_COLORS[ch.cat] || "#f6e08b");
+        row.setAttribute("tabindex", "0");
+        row.setAttribute("aria-label", `Chapter ${ch.num}: ${ch.name}`);
+
+        const code = `Ch. ${String(ch.num).padStart(2, "0")}`;
+        row.innerHTML = `
+          <div class="ch-left">
+            <span class="ch-badge">${code}</span>
+            <div class="ch-text">
+              <h2 class="ch-title">${ch.name}</h2>
+              <span class="ch-cat">${ch.cat}</span>
+            </div>
+          </div>
+          <button type="button" class="open-notes-btn" onclick="openModal(${ch.num}, event)">Open Notes</button>
+        `;
+
+        // Burst of chalk dust on hover / move
+        row.addEventListener("mouseenter", (e) => emitDustAtElement(row, 18));
+        row.addEventListener("mousemove", (e) => {
+          if (Math.random() < 0.35) emitDustAtEvent(e, 2);
+        });
+        row.addEventListener("click", (e) => {
+          if (!e.target.closest(".open-notes-btn")) openModal(ch.num, e);
+        });
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(ch.num, e);
+          }
+        });
+
+        grid.appendChild(row);
+      });
+    }
+
+    function filterChapters(cat, btn) {
+      document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".chapter-row").forEach((row) => {
+        row.classList.toggle("hidden", cat !== "All" && row.dataset.cat !== cat);
+      });
+    }
+
+    /* =====================================================================
+       CANVAS CHALK DUST PARTICLE ENGINE
+       ===================================================================== */
+    const canvas = document.getElementById("dustCanvas");
+    const board = document.getElementById("blackboard");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      const rect = board.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("load", resizeCanvas);
+
+    function spawnParticles(x, y, count = 12, color = "#f4f2ea") {
+      if (!dustEnabled) return;
+      for (let i = 0; i < count; i += 1) {
+        particles.push({
+          x: x + (Math.random() - 0.5) * 28,
+          y: y + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -0.3 + Math.random() * 1.1,
+          size: 1.2 + Math.random() * 2.6,
+          alpha: 0.45 + Math.random() * 0.45,
+          decay: 0.008 + Math.random() * 0.012,
+          color
+        });
+      }
+    }
+
+    function emitDustAtElement(el, count) {
+      const boardRect = board.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const color = el.style.getPropertyValue("--tag-color") || "#f4f2ea";
+      for (let i = 0; i < 3; i += 1) {
+        const px = (elRect.left - boardRect.left) + elRect.width * (0.2 + i * 0.3);
+        const py = (elRect.top - boardRect.top) + elRect.height * 0.55;
+        spawnParticles(px, py, Math.ceil(count / 3), i === 1 ? "#f4f2ea" : color);
+      }
+    }
+
+    function emitDustAtEvent(e, count) {
+      const boardRect = board.getBoundingClientRect();
+      spawnParticles(e.clientX - boardRect.left, e.clientY - boardRect.top, count, "#f4f2ea");
+    }
+
+    function animateDust() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i -= 1) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.025; // gentle gravity
+        p.vx *= 0.99;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateDust);
+    }
+
+    function toggleDust() {
+      dustEnabled = !dustEnabled;
+      document.getElementById("dustToggleBtn").textContent = dustEnabled ? "Dust: ON" : "Dust: OFF";
+      if (!dustEnabled) particles = [];
+    }
+
+    function wipeBoardDust() {
+      const rect = board.getBoundingClientRect();
+      for (let i = 0; i < 6; i += 1) {
+        spawnParticles(rect.width * (0.15 + i * 0.14), rect.height - 26, 10, "#f4f2ea");
+      }
+      const ghost = document.getElementById("ghostLayer");
+      ghost.style.opacity = "0.03";
+      setTimeout(() => { ghost.style.opacity = "1"; }, 900);
+    }
+
+    document.getElementById("eraserBtn").addEventListener("mouseenter", () => {
+      const rect = board.getBoundingClientRect();
+      spawnParticles(rect.width - 70, rect.height - 16, 14, "#e8e4d8");
+    });
+
+    /* =====================================================================
+       CHAPTER NOTES MODAL
+       ===================================================================== */
+    function openModal(num, event) {
+      if (event) event.stopPropagation();
+      const ch = CHAPTERS.find((c) => c.num === num);
+      if (!ch) return;
+
+      document.getElementById("modalEyebrow").textContent = `Chapter ${String(ch.num).padStart(2, "0")} · ${ch.cat}`;
+      document.getElementById("modalTitle").textContent = ch.name;
+      document.getElementById("modalFormula").textContent = ch.formula;
+      document.getElementById("modalDesc").textContent = ch.desc;
+
+      const link = document.getElementById("modalLink");
+      const url = CHAPTER_NOTES[ch.num];
+      if (url) {
+        link.href = url;
+        link.textContent = "Open Notes File ↗";
+        link.style.opacity = "1";
+        link.style.pointerEvents = "auto";
+      } else {
+        link.href = "#";
+        link.textContent = "Notes Coming Soon";
+        link.style.opacity = "0.55";
+        link.style.pointerEvents = "none";
+      }
+
+      document.getElementById("notesModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("notesModal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "notesModal") closeModal();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    renderChapters();
+    resizeCanvas();
+    animateDust();
+  </script>
+</body>
+</html>
