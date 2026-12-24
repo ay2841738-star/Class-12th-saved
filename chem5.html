@@ -1,0 +1,2205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCERT Class 11 Chemistry — Thermodynamics</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & WARM VINTAGE-ACADEMIC PALETTE
+       ===================================================================== */
+    :root {
+      --desk-dark: #201a16;
+      --desk-mid: #2f261f;
+      --paper-cream: #faf4e6;
+      --paper-warm: #f2e8d2;
+      --paper-edge: #dfd2b5;
+      --ink-navy: #1b2c42;
+      --ink-slate: #38485b;
+      --ink-muted: #5d6c7c;
+      --burgundy: #8f2428;
+      --burgundy-soft: rgba(143, 36, 40, 0.09);
+      --gold: #c9971c;
+      --gold-glow: #f2c94c;
+      --teal: #227870;
+      --teal-soft: rgba(34, 120, 112, 0.12);
+      --blue: #296b91;
+      --amber: #c96f24;
+      --border-soft: rgba(27, 44, 66, 0.14);
+      --shadow-card: 0 4px 14px rgba(34, 24, 14, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink-slate);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(201, 151, 28, 0.14), transparent 44%),
+        radial-gradient(circle at 85% 86%, rgba(143, 36, 40, 0.13), transparent 46%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 12px),
+        linear-gradient(160deg, var(--desk-mid), var(--desk-dark));
+      padding: 18px 12px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* =====================================================================
+       TOP HEADER, SPREAD INDICATOR & QUICK JUMP BAR
+       ===================================================================== */
+    .top-bar {
+      width: 100%;
+      max-width: 1220px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .eyebrow {
+      margin: 0 0 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e6c989;
+    }
+
+    .book-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(1.38rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      color: #faf4e6;
+      letter-spacing: 0.01em;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .star-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #ede2cb;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(201, 151, 28, 0.38);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .spread-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f4d78b;
+      background: rgba(27, 44, 66, 0.72);
+      border: 1px solid rgba(242, 201, 76, 0.42);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .jump-btn {
+      appearance: none;
+      border: 1px solid rgba(230, 201, 137, 0.3);
+      background: rgba(255, 250, 240, 0.08);
+      color: #f4ebd8;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .jump-btn:hover,
+    .jump-btn:focus-visible {
+      background: rgba(242, 201, 76, 0.22);
+      border-color: var(--gold-glow);
+      color: #fffdf7;
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .jump-btn.active {
+      background: var(--gold-glow);
+      color: #1c1711;
+      border-color: var(--gold-glow);
+      box-shadow: 0 0 12px rgba(242, 201, 76, 0.35);
+    }
+
+    /* =====================================================================
+       OPEN BOOK COVER, LAYERED PAGE EDGES & SPREAD GRID
+       ===================================================================== */
+    .book-wrapper {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .book-cover {
+      position: relative;
+      border-radius: 18px;
+      padding: 12px 14px 16px;
+      background: linear-gradient(135deg, #3c291d 0%, #261911 52%, #3d2a1e 100%);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.58),
+        0 10px 26px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 232, 185, 0.24);
+    }
+
+    .book-stack {
+      position: relative;
+      border-radius: 10px;
+      padding: 0 9px;
+      background:
+        linear-gradient(to right,
+          #c9b899 0px, #f2e8d2 2px, #c9b899 4px, #f7efe0 6px, #c9b899 8px,
+          transparent 9px, transparent calc(100% - 9px),
+          #c9b899 calc(100% - 8px), #f7efe0 calc(100% - 6px), #c9b899 calc(100% - 4px), #f2e8d2 calc(100% - 2px), #c9b899 100%);
+    }
+
+    .spread {
+      display: none;
+      grid-template-columns: 1fr;
+      position: relative;
+      min-height: 670px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--paper-cream);
+      box-shadow: inset 0 0 42px rgba(130, 100, 55, 0.14);
+    }
+
+    @media (min-width: 920px) {
+      .spread {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .spread.active {
+      display: grid;
+      animation: spreadReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes spreadReveal {
+      from {
+        opacity: 0;
+        transform: translateY(7px) scale(0.994);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Central Spine Shadow */
+    .spread::after {
+      content: "";
+      display: none;
+    }
+
+    @media (min-width: 920px) {
+      .spread::after {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 48px;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 10;
+        background: linear-gradient(
+          to right,
+          rgba(55, 36, 16, 0) 0%,
+          rgba(55, 36, 16, 0.08) 30%,
+          rgba(35, 22, 9, 0.24) 50%,
+          rgba(55, 36, 16, 0.08) 70%,
+          rgba(55, 36, 16, 0) 100%
+        );
+      }
+    }
+
+    /* Individual Parchment Pages */
+    .book-page {
+      position: relative;
+      padding: 22px 24px 54px;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.62), transparent 52%),
+        radial-gradient(circle at 86% 88%, rgba(202, 180, 138, 0.24), transparent 52%),
+        repeating-linear-gradient(0deg, rgba(120, 95, 55, 0.017) 0 1px, transparent 1px 4px),
+        linear-gradient(to bottom, var(--paper-cream), var(--paper-warm));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-page.left-page {
+      border-bottom: 1px dashed rgba(130, 100, 55, 0.3);
+    }
+
+    @media (min-width: 920px) {
+      .book-page.left-page {
+        border-bottom: none;
+        padding-right: 34px;
+      }
+      .book-page.right-page {
+        padding-left: 34px;
+      }
+    }
+
+    /* =====================================================================
+       TYPOGRAPHY, EXAM STARS, CHIPS & TABLES
+       ===================================================================== */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 6px;
+      margin-bottom: 11px;
+    }
+
+    .page-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+
+    .page-subtag {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .page-heading {
+      margin: 0 0 7px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(1.32rem, 2.15vw, 1.78rem);
+      font-weight: 700;
+      line-height: 1.16;
+      color: var(--ink-navy);
+    }
+
+    .lead-copy {
+      margin: 0 0 9px;
+      font-size: 12.6px;
+      line-height: 1.48;
+      color: var(--ink-slate);
+    }
+
+    .exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6.5px;
+      margin-bottom: 10px;
+    }
+
+    .exam-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      background: rgba(201, 151, 28, 0.095);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 7px 10px;
+      font-size: 12.3px;
+      line-height: 1.44;
+      color: var(--ink-navy);
+    }
+
+    .gold-star {
+      color: #d49b0e;
+      font-size: 13.5px;
+      line-height: 1.25;
+      flex-shrink: 0;
+      text-shadow: 0 0 8px rgba(242, 201, 76, 0.85), 0 0 2px rgba(201, 151, 28, 0.6);
+      animation: starPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { text-shadow: 0 0 6px rgba(242, 201, 76, 0.72); }
+      50% { text-shadow: 0 0 13px rgba(242, 201, 76, 1); }
+    }
+
+    .chip {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.4px;
+      font-weight: 600;
+      color: var(--ink-navy);
+      background: #fffdf8;
+      border: 1px solid rgba(27, 44, 66, 0.18);
+      border-radius: 5px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    .chip.red {
+      color: var(--burgundy);
+      border-color: rgba(143, 36, 40, 0.28);
+      background: #fff9f8;
+    }
+
+    .chip.teal {
+      color: #165953;
+      border-color: rgba(34, 120, 112, 0.28);
+      background: #f4fbfa;
+    }
+
+    /* Compact Academic Tables */
+    .academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      background: #fffdf8;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 9px;
+    }
+
+    .academic-table th {
+      background: var(--ink-navy);
+      color: #faf4e6;
+      text-align: left;
+      padding: 5.5px 8px;
+      font-size: 10.4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .academic-table td {
+      padding: 5.5px 8px;
+      border-top: 1px solid rgba(27, 44, 66, 0.1);
+      vertical-align: top;
+      line-height: 1.35;
+    }
+
+    .academic-table tr:hover td {
+      background: rgba(201, 151, 28, 0.08);
+    }
+
+    .two-col-mini {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    @media (min-width: 560px) {
+      .two-col-mini {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .mini-card {
+      background: #fffdf8;
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 11.8px;
+      line-height: 1.4;
+      color: var(--ink-navy);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--burgundy);
+    }
+
+    /* =====================================================================
+       INTERACTIVE SVG DIAGRAM CARDS
+       ===================================================================== */
+    .diagram-card {
+      background: #fffdf8;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 9px;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .diagram-card:hover {
+      border-color: rgba(201, 151, 28, 0.65);
+      box-shadow: 0 8px 20px rgba(201, 151, 28, 0.15);
+    }
+
+    .diagram-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .diagram-title {
+      font-size: 11.6px;
+      font-weight: 700;
+      color: var(--ink-navy);
+    }
+
+    .hover-pill {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      background: var(--burgundy-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    svg.diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SPREAD 1: Three Flasks Hover Animation */
+    .flasks-card .steam-puff,
+    .flasks-card .heat-wave {
+      opacity: 0.45;
+      transition: transform 0.55s ease, opacity 0.4s ease;
+    }
+    .flasks-card .shield-glow {
+      stroke-opacity: 0.4;
+      transition: stroke-opacity 0.4s ease, stroke 0.4s ease;
+    }
+    .flasks-card:hover .steam-puff {
+      opacity: 1;
+      animation: floatUp 1.4s ease-in-out infinite;
+    }
+    .flasks-card:hover .heat-wave {
+      opacity: 1;
+      animation: floatWave 1.2s ease-in-out infinite;
+    }
+    .flasks-card:hover .shield-glow {
+      stroke-opacity: 1;
+      stroke: #c9971c;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0.3; }
+      50% { transform: translateY(-7px); opacity: 1; }
+      100% { transform: translateY(-13px); opacity: 0.1; }
+    }
+    @keyframes floatWave {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    /* SPREAD 1: P-V Indicator Curves Hover */
+    .pv-curve {
+      cursor: pointer;
+      transition: stroke-width 0.25s ease, opacity 0.25s ease;
+    }
+    .pv-card .curve-label {
+      transition: fill 0.25s ease, font-size 0.25s ease;
+    }
+
+    /* SPREAD 2: Piston-Cylinder Animation */
+    .piston-card .piston-head {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .piston-card .mol {
+      transition: transform 0.5s ease;
+    }
+    .piston-card .work-arrow {
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+    .piston-card:hover .piston-head,
+    .piston-card.mode-comp .piston-head {
+      transform: translateY(20px);
+    }
+    .piston-card.mode-exp .piston-head {
+      transform: translateY(-10px);
+    }
+    .piston-card:hover .mol-fast {
+      animation: jitter 0.55s ease-in-out infinite alternate;
+    }
+    @keyframes jitter {
+      from { transform: translate(-2px, 2px); }
+      to { transform: translate(2px, -3px); }
+    }
+
+    /* SPREAD 2: Irreversible vs Reversible PV */
+    .rev-card .rev-step {
+      opacity: 0.35;
+      transition: opacity 0.35s ease, fill 0.35s ease;
+    }
+    .rev-card:hover .rev-step {
+      opacity: 1;
+    }
+    .rev-card:hover .rev-step:nth-child(2) { transition-delay: 0.05s; }
+    .rev-card:hover .rev-step:nth-child(3) { transition-delay: 0.1s; }
+    .rev-card:hover .rev-step:nth-child(4) { transition-delay: 0.15s; }
+    .rev-card:hover .rev-step:nth-child(5) { transition-delay: 0.2s; }
+    .rev-card:hover .rev-step:nth-child(6) { transition-delay: 0.25s; }
+
+    /* SPREAD 3: Bomb Calorimeter Heat Pulse */
+    .bomb-card .heat-pulse {
+      opacity: 0.25;
+      transition: opacity 0.35s ease;
+    }
+    .bomb-card .bomb-core {
+      transition: fill 0.45s ease;
+    }
+    .bomb-card .mercury-bar {
+      transition: height 0.7s ease, y 0.7s ease;
+    }
+    .bomb-card:hover .heat-pulse {
+      opacity: 1;
+      animation: pulseRing 1.1s ease-out infinite;
+    }
+    .bomb-card:hover .bomb-core {
+      fill: #e07a2d;
+    }
+    .bomb-card:hover .mercury-bar {
+      height: 46px;
+      y: 26px;
+    }
+    @keyframes pulseRing {
+      0% { stroke-width: 1.5; opacity: 1; }
+      100% { stroke-width: 4; opacity: 0.15; }
+    }
+
+    /* SPREAD 4: Hess's Law Cycle Hover */
+    .hess-card .hess-path {
+      transition: stroke-width 0.3s ease, opacity 0.3s ease;
+    }
+    .hess-card .hess-sum {
+      opacity: 0.5;
+      transition: opacity 0.35s ease;
+    }
+    .hess-card:hover .hess-path {
+      stroke-width: 3.2;
+      opacity: 1;
+    }
+    .hess-card:hover .hess-sum {
+      opacity: 1;
+    }
+
+    /* SPREAD 5: Solid -> Liquid -> Gas Entropy Particles */
+    .entropy-card .liq-p {
+      transition: transform 0.6s ease;
+    }
+    .entropy-card .gas-p {
+      transition: transform 0.6s ease;
+    }
+    .entropy-card .disorder-fill {
+      transition: width 0.6s ease;
+    }
+    .entropy-card:hover .liq-p {
+      animation: sway 1s ease-in-out infinite alternate;
+    }
+    .entropy-card:hover .gas-p {
+      animation: bounceGas 0.75s ease-in-out infinite alternate;
+    }
+    .entropy-card:hover .disorder-fill {
+      width: 100%;
+    }
+    @keyframes sway {
+      from { transform: translate(-2px, 1px); }
+      to { transform: translate(3px, -2px); }
+    }
+    @keyframes bounceGas {
+      from { transform: translate(-4px, -5px); }
+      to { transform: translate(5px, 5px); }
+    }
+
+    /* SPREAD 6: Numerical Lab Controls */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .lab-tab {
+      appearance: none;
+      border: 1px solid rgba(27, 44, 66, 0.22);
+      background: #f5efe2;
+      color: var(--ink-navy);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.4px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lab-tab:hover,
+    .lab-tab:focus-visible {
+      border-color: var(--gold);
+      background: #fff8e6;
+      outline: none;
+    }
+
+    .lab-tab.active {
+      background: var(--ink-navy);
+      color: #faf4e6;
+      border-color: var(--ink-navy);
+    }
+
+    .lab-panel {
+      display: none;
+    }
+    .lab-panel.active {
+      display: block;
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    @media (max-width: 520px) {
+      .slider-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-box {
+      background: #f8f3e6;
+      border: 1px solid rgba(27, 44, 66, 0.12);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11.2px;
+    }
+
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--ink-navy);
+      margin-bottom: 3px;
+    }
+
+    .slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--burgundy);
+      cursor: pointer;
+    }
+
+    .readout-box {
+      background: #f6efe0;
+      border: 1px solid rgba(27, 44, 66, 0.16);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-navy);
+      margin-bottom: 8px;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 14px;
+      background: #e5dcc8;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(27, 44, 66, 0.14);
+      margin-top: 6px;
+    }
+
+    .meter-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease, background-color 0.35s ease;
+    }
+
+    .spont-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #fff;
+    }
+
+    /* =====================================================================
+       PAGE FOOTER & CURLING CORNER CLIPS
+       ===================================================================== */
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      margin-top: 8px;
+      border-top: 1px solid rgba(27, 44, 66, 0.11);
+      font-size: 11.5px;
+      color: #7c664e;
+    }
+
+    .corner-curl {
+      position: absolute;
+      bottom: 0;
+      width: 66px;
+      height: 66px;
+      z-index: 30;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      overflow: hidden;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .corner-curl.right-curl { right: 0; border-bottom-right-radius: 8px; }
+    .corner-curl.left-curl { left: 0; border-bottom-left-radius: 8px; }
+
+    .corner-curl:hover:not(:disabled),
+    .corner-curl:focus-visible:not(:disabled) {
+      width: 96px;
+      height: 96px;
+    }
+
+    .corner-curl:disabled {
+      opacity: 0.22;
+      cursor: default;
+    }
+
+    .right-curl .curl-flap {
+      position: absolute; bottom: 0; right: 0; width: 100%; height: 100%;
+      background: linear-gradient(315deg, #cbbca0 0%, #f5ebd6 44%, #dfd2b5 50%, #fffaf0 56%, #cbbca0 100%);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      box-shadow: -6px -6px 14px rgba(35, 25, 15, 0.24);
+      transform-origin: bottom right;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+    .right-curl:hover:not(:disabled) .curl-flap {
+      transform: scale(1.06) translate(-2px, -2px);
+      box-shadow: -10px -10px 22px rgba(35, 25, 15, 0.34);
+    }
+    .right-curl .curl-under {
+      position: absolute; bottom: 0; right: 0; width: 100%; height: 100%;
+      background: linear-gradient(315deg, #2a1f16 0%, #4e3b2a 60%, #7c664e 100%);
+      clip-path: polygon(100% 42%, 100% 100%, 42% 100%);
+      opacity: 0.85;
+    }
+
+    .left-curl .curl-flap {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(45deg, #cbbca0 0%, #f5ebd6 44%, #dfd2b5 50%, #fffaf0 56%, #cbbca0 100%);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+      box-shadow: 6px -6px 14px rgba(35, 25, 15, 0.24);
+      transform-origin: bottom left;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+    .left-curl:hover:not(:disabled) .curl-flap {
+      transform: scale(1.06) translate(2px, -2px);
+      box-shadow: 10px -10px 22px rgba(35, 25, 15, 0.34);
+    }
+    .left-curl .curl-under {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(45deg, #2a1f16 0%, #4e3b2a 60%, #7c664e 100%);
+      clip-path: polygon(0 42%, 0 100%, 58% 100%);
+      opacity: 0.85;
+    }
+
+    .curl-label {
+      position: absolute; bottom: 7px; font-size: 9.5px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; color: #6c4d1f;
+      z-index: 32; pointer-events: none; opacity: 0; transition: opacity 0.22s ease;
+    }
+    .right-curl .curl-label { right: 8px; }
+    .left-curl .curl-label { left: 8px; }
+    .corner-curl:hover:not(:disabled) .curl-label,
+    .corner-curl:focus-visible:not(:disabled) .curl-label { opacity: 1; }
+
+    /* Bottom Controls & Dots */
+    .bottom-nav {
+      width: 100%;
+      max-width: 1220px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 0 4px;
+      color: #faf4e6;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: rgba(255, 250, 240, 0.1);
+      color: #faf4e6;
+      border: 1px solid rgba(201, 151, 28, 0.42);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+    .nav-btn:hover:not(:disabled),
+    .nav-btn:focus-visible:not(:disabled) {
+      background: rgba(255, 250, 240, 0.22);
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+    .dot-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot-btn {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(242, 201, 76, 0.65);
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .dot-btn.active {
+      background: var(--gold-glow);
+      transform: scale(1.25);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       TOP HEADER & SPREAD QUICK-JUMP NAVIGATION
+       ===================================================================== -->
+  <header class="top-bar">
+    <div>
+      <p class="eyebrow">NCERT Class 11 Chemistry · Open-Book Study Guide</p>
+      <h1 class="book-title">Thermodynamics (Chemical Energetics)</h1>
+    </div>
+
+    <div class="top-controls">
+      <div class="star-legend">
+        <span class="gold-star" aria-hidden="true">★</span>
+        <span>= High-yield exam line</span>
+      </div>
+      <div id="topSpreadBadge" class="spread-badge">Spread 1 / 6 · Pages 1–2</div>
+    </div>
+
+    <nav class="quick-nav" aria-label="Jump to book spread">
+      <button type="button" class="jump-btn active" data-jump="1" onclick="goToSpread(1)">S1 · Systems &amp; Processes</button>
+      <button type="button" class="jump-btn" data-jump="2" onclick="goToSpread(2)">S2 · 1st Law &amp; PV Work</button>
+      <button type="button" class="jump-btn" data-jump="3" onclick="goToSpread(3)">S3 · Enthalpy &amp; Calorimetry</button>
+      <button type="button" class="jump-btn" data-jump="4" onclick="goToSpread(4)">S4 · Hess's Law</button>
+      <button type="button" class="jump-btn" data-jump="5" onclick="goToSpread(5)">S5 · Entropy &amp; 2nd/3rd Laws</button>
+      <button type="button" class="jump-btn" data-jump="6" onclick="goToSpread(6)">S6 · Gibbs &amp; Numerical Lab</button>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       OPEN BOOK CONTAINER (6 SPREADS / 12 PAGES)
+       ===================================================================== -->
+  <main class="book-wrapper">
+    <div class="book-cover">
+      <div class="book-stack">
+
+        <!-- =================================================================
+             SPREAD 1 (PAGES 1–2): SYSTEMS, SURROUNDINGS & PROCESSES
+             ================================================================= -->
+        <section class="spread active" data-spread="1" aria-label="Spread 1: Pages 1 to 2">
+          <!-- PAGE 1 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Foundations · Part 1</span>
+                <span class="page-subtag">Systems, State &amp; Properties</span>
+              </div>
+
+              <h2 class="page-heading">Systems, Surroundings &amp; Properties</h2>
+
+              <table class="academic-table" aria-label="Open, Closed, and Isolated systems comparison">
+                <thead>
+                  <tr>
+                    <th>System Type</th>
+                    <th>Matter</th>
+                    <th>Energy</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong><span class="gold-star" aria-hidden="true">★</span> Open</strong></td>
+                    <td>Yes ✓</td>
+                    <td>Yes ✓</td>
+                    <td>Reactants in open beaker</td>
+                  </tr>
+                  <tr>
+                    <td><strong><span class="gold-star" aria-hidden="true">★</span> Closed</strong></td>
+                    <td>No ✗</td>
+                    <td>Yes ✓</td>
+                    <td>Stoppered steel vessel</td>
+                  </tr>
+                  <tr>
+                    <td><strong><span class="gold-star" aria-hidden="true">★</span> Isolated</strong></td>
+                    <td>No ✗</td>
+                    <td>No ✗</td>
+                    <td>Ideal thermos flask</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>State Functions</strong> depend <em>only</em> on initial and final states: <span class="chip">P, V, T, U, H, S, G</span>. <strong>Path Functions</strong> depend on the path taken: <span class="chip red">q (heat), w (work)</span>.
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Extensive vs. Intensive:</strong> Extensive depends on quantity of matter (<strong>mass, V, U, H, S, G, C</strong>). Intensive is independent of quantity (<strong>T, P, density, molar heat capacity C<sub>m</sub></strong>).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover SVG: Open, Closed & Isolated Flasks -->
+              <div class="diagram-card flasks-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Three Thermodynamic Systems (Hover to animate exchange)</span>
+                  <span class="hover-pill">Hover Flasks</span>
+                </div>
+                <svg class="diagram-svg" viewBox="0 0 420 124" role="img" aria-label="Open flask exchanging matter and energy, closed flask exchanging only energy, and isolated flask blocking both">
+                  <!-- Open Flask -->
+                  <g>
+                    <path d="M48 44 L48 28 L72 28 L72 44 L94 90 Q96 98 86 98 L34 98 Q24 98 26 90 Z" fill="#dfeff6" stroke="#1b2c42" stroke-width="2" />
+                    <path d="M31 80 Q60 76 89 80 L92 90 Q94 96 86 96 L34 96 Q26 96 28 90 Z" fill="#5da9c9" opacity="0.7" />
+                    <!-- Steam (matter) -->
+                    <path class="steam-puff" d="M52 24 Q48 16 54 10" fill="none" stroke="#296b91" stroke-width="2" stroke-linecap="round" />
+                    <path class="steam-puff" d="M64 24 Q60 15 66 9" fill="none" stroke="#296b91" stroke-width="2" stroke-linecap="round" />
+                    <!-- Heat waves -->
+                    <path class="heat-wave" d="M98 68 Q104 64 98 60" fill="none" stroke="#8f2428" stroke-width="2" stroke-linecap="round" />
+                    <text x="60" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2c42">Open</text>
+                    <text x="60" y="123" text-anchor="middle" font-size="8.5" fill="#296b91">Matter + Heat</text>
+                  </g>
+
+                  <!-- Closed Flask -->
+                  <g transform="translate(150, 0)">
+                    <path d="M48 44 L48 28 L72 28 L72 44 L94 90 Q96 98 86 98 L34 98 Q24 98 26 90 Z" fill="#dfeff6" stroke="#1b2c42" stroke-width="2" />
+                    <!-- Stopper -->
+                    <rect x="46" y="21" width="28" height="9" rx="2" fill="#8f2428" stroke="#1b2c42" stroke-width="1.5" />
+                    <path d="M31 80 Q60 76 89 80 L92 90 Q94 96 86 96 L34 96 Q26 96 28 90 Z" fill="#5da9c9" opacity="0.7" />
+                    <!-- Heat waves only -->
+                    <path class="heat-wave" d="M98 62 Q104 58 98 54" fill="none" stroke="#8f2428" stroke-width="2" stroke-linecap="round" />
+                    <path class="heat-wave" d="M22 62 Q16 58 22 54" fill="none" stroke="#8f2428" stroke-width="2" stroke-linecap="round" />
+                    <text x="60" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2c42">Closed</text>
+                    <text x="60" y="123" text-anchor="middle" font-size="8.5" fill="#8f2428">Heat Only</text>
+                  </g>
+
+                  <!-- Isolated Flask -->
+                  <g transform="translate(300, 0)">
+                    <rect class="shield-glow" x="16" y="16" width="88" height="86" rx="10" fill="rgba(201,151,28,0.12)" stroke="#7c664e" stroke-width="4" stroke-dasharray="6 3" />
+                    <path d="M48 44 L48 28 L72 28 L72 44 L90 90 Q91 96 84 96 L36 96 Q29 96 30 90 Z" fill="#dfeff6" stroke="#1b2c42" stroke-width="2" />
+                    <rect x="46" y="21" width="28" height="9" rx="2" fill="#1b2c42" />
+                    <path d="M35 80 Q60 76 85 80 L88 90 Q89 94 84 94 L36 94 Q31 94 32 90 Z" fill="#5da9c9" opacity="0.7" />
+                    <text x="60" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2c42">Isolated</text>
+                    <text x="60" y="123" text-anchor="middle" font-size="8.5" fill="#5d6c7c">No Exchange</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span style="margin-left: 52px;">Page 1</span>
+              <span class="page-subtag">Spread 1 · Systems</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread" disabled>
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 2 (RIGHT) -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Foundations · Part 2</span>
+                <span class="page-subtag">Processes &amp; Sign Conventions</span>
+              </div>
+
+              <h2 class="page-heading">Processes &amp; IUPAC Conventions</h2>
+
+              <div class="two-col-mini">
+                <div class="mini-card">
+                  <h4>Thermodynamic Processes</h4>
+                  <div>• <strong>Isothermal:</strong> <span class="chip">ΔT = 0</span></div>
+                  <div>• <strong>Adiabatic:</strong> <span class="chip">q = 0</span></div>
+                  <div>• <strong>Isobaric:</strong> <span class="chip">ΔP = 0</span></div>
+                  <div>• <strong>Isochoric:</strong> <span class="chip">ΔV = 0</span></div>
+                  <div>• <strong>Cyclic:</strong> <span class="chip">ΔU = 0</span></div>
+                </div>
+                <div class="mini-card">
+                  <h4>Reversible vs. Irreversible</h4>
+                  <div>• <strong>Reversible:</strong> Infinitely slow, equilibrium maintained at every step.</div>
+                  <div>• <strong>Irreversible:</strong> Fast, finite ΔP or ΔT; real-world spontaneous processes.</div>
+                </div>
+              </div>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>IUPAC Sign Conventions (Chemistry):</strong>
+                    <span class="chip teal">q &gt; 0</span> heat absorbed <em>by</em> system;
+                    <span class="chip red">q &lt; 0</span> heat lost <em>by</em> system;
+                    <span class="chip teal">w &gt; 0</span> work done <em>ON</em> system (compression);
+                    <span class="chip red">w &lt; 0</span> work done <em>BY</em> system (expansion).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover SVG: P-V Indicator Diagram -->
+              <div class="diagram-card pv-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">P–V Indicator Diagram (Hover curves to inspect)</span>
+                  <span id="pvReadoutPill" class="hover-pill">Hover a curve</span>
+                </div>
+                <svg class="diagram-svg" viewBox="0 0 400 162" role="img" aria-label="P-V indicator diagram showing isobaric, isothermal, adiabatic, and isochoric curves">
+                  <!-- Axes -->
+                  <line x1="48" y1="136" x2="366" y2="136" stroke="#1b2c42" stroke-width="2" />
+                  <line x1="48" y1="136" x2="48" y2="18" stroke="#1b2c42" stroke-width="2" />
+                  <text x="372" y="140" font-size="11.5" font-weight="700" fill="#1b2c42">V</text>
+                  <text x="30" y="24" font-size="11.5" font-weight="700" fill="#1b2c42">P</text>
+
+                  <!-- Origin point (100, 38) -->
+                  <!-- Isobaric (horizontal) -->
+                  <line class="pv-curve" x1="100" y1="38" x2="296" y2="38" stroke="#296b91" stroke-width="3"
+                        onmouseenter="highlightPV('Isobaric (ΔP = 0) · w = −P ΔV')" />
+                  <text x="302" y="42" font-size="10" font-weight="700" fill="#296b91">Isobaric</text>
+
+                  <!-- Isothermal (gentle curve) -->
+                  <path class="pv-curve" d="M 100 38 Q 165 82 308 102" fill="none" stroke="#227870" stroke-width="3"
+                        onmouseenter="highlightPV('Isothermal (ΔT = 0) · PV = const')" />
+                  <text x="312" y="105" font-size="10" font-weight="700" fill="#227870">Isothermal</text>
+
+                  <!-- Adiabatic (steeper curve) -->
+                  <path class="pv-curve" d="M 100 38 Q 138 106 246 126" fill="none" stroke="#8f2428" stroke-width="3"
+                        onmouseenter="highlightPV('Adiabatic (q = 0) · Steeper: PVᵞ = const')" />
+                  <text x="252" y="129" font-size="10" font-weight="700" fill="#8f2428">Adiabatic</text>
+
+                  <!-- Isochoric (vertical) -->
+                  <line class="pv-curve" x1="100" y1="38" x2="100" y2="128" stroke="#c96f24" stroke-width="3"
+                        onmouseenter="highlightPV('Isochoric (ΔV = 0) · w = 0, ΔU = qᵥ')" />
+                  <text x="108" y="124" font-size="10" font-weight="700" fill="#c96f24">Isochoric</text>
+
+                  <circle cx="100" cy="38" r="4.5" fill="#1b2c42" />
+                  <text x="64" y="34" font-size="9.5" font-weight="700" fill="#1b2c42">Initial (P₁,V₁)</text>
+                </svg>
+                <div id="pvInfoLine" class="font-mono" style="font-size: 11px; color: #1b2c42; text-align: center; margin-top: 4px; background: #f6f0e1; padding: 4px 8px; border-radius: 6px;">
+                  Adiabatic slope is γ times steeper than isothermal slope on a P–V plot.
+                </div>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">Processes &amp; IUPAC Rules</span>
+              <span style="margin-right: 52px;">Page 2</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- =================================================================
+             SPREAD 2 (PAGES 3–4): FIRST LAW & PV WORK
+             ================================================================= -->
+        <section class="spread" data-spread="2" aria-label="Spread 2: Pages 3 to 4">
+          <!-- PAGE 3 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Energy Conservation</span>
+                <span class="page-subtag">First Law of Thermodynamics</span>
+              </div>
+
+              <h2 class="page-heading">Internal Energy &amp; First Law</h2>
+              <p class="lead-copy">
+                <strong>Internal Energy (U)</strong> is the total microscopic energy of a system (translational, rotational, vibrational, electronic, chemical). It is a state function, so <span class="chip">ΔU = U₂ − U₁</span>.
+              </p>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>First Law of Thermodynamics:</strong> <span class="chip red" style="font-size: 13px;">ΔU = q + w</span><br />
+                    The energy of an isolated system is constant (Law of Conservation of Energy).
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Special Cases:</strong>
+                    <div style="margin-top: 3px;">
+                      • Adiabatic (<span class="chip">q = 0</span>): <span class="chip">ΔU = w<sub>ad</sub></span><br />
+                      • Isochoric (<span class="chip">ΔV = 0, w = 0</span>): <span class="chip">ΔU = q<sub>v</sub></span><br />
+                      • Isothermal ideal gas (<span class="chip">ΔU = 0</span>): <span class="chip">q = −w</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover SVG: Piston-Cylinder -->
+              <div class="diagram-card piston-card" id="pistonCard">
+                <div class="diagram-header">
+                  <span class="diagram-title">Piston–Cylinder: Heat (q) &amp; Work (w)</span>
+                  <div style="display:flex; gap:4px;">
+                    <button type="button" class="lab-tab active" style="padding:2px 7px; font-size:10px;" onclick="setPistonMode('comp')">Compress (w&gt;0)</button>
+                    <button type="button" class="lab-tab" style="padding:2px 7px; font-size:10px;" onclick="setPistonMode('exp')">Expand (w&lt;0)</button>
+                  </div>
+                </div>
+                <svg class="diagram-svg" viewBox="0 0 380 132" role="img" aria-label="Piston and cylinder with moving gas molecules, heat arrow q, and work arrow w">
+                  <!-- Cylinder Walls -->
+                  <path d="M128 24 L128 112 L252 112 L252 24" fill="#eef6f9" stroke="#1b2c42" stroke-width="3" />
+                  <!-- Piston Head -->
+                  <g class="piston-head">
+                    <rect x="131" y="42" width="118" height="12" fill="#8d99ae" stroke="#1b2c42" stroke-width="2" />
+                    <rect x="184" y="10" width="12" height="32" fill="#6c757d" stroke="#1b2c42" stroke-width="1.5" />
+                    <line x1="212" y1="16" x2="212" y2="34" stroke="#8f2428" stroke-width="2.4" />
+                    <polygon points="212,38 207,30 217,30" fill="#8f2428" />
+                    <text x="224" y="29" font-size="10.5" font-weight="700" fill="#8f2428">w</text>
+                  </g>
+                  <!-- Gas Molecules -->
+                  <circle class="mol-fast" cx="152" cy="86" r="4" fill="#296b91" />
+                  <circle class="mol-fast" cx="176" cy="96" r="4" fill="#296b91" />
+                  <circle class="mol-fast" cx="198" cy="82" r="4" fill="#296b91" />
+                  <circle class="mol-fast" cx="222" cy="94" r="4" fill="#296b91" />
+                  <circle class="mol-fast" cx="164" cy="72" r="3.5" fill="#227870" />
+                  <circle class="mol-fast" cx="212" cy="74" r="3.5" fill="#227870" />
+                  <!-- Heat Arrow q from side -->
+                  <line x1="68" y1="86" x2="118" y2="86" stroke="#c96f24" stroke-width="3" />
+                  <polygon points="124,86 114,81 114,91" fill="#c96f24" />
+                  <text x="58" y="90" text-anchor="end" font-size="11" font-weight="700" fill="#c96f24">+q (heat)</text>
+                  <!-- Live Status Caption -->
+                  <text id="pistonCaption" x="318" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#1b2c42">Hover / toggle</text>
+                  <text id="pistonSub" x="318" y="90" text-anchor="middle" font-size="9.5" fill="#227870">Compression: w &gt; 0</text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span style="margin-left: 52px;">Page 3</span>
+              <span class="page-subtag">Spread 2 · First Law</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 4 (RIGHT) -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Pressure–Volume Work</span>
+                <span class="page-subtag">Reversible vs. Irreversible</span>
+              </div>
+
+              <h2 class="page-heading">Expansion Work &amp; Free Expansion</h2>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Irreversible Work:</strong> <span class="chip">w<sub>irrev</sub> = −P<sub>ext</sub> ΔV = −P<sub>ext</sub>(V₂ − V₁)</span>
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Reversible Isothermal Work (Ideal Gas):</strong><br />
+                    <span class="chip red" style="margin-top:3px;">w<sub>rev</sub> = −2.303 nRT log(V₂/V₁) = −2.303 nRT log(P₁/P₂)</span>
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Free Expansion (into vacuum):</strong> <span class="chip">P<sub>ext</sub> = 0 ⇒ w = 0</span>. In an isothermal ideal gas free expansion, <strong>q = 0, w = 0, and ΔU = 0</strong>.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover SVG: Irreversible vs Reversible P-V Work -->
+              <div class="diagram-card rev-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Work Magnitude: |w<sub>rev</sub>| &gt; |w<sub>irrev</sub>|</span>
+                  <span class="hover-pill">Hover to fill steps</span>
+                </div>
+                <svg class="diagram-svg" viewBox="0 0 400 150" role="img" aria-label="Comparison of irreversible single-step rectangle work versus reversible multi-step staircase area under P-V curve">
+                  <!-- Left: Irreversible -->
+                  <text x="102" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2c42">Irreversible (1 Step)</text>
+                  <line x1="26" y1="122" x2="176" y2="122" stroke="#1b2c42" stroke-width="1.6" />
+                  <line x1="26" y1="122" x2="26" y2="28" stroke="#1b2c42" stroke-width="1.6" />
+                  <rect x="46" y="78" width="110" height="44" fill="rgba(143,36,40,0.22)" stroke="#8f2428" stroke-width="1.5" />
+                  <path d="M 46 36 Q 82 68 156 78" fill="none" stroke="#1b2c42" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <text x="101" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8f2428">−Pₑₓₜ ΔV</text>
+                  <text x="101" y="138" text-anchor="middle" font-size="9" fill="#5d6c7c">Smaller shaded area</text>
+
+                  <!-- Right: Reversible -->
+                  <text x="296" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2c42">Reversible (Many Steps)</text>
+                  <line x1="216" y1="122" x2="368" y2="122" stroke="#1b2c42" stroke-width="1.6" />
+                  <line x1="216" y1="122" x2="216" y2="28" stroke="#1b2c42" stroke-width="1.6" />
+                  <g fill="rgba(34,120,112,0.34)" stroke="#227870" stroke-width="1">
+                    <rect class="rev-step" x="236" y="38" width="18" height="84" />
+                    <rect class="rev-step" x="254" y="48" width="18" height="74" />
+                    <rect class="rev-step" x="272" y="57" width="18" height="65" />
+                    <rect class="rev-step" x="290" y="65" width="18" height="57" />
+                    <rect class="rev-step" x="308" y="72" width="18" height="50" />
+                    <rect class="rev-step" x="326" y="77" width="18" height="45" />
+                  </g>
+                  <path d="M 236 36 Q 272 68 346 78" fill="none" stroke="#1b2c42" stroke-width="2" />
+                  <text x="292" y="138" text-anchor="middle" font-size="9" font-weight="700" fill="#227870">Maximum work done by gas</text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">Expansion Work</span>
+              <span style="margin-right: 52px;">Page 4</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- =================================================================
+             SPREAD 3 (PAGES 5–6): ENTHALPY, HEAT CAPACITY & CALORIMETRY
+             ================================================================= -->
+        <section class="spread" data-spread="3" aria-label="Spread 3: Pages 5 to 6">
+          <!-- PAGE 5 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Heat at Constant Pressure</span>
+                <span class="page-subtag">Enthalpy &amp; Heat Capacity</span>
+              </div>
+
+              <h2 class="page-heading">Enthalpy (H) &amp; Heat Capacity</h2>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Enthalpy:</strong> <span class="chip">H = U + PV</span>. At constant pressure, <span class="chip teal">ΔH = q<sub>p</sub></span> (heat absorbed/evolved in open vessels).
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Key Relation:</strong> <span class="chip red">ΔH = ΔU + Δn<sub>g</sub>RT</span><br />
+                    where <span class="chip">Δn<sub>g</sub> = n<sub>g</sub>(products) − n<sub>g</sub>(reactants)</span>.
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Ideal Gas Heat Capacity:</strong> <span class="chip red">C<sub>p</sub> − C<sub>v</sub> = R</span> (where <span class="chip">C = q / ΔT</span>, molar: <span class="chip">C<sub>m</sub> = C / n</span>).
+                  </div>
+                </div>
+              </div>
+
+              <div class="two-col-mini">
+                <div class="mini-card">
+                  <h4>Exothermic (<span class="chip red">ΔH &lt; 0</span>)</h4>
+                  Heat is <em>evolved</em> into the surroundings. Products are lower in enthalpy than reactants (e.g., combustion).
+                </div>
+                <div class="mini-card">
+                  <h4>Endothermic (<span class="chip teal">ΔH &gt; 0</span>)</h4>
+                  Heat is <em>absorbed</em> from the surroundings. Products are higher in enthalpy than reactants (e.g., melting ice).
+                </div>
+              </div>
+
+              <div class="mini-card" style="background: #f8f2e4;">
+                <h4>Quick Check: When does ΔH = ΔU?</h4>
+                When <strong>Δn<sub>g</sub> = 0</strong> (equal moles of gaseous products and reactants, e.g., H₂(g) + I₂(g) → 2HI(g)), or for reactions involving only solids/liquids where ΔV ≈ 0.
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span style="margin-left: 52px;">Page 5</span>
+              <span class="page-subtag">Spread 3 · Enthalpy</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 6 (RIGHT) -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Measurement</span>
+                <span class="page-subtag">Calorimetry</span>
+              </div>
+
+              <h2 class="page-heading">Bomb vs. Coffee-Cup Calorimeter</h2>
+
+              <table class="academic-table" aria-label="Bomb versus Coffee-Cup Calorimeter">
+                <thead>
+                  <tr>
+                    <th>Calorimeter</th>
+                    <th>Condition</th>
+                    <th>Measures</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Bomb Calorimeter</strong></td>
+                    <td>Constant Volume (ΔV = 0)</td>
+                    <td><span class="chip">ΔU = q<sub>v</sub> = −C<sub>v</sub>ΔT</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Coffee-Cup Calorimeter</strong></td>
+                    <td>Constant Pressure (open)</td>
+                    <td><span class="chip">ΔH = q<sub>p</sub> = −C<sub>p</sub>ΔT</span></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Interactive Hover SVG: Bomb Calorimeter Cross-Section -->
+              <div class="diagram-card bomb-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Bomb Calorimeter Cross-Section</span>
+                  <span class="hover-pill">Hover to ignite &amp; transfer heat</span>
+                </div>
+                <svg class="diagram-svg" viewBox="0 0 400 164" role="img" aria-label="Labeled cross-section of a bomb calorimeter with insulated jacket, water bath, steel bomb, stirrer, thermometer, and ignition wires">
+                  <!-- Insulated Outer Jacket -->
+                  <rect x="64" y="20" width="212" height="128" rx="8" fill="#dfd2b5" stroke="#1b2c42" stroke-width="2" />
+                  <!-- Inner Water Bath -->
+                  <rect x="78" y="34" width="184" height="100" rx="4" fill="#cde7f2" stroke="#296b91" stroke-width="1.5" />
+                  <!-- Steel Bomb -->
+                  <rect class="bomb-core" x="132" y="64" width="76" height="54" rx="10" fill="#8d99ae" stroke="#1b2c42" stroke-width="2.2" />
+                  <!-- Heat Pulse Rings -->
+                  <rect class="heat-pulse" x="124" y="56" width="92" height="70" rx="13" fill="none" stroke="#c96f24" stroke-width="1.8" />
+                  <!-- Ignition Wires & O2 inlet -->
+                  <line x1="154" y1="64" x2="154" y2="12" stroke="#1b2c42" stroke-width="2" />
+                  <line x1="170" y1="64" x2="170" y2="12" stroke="#8f2428" stroke-width="2" />
+                  <text x="162" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Steel Bomb</text>
+                  <text x="162" y="108" text-anchor="middle" font-size="8" fill="#faf4e6">(O₂ + Sample)</text>
+
+                  <!-- Stirrer -->
+                  <line x1="98" y1="14" x2="98" y2="112" stroke="#1b2c42" stroke-width="2" />
+                  <ellipse cx="98" cy="112" rx="10" ry="3" fill="#1b2c42" />
+
+                  <!-- Thermometer -->
+                  <rect x="236" y="10" width="8" height="78" rx="4" fill="#fff" stroke="#1b2c42" stroke-width="1.5" />
+                  <rect class="mercury-bar" x="238" y="50" width="4" height="36" fill="#8f2428" />
+
+                  <!-- Labels on Right -->
+                  <g font-size="9.8" font-weight="600" fill="#1b2c42">
+                    <text x="288" y="34">← Thermometer (ΔT)</text>
+                    <text x="288" y="58">← Water Bath</text>
+                    <text x="288" y="84">← Ignition Wires &amp; O₂</text>
+                    <text x="288" y="108">← Stirrer (uniform T)</text>
+                    <text x="288" y="132">← Insulated Jacket</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">Calorimetry</span>
+              <span style="margin-right: 52px;">Page 6</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- =================================================================
+             SPREAD 4 (PAGES 7–8): THERMOCHEMISTRY & HESS'S LAW
+             ================================================================= -->
+        <section class="spread" data-spread="4" aria-label="Spread 4: Pages 7 to 8">
+          <!-- PAGE 7 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Thermochemistry</span>
+                <span class="page-subtag">Standard Enthalpies</span>
+              </div>
+
+              <h2 class="page-heading">Standard Enthalpy Changes</h2>
+              <p class="lead-copy">
+                <strong>Standard State:</strong> Pure form of a substance at <strong>1 bar pressure</strong> and specified temperature (usually <strong>298 K</strong>).
+              </p>
+
+              <table class="academic-table" aria-label="Types of standard enthalpy changes">
+                <thead>
+                  <tr>
+                    <th>Symbol</th>
+                    <th>Standard Enthalpy of...</th>
+                    <th>Key Feature</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="chip">Δ<sub>f</sub>H°</span></td>
+                    <td>Formation</td>
+                    <td>1 mol from elements in ref. state</td>
+                  </tr>
+                  <tr>
+                    <td><span class="chip">Δ<sub>c</sub>H°</span></td>
+                    <td>Combustion</td>
+                    <td>1 mol burnt in excess O₂ (always &lt; 0)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="chip">Δ<sub>a</sub>H°</span></td>
+                    <td>Atomisation</td>
+                    <td>1 mol bonds broken → gaseous atoms</td>
+                  </tr>
+                  <tr>
+                    <td><span class="chip">Δ<sub>sol</sub>H°</span></td>
+                    <td>Solution</td>
+                    <td>1 mol dissolved in large excess solvent</td>
+                  </tr>
+                  <tr>
+                    <td><span class="chip">Δ<sub>neut</sub>H°</span></td>
+                    <td>Neutralisation</td>
+                    <td>Strong acid+base ≈ −57.1 kJ/mol</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>From Enthalpies of Formation:</strong><br />
+                    <span class="chip">Δ<sub>r</sub>H° = ΣΔ<sub>f</sub>H°(products) − ΣΔ<sub>f</sub>H°(reactants)</span>
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>From Bond Enthalpies (NOTE reversed order!):</strong><br />
+                    <span class="chip red">Δ<sub>r</sub>H° = ΣBE(reactants) − ΣBE(products)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mini-card">
+                <h4>Phase Transition Enthalpies</h4>
+                <span class="chip">Δ<sub>sub</sub>H° = Δ<sub>fus</sub>H° + Δ<sub>vap</sub>H°</span> (Fusion, Vaporisation, Sublimation).
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span style="margin-left: 52px;">Page 7</span>
+              <span class="page-subtag">Spread 4 · Thermochemistry</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 8 (RIGHT) -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Hess's Law</span>
+                <span class="page-subtag">Path Independence of ΔH</span>
+              </div>
+
+              <h2 class="page-heading">Hess's Law &amp; Born–Haber Cycle</h2>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Hess's Law of Constant Heat Summation:</strong> If a reaction takes place in several steps, its standard enthalpy change is the sum of the standard enthalpies of the intermediate reactions (<span class="chip">ΔH = ΔH₁ + ΔH₂ + …</span>).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Hover SVG: Hess's Law Cycle for Carbon -->
+              <div class="diagram-card hess-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Hess's Law Cycle: C(s) + O₂(g) → CO₂(g)</span>
+                  <span class="hover-pill">Hover to trace both paths</span>
+                </div>
+                <svg class="diagram-svg" viewBox="0 0 400 156" role="img" aria-label="Hess's law cycle showing direct path C plus O2 to CO2 equals -393.5 kJ/mol, and 2-step path via CO equals -110.5 plus -283.0 kJ/mol">
+                  <!-- Top Box: C + O2 -->
+                  <rect x="20" y="24" width="126" height="38" rx="8" fill="#eef6f9" stroke="#1b2c42" stroke-width="1.8" />
+                  <text x="83" y="47" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2c42">C(s) + O₂(g)</text>
+
+                  <!-- Right Box: CO2 -->
+                  <rect x="262" y="24" width="118" height="38" rx="8" fill="#e9f6f4" stroke="#227870" stroke-width="1.8" />
+                  <text x="321" y="47" text-anchor="middle" font-size="11.5" font-weight="700" fill="#165953">CO₂(g)</text>
+
+                  <!-- Bottom Box: CO + 1/2 O2 -->
+                  <rect x="134" y="102" width="136" height="38" rx="8" fill="#fff4eb" stroke="#c96f24" stroke-width="1.8" />
+                  <text x="202" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#9b4c10">CO(g) + ½O₂(g)</text>
+
+                  <!-- Direct Path -->
+                  <line class="hess-path" x1="148" y1="43" x2="254" y2="43" stroke="#227870" stroke-width="2.4" />
+                  <polygon points="260,43 250,38 250,48" fill="#227870" />
+                  <text x="204" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#227870">ΔH = −393.5 kJ/mol</text>
+
+                  <!-- Step 1 -->
+                  <line class="hess-path" x1="92" y1="64" x2="148" y2="100" stroke="#c96f24" stroke-width="2.2" />
+                  <polygon points="152,102 142,101 148,93" fill="#c96f24" />
+                  <text x="86" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9b4c10">ΔH₁ = −110.5</text>
+
+                  <!-- Step 2 -->
+                  <line class="hess-path" x1="258" y1="100" x2="312" y2="66" stroke="#c96f24" stroke-width="2.2" />
+                  <polygon points="316,64 306,65 311,73" fill="#c96f24" />
+                  <text x="318" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9b4c10">ΔH₂ = −283.0</text>
+
+                  <!-- Sum confirmation -->
+                  <text class="hess-sum" x="204" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#8f2428">
+                    −110.5 + (−283.0) = −393.5 kJ/mol ✓
+                  </text>
+                </svg>
+              </div>
+
+              <!-- Born-Haber Quick Summary -->
+              <div class="mini-card" style="background: #f8f2e4;">
+                <h4>Born–Haber Cycle (Ionic Solids, e.g. NaCl)</h4>
+                Uses Hess's Law to find <strong>Lattice Enthalpy (Δ<sub>lattice</sub>H°)</strong> from:
+                <strong>Sublimation</strong> (Δ<sub>sub</sub>H°) + <strong>Ionisation</strong> (Δ<sub>i</sub>H°) + <strong>½ Bond Dissociation</strong> (½Δ<sub>bond</sub>H°) + <strong>Electron Gain</strong> (Δ<sub>eg</sub>H°) − <strong>Formation</strong> (Δ<sub>f</sub>H°).
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">Hess's Law</span>
+              <span style="margin-right: 52px;">Page 8</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- =================================================================
+             SPREAD 5 (PAGES 9–10): SPONTANEITY, ENTROPY & 2ND/3RD LAWS
+             ================================================================= -->
+        <section class="spread" data-spread="5" aria-label="Spread 5: Pages 9 to 10">
+          <!-- PAGE 9 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Direction of Change</span>
+                <span class="page-subtag">Spontaneity &amp; Entropy</span>
+              </div>
+
+              <h2 class="page-heading">Spontaneity &amp; Entropy (S)</h2>
+              <p class="lead-copy">
+                A <strong>spontaneous process</strong> proceeds on its own once initiated (may be fast or slow). Decrease in enthalpy (<span class="chip">ΔH &lt; 0</span>) alone is <em>not</em> sufficient because endothermic processes like <strong>melting ice</strong> or <strong>dissolving NH₄Cl</strong> are spontaneous!
+              </p>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Entropy (S)</strong> is a measure of molecular <strong>randomness / disorder</strong>. For a reversible process:<br />
+                    <span class="chip teal" style="margin-top:3px;">ΔS = q<sub>rev</sub> / T</span> (SI unit: <span class="chip">J K⁻¹ mol⁻¹</span>).
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Second Law of Thermodynamics:</strong> For any spontaneous process in an isolated system (or universe):<br />
+                    <span class="chip red" style="margin-top:3px;">ΔS<sub>total</sub> = ΔS<sub>sys</sub> + ΔS<sub>surr</sub> &gt; 0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="two-col-mini">
+                <div class="mini-card">
+                  <h4>Entropy Order</h4>
+                  <strong style="font-size: 13px; color:#1b2c42;">Gas ≫ Liquid &gt; Solid</strong><br />
+                  Highest randomness in gases; lowest in ordered crystalline solids.
+                </div>
+                <div class="mini-card">
+                  <h4>Factors Increasing S</h4>
+                  • ↑ Temperature (T)<br />
+                  • ↑ Volume (V)<br />
+                  • ↑ Gas moles (<span class="chip">Δn<sub>g</sub> &gt; 0</span>)
+                </div>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span style="margin-left: 52px;">Page 9</span>
+              <span class="page-subtag">Spread 5 · Entropy</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 10 (RIGHT) -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Molecular Disorder</span>
+                <span class="page-subtag">Third Law &amp; Phase Entropy</span>
+              </div>
+
+              <h2 class="page-heading">States of Disorder &amp; Third Law</h2>
+
+              <!-- Interactive Hover SVG: Solid -> Liquid -> Gas Disorder -->
+              <div class="diagram-card entropy-card">
+                <div class="diagram-header">
+                  <span class="diagram-title">Solid Lattice → Liquid Flow → Gas Chaos</span>
+                  <span class="hover-pill">Hover to excite particles</span>
+                </div>
+                <svg class="diagram-svg" viewBox="0 0 400 132" role="img" aria-label="Comparison of ordered solid lattice, flowing liquid particles, and rapidly bouncing gas particles with a disorder meter">
+                  <!-- Solid Box -->
+                  <rect x="16" y="16" width="102" height="72" rx="8" fill="#eef4f8" stroke="#1b2c42" stroke-width="1.6" />
+                  <g fill="#296b91">
+                    <circle cx="42" cy="36" r="5" /><circle cx="67" cy="36" r="5" /><circle cx="92" cy="36" r="5" />
+                    <circle cx="42" cy="56" r="5" /><circle cx="67" cy="56" r="5" /><circle cx="92" cy="56" r="5" />
+                    <circle cx="42" cy="76" r="5" /><circle cx="67" cy="76" r="5" /><circle cx="92" cy="76" r="5" />
+                  </g>
+                  <text x="67" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2c42">Solid (Low S)</text>
+
+                  <!-- Arrow -->
+                  <text x="132" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#8f2428">→</text>
+
+                  <!-- Liquid Box -->
+                  <rect x="148" y="16" width="102" height="72" rx="8" fill="#e9f6f4" stroke="#227870" stroke-width="1.6" />
+                  <g fill="#227870">
+                    <circle class="liq-p" cx="168" cy="60" r="5" /><circle class="liq-p" cx="192" cy="54" r="5" /><circle class="liq-p" cx="218" cy="62" r="5" />
+                    <circle class="liq-p" cx="176" cy="74" r="5" /><circle class="liq-p" cx="204" cy="76" r="5" /><circle class="liq-p" cx="230" cy="72" r="5" />
+                  </g>
+                  <text x="199" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#165953">Liquid (Med S)</text>
+
+                  <!-- Arrow -->
+                  <text x="264" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#8f2428">→</text>
+
+                  <!-- Gas Box -->
+                  <rect x="280" y="16" width="104" height="72" rx="8" fill="#fff3eb" stroke="#c96f24" stroke-width="1.6" />
+                  <g fill="#c96f24">
+                    <circle class="gas-p" cx="300" cy="34" r="4.5" /><circle class="gas-p" cx="352" cy="30" r="4.5" />
+                    <circle class="gas-p" cx="326" cy="52" r="4.5" /><circle class="gas-p" cx="364" cy="66" r="4.5" />
+                    <circle class="gas-p" cx="298" cy="72" r="4.5" /><circle class="gas-p" cx="334" cy="76" r="4.5" />
+                  </g>
+                  <text x="332" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9b4c10">Gas (High S)</text>
+
+                  <!-- Disorder Meter -->
+                  <rect x="16" y="114" width="368" height="10" rx="5" fill="#e5dcc8" />
+                  <rect class="disorder-fill" x="16" y="114" width="220" height="10" rx="5" fill="url(#entropyGrad)" />
+                  <defs>
+                    <linearGradient id="entropyGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#296b91" />
+                      <stop offset="50%" stop-color="#227870" />
+                      <stop offset="100%" stop-color="#8f2428" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Third Law of Thermodynamics:</strong> The entropy of any <strong>perfectly crystalline substance</strong> approaches <strong>zero</strong> as temperature approaches absolute zero (<span class="chip">0 K</span>).
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Phase-Change Entropy Formulas:</strong><br />
+                    <span class="chip">Δ<sub>fus</sub>S = Δ<sub>fus</sub>H / T<sub>f</sub></span> &nbsp;·&nbsp;
+                    <span class="chip">Δ<sub>vap</sub>S = Δ<sub>vap</sub>H / T<sub>b</sub></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">Third Law &amp; Phase Entropy</span>
+              <span style="margin-right: 52px;">Page 10</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">Next →</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- =================================================================
+             SPREAD 6 (PAGES 11–12): GIBBS ENERGY & INTERACTIVE NUMERICAL LAB
+             ================================================================= -->
+        <section class="spread" data-spread="6" aria-label="Spread 6: Pages 11 to 12">
+          <!-- PAGE 11 (LEFT) -->
+          <article class="book-page left-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Free Energy Criterion</span>
+                <span class="page-subtag">Gibbs Energy (G)</span>
+              </div>
+
+              <h2 class="page-heading">Gibbs Free Energy &amp; Equilibrium</h2>
+
+              <div class="exam-list">
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Gibbs Energy:</strong> <span class="chip">G = H − TS</span>. At constant T &amp; P: <span class="chip red" style="font-size:12.5px;">ΔG = ΔH − TΔS</span>
+                  </div>
+                </div>
+                <div class="exam-line">
+                  <span class="gold-star" aria-hidden="true">★</span>
+                  <div>
+                    <strong>Spontaneity Criterion:</strong>
+                    <span class="chip teal">ΔG &lt; 0</span> Spontaneous ·
+                    <span class="chip">ΔG = 0</span> Equilibrium ·
+                    <span class="chip red">ΔG &gt; 0</span> Non-spontaneous.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Master Spontaneity Table -->
+              <table class="academic-table" aria-label="Master spontaneity table for Gibbs free energy">
+                <thead>
+                  <tr>
+                    <th>ΔH</th>
+                    <th>ΔS</th>
+                    <th>ΔG = ΔH − TΔS</th>
+                    <th>Condition</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong style="color:#165953;">−</strong></td>
+                    <td><strong style="color:#165953;">+</strong></td>
+                    <td>Always −</td>
+                    <td>Spontaneous at <strong>all T</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:#8f2428;">+</strong></td>
+                    <td><strong style="color:#8f2428;">−</strong></td>
+                    <td>Always +</td>
+                    <td>Non-spontaneous at <strong>all T</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:#165953;">−</strong></td>
+                    <td><strong style="color:#8f2428;">−</strong></td>
+                    <td>− at Low T</td>
+                    <td>Spontaneous at <strong>Low T</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:#8f2428;">+</strong></td>
+                    <td><strong style="color:#165953;">+</strong></td>
+                    <td>− at High T</td>
+                    <td>Spontaneous at <strong>High T</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="exam-line">
+                <span class="gold-star" aria-hidden="true">★</span>
+                <div>
+                  <strong>Link to Equilibrium Constant (K):</strong><br />
+                  <span class="chip red">Δ<sub>r</sub>G° = −2.303 RT log K</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span style="margin-left: 52px;">Page 11</span>
+              <span class="page-subtag">Spread 6 · Gibbs Energy</span>
+            </footer>
+
+            <button type="button" class="corner-curl left-curl" onclick="prevSpread()" aria-label="Previous spread">
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">← Prev</span>
+            </button>
+          </article>
+
+          <!-- PAGE 12 (RIGHT): INTERACTIVE NUMERICAL LAB -->
+          <article class="book-page right-page">
+            <div>
+              <div class="page-header">
+                <span class="page-kicker">Interactive Lab</span>
+                <span class="page-subtag">Live Thermodynamic Calculators</span>
+              </div>
+
+              <h2 class="page-heading">Visualized Numerical Lab</h2>
+
+              <div class="lab-tabs" role="tablist" aria-label="Numerical calculator scenarios">
+                <button type="button" class="lab-tab active" role="tab" aria-selected="true" onclick="switchLab('work', this)">1. Isothermal Work</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" onclick="switchLab('dh', this)">2. ΔH from ΔU</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" onclick="switchLab('gibbs', this)">3. Gibbs Simulator</button>
+              </div>
+
+              <!-- TAB 1: ISOTHERMAL WORK -->
+              <div id="lab-work" class="lab-panel active">
+                <div class="slider-grid">
+                  <div class="slider-box">
+                    <label><span>Moles (n)</span><span id="wNVal" class="font-mono">2.0 mol</span></label>
+                    <input id="wN" type="range" min="1" max="5" step="0.5" value="2" oninput="calcWork()" />
+                  </div>
+                  <div class="slider-box">
+                    <label><span>Temp (T)</span><span id="wTVal" class="font-mono">300 K</span></label>
+                    <input id="wT" type="range" min="200" max="600" step="10" value="300" oninput="calcWork()" />
+                  </div>
+                  <div class="slider-box">
+                    <label><span>Initial V₁</span><span id="wV1Val" class="font-mono">2.0 L</span></label>
+                    <input id="wV1" type="range" min="1" max="10" step="0.5" value="2" oninput="calcWork()" />
+                  </div>
+                  <div class="slider-box">
+                    <label><span>Final V₂</span><span id="wV2Val" class="font-mono">10.0 L</span></label>
+                    <input id="wV2" type="range" min="1" max="20" step="0.5" value="10" oninput="calcWork()" />
+                  </div>
+                </div>
+                <div class="readout-box" id="workReadout"></div>
+                <div style="font-size:11px; color:#5d6c7c; font-weight:600;">P–V Magnitude Bar</div>
+                <div class="meter-track"><div id="workBar" class="meter-bar" style="width: 50%; background: #227870;"></div></div>
+              </div>
+
+              <!-- TAB 2: ΔH FROM ΔU -->
+              <div id="lab-dh" class="lab-panel">
+                <div class="slider-grid">
+                  <div class="slider-box">
+                    <label><span>ΔU (kJ/mol)</span><span id="dhUVal" class="font-mono">-100 kJ</span></label>
+                    <input id="dhU" type="range" min="-300" max="300" step="10" value="-100" oninput="calcDH()" />
+                  </div>
+                  <div class="slider-box">
+                    <label><span>Δn<sub>g</sub> (mol)</span><span id="dhNVal" class="font-mono">-2 mol</span></label>
+                    <input id="dhN" type="range" min="-5" max="5" step="1" value="-2" oninput="calcDH()" />
+                  </div>
+                  <div class="slider-box" style="grid-column: 1 / -1;">
+                    <label><span>Temperature (T)</span><span id="dhTVal" class="font-mono">298 K</span></label>
+                    <input id="dhT" type="range" min="200" max="800" step="10" value="298" oninput="calcDH()" />
+                  </div>
+                </div>
+                <div class="readout-box" id="dhReadout"></div>
+              </div>
+
+              <!-- TAB 3: GIBBS SPONTANEITY SIMULATOR -->
+              <div id="lab-gibbs" class="lab-panel">
+                <div class="slider-grid">
+                  <div class="slider-box">
+                    <label><span>ΔH (kJ/mol)</span><span id="gHVal" class="font-mono">+40 kJ</span></label>
+                    <input id="gH" type="range" min="-150" max="150" step="5" value="40" oninput="calcGibbs()" />
+                  </div>
+                  <div class="slider-box">
+                    <label><span>ΔS (J/K·mol)</span><span id="gSVal" class="font-mono">+120 J/K</span></label>
+                    <input id="gS" type="range" min="-250" max="250" step="10" value="120" oninput="calcGibbs()" />
+                  </div>
+                  <div class="slider-box" style="grid-column: 1 / -1;">
+                    <label><span>Temperature (T)</span><span id="gTVal" class="font-mono">350 K</span></label>
+                    <input id="gT" type="range" min="100" max="1000" step="10" value="350" oninput="calcGibbs()" />
+                  </div>
+                </div>
+                <div class="readout-box" id="gibbsReadout"></div>
+                <div class="meter-track"><div id="gibbsBar" class="meter-bar" style="width: 50%; background: #227870;"></div></div>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <span class="page-subtag">Interactive Numerical Lab</span>
+              <span style="margin-right: 52px;">Page 12</span>
+            </footer>
+
+            <button type="button" class="corner-curl right-curl" onclick="nextSpread()" aria-label="Next spread" disabled>
+              <span class="curl-under"></span>
+              <span class="curl-flap"></span>
+              <span class="curl-label">End</span>
+            </button>
+          </article>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation with Dots -->
+    <nav class="bottom-nav" aria-label="Book pagination">
+      <button type="button" id="prevBtn" class="nav-btn" onclick="prevSpread()" disabled>← Previous Spread</button>
+      <div class="dot-row" id="dotRow" aria-label="Spread indicator dots"></div>
+      <button type="button" id="nextBtn" class="nav-btn" onclick="nextSpread()">Next Spread →</button>
+    </nav>
+  </main>
+
+  <script>
+    /* =====================================================================
+       SPREAD NAVIGATION & KEYBOARD CONTROLS
+       ===================================================================== */
+    const totalSpreads = 6;
+    const pageRanges = {
+      1: "Pages 1–2",
+      2: "Pages 3–4",
+      3: "Pages 5–6",
+      4: "Pages 7–8",
+      5: "Pages 9–10",
+      6: "Pages 11–12"
+    };
+    let currentSpread = 1;
+
+    function buildDots() {
+      const row = document.getElementById("dotRow");
+      row.innerHTML = "";
+      for (let i = 1; i <= totalSpreads; i += 1) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot-btn" + (i === currentSpread ? " active" : "");
+        dot.setAttribute("aria-label", `Go to Spread ${i}`);
+        dot.onclick = () => goToSpread(i);
+        row.appendChild(dot);
+      }
+    }
+
+    function updateBookUI() {
+      document.querySelectorAll(".spread").forEach((s) => {
+        s.classList.toggle("active", Number(s.dataset.spread) === currentSpread);
+      });
+      document.querySelectorAll(".jump-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.jump) === currentSpread);
+      });
+      document.querySelectorAll(".dot-btn").forEach((d, idx) => {
+        d.classList.toggle("active", idx + 1 === currentSpread);
+      });
+      document.getElementById("topSpreadBadge").textContent = `Spread ${currentSpread} / ${totalSpreads} · ${pageRanges[currentSpread]}`;
+      document.getElementById("prevBtn").disabled = currentSpread === 1;
+      document.getElementById("nextBtn").disabled = currentSpread === totalSpreads;
+    }
+
+    function goToSpread(n) {
+      if (n >= 1 && n <= totalSpreads) {
+        currentSpread = n;
+        updateBookUI();
+      }
+    }
+
+    function nextSpread() {
+      if (currentSpread < totalSpreads) {
+        currentSpread += 1;
+        updateBookUI();
+      }
+    }
+
+    function prevSpread() {
+      if (currentSpread > 1) {
+        currentSpread -= 1;
+        updateBookUI();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight") nextSpread();
+      if (e.key === "ArrowLeft") prevSpread();
+    });
+
+    /* =====================================================================
+       SPREAD 1: P–V CURVE HIGHLIGHT
+       ===================================================================== */
+    function highlightPV(text) {
+      document.getElementById("pvInfoLine").textContent = text;
+    }
+
+    /* =====================================================================
+       SPREAD 2: PISTON–CYLINDER TOGGLE
+       ===================================================================== */
+    function setPistonMode(mode) {
+      const card = document.getElementById("pistonCard");
+      const btns = card.querySelectorAll(".lab-tab");
+      btns[0].classList.toggle("active", mode === "comp");
+      btns[1].classList.toggle("active", mode === "exp");
+      card.classList.toggle("mode-comp", mode === "comp");
+      card.classList.toggle("mode-exp", mode === "exp");
+      document.getElementById("pistonSub").textContent =
+        mode === "comp" ? "Compression: w > 0" : "Expansion: w < 0";
+    }
+
+    /* =====================================================================
+       SPREAD 6: INTERACTIVE NUMERICAL LAB
+       ===================================================================== */
+    function switchLab(tabKey, btn) {
+      document.querySelectorAll("#lab-work, #lab-dh, #lab-gibbs").forEach((el) => el.classList.remove("active"));
+      document.getElementById(`lab-${tabKey}`).classList.add("active");
+      btn.parentElement.querySelectorAll(".lab-tab").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+    }
+
+    const R_J = 8.314;
+
+    function calcWork() {
+      const n = Number(document.getElementById("wN").value);
+      const T = Number(document.getElementById("wT").value);
+      const V1 = Number(document.getElementById("wV1").value);
+      const V2 = Number(document.getElementById("wV2").value);
+
+      document.getElementById("wNVal").textContent = `${n.toFixed(1)} mol`;
+      document.getElementById("wTVal").textContent = `${T} K`;
+      document.getElementById("wV1Val").textContent = `${V1.toFixed(1)} L`;
+      document.getElementById("wV2Val").textContent = `${V2.toFixed(1)} L`;
+
+      const wJ = -2.303 * n * R_J * T * Math.log10(V2 / V1);
+      const wkJ = wJ / 1000;
+      const typeLabel = V2 > V1 ? "Expansion (work done BY system)" : V2 < V1 ? "Compression (work done ON system)" : "No volume change";
+
+      document.getElementById("workReadout").innerHTML = `
+        <strong>Formula:</strong> <span class="chip">w<sub>rev</sub> = −2.303 nRT log(V₂/V₁)</span><br />
+        <strong>Result:</strong> <span class="chip ${wkJ < 0 ? "red" : "teal"}">${wkJ.toFixed(2)} kJ</span> (${wJ.toFixed(0)} J)<br />
+        <span style="font-size:11px; color:#5d6c7c;">${typeLabel}</span>
+      `;
+
+      const pct = Math.min(100, Math.max(6, (Math.abs(wkJ) / 25) * 100));
+      const bar = document.getElementById("workBar");
+      bar.style.width = `${pct.toFixed(1)}%`;
+      bar.style.backgroundColor = wkJ < 0 ? "#8f2428" : "#227870";
+    }
+
+    function calcDH() {
+      const dU = Number(document.getElementById("dhU").value);
+      const dn = Number(document.getElementById("dhN").value);
+      const T = Number(document.getElementById("dhT").value);
+
+      document.getElementById("dhUVal").textContent = `${dU} kJ`;
+      document.getElementById("dhNVal").textContent = `${dn} mol`;
+      document.getElementById("dhTVal").textContent = `${T} K`;
+
+      const termKJ = (dn * R_J * T) / 1000;
+      const dH = dU + termKJ;
+
+      document.getElementById("dhReadout").innerHTML = `
+        <strong>Formula:</strong> <span class="chip">ΔH = ΔU + Δn<sub>g</sub>RT</span><br />
+        <strong>Δn<sub>g</sub>RT term:</strong> ${termKJ >= 0 ? "+" : ""}${termKJ.toFixed(2)} kJ/mol<br />
+        <strong>Result:</strong> <span class="chip ${dH < 0 ? "teal" : "red"}">ΔH = ${dH >= 0 ? "+" : ""}${dH.toFixed(2)} kJ/mol</span>
+      `;
+    }
+
+    function calcGibbs() {
+      const dH = Number(document.getElementById("gH").value);
+      const dS = Number(document.getElementById("gS").value); // J/K mol
+      const T = Number(document.getElementById("gT").value);
+
+      document.getElementById("gHVal").textContent = `${dH >= 0 ? "+" : ""}${dH} kJ`;
+      document.getElementById("gSVal").textContent = `${dS >= 0 ? "+" : ""}${dS} J/K`;
+      document.getElementById("gTVal").textContent = `${T} K`;
+
+      const dG = dH - (T * dS) / 1000;
+      let status = "";
+      let bg = "#5d6c7c";
+      if (Math.abs(dG) < 1) {
+        status = "Equilibrium (ΔG ≈ 0)";
+        bg = "#c9971c";
+      } else if (dG < 0) {
+        status = "Spontaneous (ΔG < 0)";
+        bg = "#227870";
+      } else {
+        status = "Non-Spontaneous (ΔG > 0)";
+        bg = "#8f2428";
+      }
+
+      const eqText = dS !== 0 && dH / dS > 0 ? `${Math.round((dH * 1000) / dS)} K` : "No positive crossover T";
+
+      document.getElementById("gibbsReadout").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+          <span class="chip">ΔG = ${dG >= 0 ? "+" : ""}${dG.toFixed(2)} kJ/mol</span>
+          <span class="spont-badge" style="background:${bg};">${status}</span>
+        </div>
+        <span style="font-size:11px; color:#5d6c7c;">Crossover T<sub>eq</sub> = ΔH / ΔS = <strong>${eqText}</strong></span>
+      `;
+
+      const normalized = Math.min(100, Math.max(8, 50 + (-dG / 120) * 50));
+      const bar = document.getElementById("gibbsBar");
+      bar.style.width = `${normalized.toFixed(1)}%`;
+      bar.style.backgroundColor = bg;
+    }
+
+    buildDots();
+    updateBookUI();
+    calcWork();
+    calcDH();
+    calcGibbs();
+  </script>
+</body>
+</html>
